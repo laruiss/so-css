@@ -1,0 +1,50 @@
+/*
+ * so-css tokens.
+ *
+ * Every so-css stylesheet starts with the same layer order declaration, so the
+ * order holds whatever subset of stylesheets a page loads. Unlayered user CSS
+ * always wins over these layers.
+ */
+@layer so.reset, so.tokens, so.components;
+
+/* The seed is registered so it is validated as a color and can be animated. */
+@property --so-seed {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: oklch(55% 0.15 250);
+}
+
+@layer so.reset {
+  :where([class^='so-'], [class*=' so-']),
+  :where([class^='so-'], [class*=' so-']) *,
+  :where([class^='so-'], [class*=' so-']) *::before,
+  :where([class^='so-'], [class*=' so-']) *::after {
+    box-sizing: border-box;
+  }
+}
+
+@layer so.tokens {
+  :where(:root) {
+    /* Follow the operating system preference unless the page says otherwise. */
+    color-scheme: light dark;
+
+    /* Accent */
+    --so-accent: var(--so-seed);
+    --so-accent-hover: oklch(from var(--so-accent) calc(l - 0.08) c h);
+    --so-accent-active: oklch(from var(--so-accent) calc(l - 0.14) c h);
+    --so-on-accent: contrast-color(var(--so-accent));
+
+    /* Surfaces, borders and text, derived from the seed hue */
+    --so-surface: light-dark(oklch(from var(--so-seed) 99% 0.005 h), oklch(from var(--so-seed) 18% 0.015 h));
+    --so-surface-raised: light-dark(oklch(from var(--so-seed) 100% 0 h), oklch(from var(--so-seed) 23% 0.02 h));
+    --so-border: light-dark(oklch(from var(--so-seed) 85% 0.02 h), oklch(from var(--so-seed) 38% 0.02 h));
+    --so-text: light-dark(oklch(from var(--so-seed) 22% 0.02 h), oklch(from var(--so-seed) 95% 0.01 h));
+    --so-text-muted: light-dark(oklch(from var(--so-seed) 45% 0.02 h), oklch(from var(--so-seed) 75% 0.015 h));
+
+    /* Shape, spacing and motion */
+    --so-radius: 0.5rem;
+    --so-space: 1rem;
+    --so-duration: 200ms;
+    --so-easing: cubic-bezier(0.2, 0, 0, 1);
+  }
+}

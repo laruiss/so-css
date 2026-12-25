@@ -1,0 +1,22 @@
+schema: spec-driven
+
+context: |
+  Write all OpenSpec artifacts in English (international audience), even when the conversation is in another language.
+
+rules:
+  proposal:
+    - Leave a blank line after every Markdown heading
+    - Leave a blank line before and after every list
+    - Specify a language on every fenced code block (text for diagrams)
+  design:
+    - Leave a blank line after every Markdown heading
+    - Leave a blank line before and after every list
+    - Specify a language on every fenced code block (text for diagrams)
+  specs:
+    - Leave a blank line after every Markdown heading
+    - Leave a blank line before and after every list
+    - Specify a language on every fenced code block (text for diagrams)
+  tasks:
+    - Leave a blank line after every Markdown heading
+    - Leave a blank line before and after every list
+    - Specify a language on every fenced code block (text for diagrams)

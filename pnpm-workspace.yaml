@@ -1,0 +1,16 @@
+minimumReleaseAgeExcludePrune: true
+
+trustPolicy: no-downgrade
+# Exact versions accepted despite pnpm's trust downgrade warning.
+# @docsearch/*: search widget of the docs site only (required by vitepress 2 alpha), not shipped in published packages.
+trustPolicyExclude:
+  - '@docsearch/css@4.7.1'
+  - '@docsearch/sidepanel-js@4.7.1'
+  - '@docsearch/js@4.7.1'
+
+shellEmulator: true
+
+packages:
+  - packages/*
+  - docs
+  - examples/*

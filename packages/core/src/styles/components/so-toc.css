@@ -1,0 +1,55 @@
+/*
+ * so-toc: table of contents with scroll-spy.
+ *
+ * The top-level list is a scroll target group: the browser tracks which
+ * linked section is in view and matches its link with :target-current.
+ */
+@layer so.reset, so.tokens, so.components;
+
+@layer so.components {
+  @scope (.so-toc) {
+    :scope {
+      font-size: var(--so-toc-font-size, 0.875rem);
+    }
+
+    .so-toc__list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    :scope > .so-toc__list {
+      scroll-target-group: auto;
+    }
+
+    .so-toc__list .so-toc__list {
+      padding-inline-start: var(--so-toc-indent, 0.75rem);
+    }
+
+    .so-toc__link {
+      display: block;
+      padding-block: 0.25em;
+      padding-inline-start: 0.75em;
+      border-inline-start: var(--so-toc-indicator-width, 2px) solid var(--so-border);
+      color: var(--so-toc-link-color, var(--so-text-muted));
+      text-decoration: none;
+    }
+
+    .so-toc__link:hover {
+      color: var(--so-toc-link-hover-color, var(--so-text));
+    }
+
+    .so-toc__link:target-current {
+      border-inline-start-color: var(--so-toc-current-indicator-color, var(--so-accent));
+      color: var(--so-toc-current-color, var(--so-accent));
+      font-weight: var(--so-toc-current-weight, 600);
+    }
+  }
+
+  /* Smooth scrolling to the linked sections, unless the user prefers reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    :root:has(.so-toc) {
+      scroll-behavior: smooth;
+    }
+  }
+}

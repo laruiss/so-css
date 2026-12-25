@@ -1,0 +1,10 @@
+{
+  "$schema": "./schema.json",
+  "component": "so-shape-wrap",
+  "features": [
+    { "id": "shape-outside", "name": "CSS shapes (shape-outside, shape-image-threshold, shape-margin)", "supports": "(shape-outside: circle(50%))", "bcd": ["css.properties.shape-outside", "css.properties.shape-outside.image", "css.properties.shape-image-threshold", "css.properties.shape-margin"] },
+    { "id": "logical-float", "name": "Logical float values (inline-start, inline-end)", "supports": "(float: inline-start)", "bcd": ["css.properties.float.inline-start", "css.properties.float.inline-end"] },
+    { "id": "flow-root", "name": "display: flow-root", "supports": "(display: flow-root)", "bcd": ["css.properties.display.flow-root"] }
+  ],
+  "engines": { "chromium": "123", "gecko": "146", "webkit": "26.4" }
+}

@@ -1,0 +1,8 @@
+export type { SoDialogProps } from './components/SoDialog/SoDialog.types'
+export { default as SoDialog } from './components/SoDialog/SoDialog.vue'
+export type { SoReadableTextProps } from './components/SoReadableText/SoReadableText.types'
+export { default as SoReadableText } from './components/SoReadableText/SoReadableText.vue'
+export type { SoShapeWrapProps } from './components/SoShapeWrap/SoShapeWrap.types'
+export { default as SoShapeWrap } from './components/SoShapeWrap/SoShapeWrap.vue'
+export type { SoTocItem, SoTocProps } from './components/SoToc/SoToc.types'
+export { default as SoToc } from './components/SoToc/SoToc.vue'

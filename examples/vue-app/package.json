@@ -1,0 +1,19 @@
+{
+  "name": "@so-css/example-vue-app",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@so-css/core": "workspace:*",
+    "@so-css/vue": "workspace:*",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "unplugin-vue-components": "^32.1.0",
+    "vite": "^8.4.6"
+  }
+}

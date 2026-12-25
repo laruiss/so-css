@@ -1,0 +1,43 @@
+{
+  "name": "@so-css/core",
+  "type": "module",
+  "version": "0.0.0",
+  "description": "Standalone CSS, theme tokens and compatibility metadata for so-css components",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/laruiss/so-css.git",
+    "directory": "packages/core"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./all.css": "./dist/all.css",
+    "./compat": {
+      "types": "./dist/compat/index.d.ts",
+      "default": "./dist/compat/index.js"
+    },
+    "./compat/*.json": "./dist/compat/*.json",
+    "./*.css": "./dist/*.css",
+    "./package.json": "./package.json",
+    "./contracts/*": "./contracts/*"
+  },
+  "files": [
+    "contracts",
+    "dist"
+  ],
+  "scripts": {
+    "build": "node scripts/build-css.ts && node scripts/build-compat.ts"
+  },
+  "devDependencies": {
+    "@mdn/browser-compat-data": "^8.1.14",
+    "ajv": "^8.20.0",
+    "lightningcss": "^1.33.0"
+  }
+}

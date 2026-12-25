@@ -1,0 +1,16 @@
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+
+const open = ref(false)
+onMounted(() => document.body.append('x'))
+</script>
+
+<template>
+  <button @click="open = !open">
+    Toggle
+  </button>
+</template>
+
+<style>
+button { color: red }
+</style>

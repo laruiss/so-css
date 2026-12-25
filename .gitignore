@@ -1,0 +1,11 @@
+node_modules
+dist
+types
+*.tsbuildinfo
+docs/.vitepress/cache
+docs/.vitepress/dist
+coverage
+.DS_Store
+.tmp
+.vitest
+dist-only-toc

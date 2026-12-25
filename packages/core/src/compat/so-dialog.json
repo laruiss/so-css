@@ -1,0 +1,90 @@
+{
+  "$schema": "./schema.json",
+  "component": "so-dialog",
+  "features": [
+    {
+      "id": "dialog",
+      "name": "<dialog> element and ::backdrop",
+      "supports": "selector(::backdrop)",
+      "bcd": [
+        "html.elements.dialog",
+        "css.selectors.backdrop"
+      ]
+    },
+    {
+      "id": "invoker-commands",
+      "name": "Invoker commands (commandfor, command)",
+      "supports": "(color: contrast-color(red))",
+      "proxy": true,
+      "bcd": [
+        "html.elements.button.commandfor",
+        "html.elements.button.command"
+      ],
+      "notes": "HTML attributes cannot be detected in CSS. The warning tests contrast-color(), which shipped at the same time or later in every engine."
+    },
+    {
+      "id": "closedby",
+      "name": "Dialog light dismiss (closedby)",
+      "supports": "(color: contrast-color(red))",
+      "proxy": true,
+      "bcd": [
+        "html.elements.dialog.closedby"
+      ],
+      "notes": "HTML attributes cannot be detected in CSS. The warning tests contrast-color(), a close but imperfect proxy."
+    },
+    {
+      "id": "starting-style",
+      "name": "Entry animations (@starting-style)",
+      "supports": "(transition-behavior: allow-discrete)",
+      "proxy": true,
+      "bcd": [
+        "css.at-rules.starting-style"
+      ]
+    },
+    {
+      "id": "transition-behavior",
+      "name": "Discrete transitions (transition-behavior)",
+      "supports": "(transition-behavior: allow-discrete)",
+      "bcd": [
+        "css.properties.transition-behavior"
+      ]
+    },
+    {
+      "id": "translate",
+      "name": "Individual transform properties (translate)",
+      "supports": "(translate: 0 1rem)",
+      "bcd": [
+        "css.properties.translate"
+      ]
+    },
+    {
+      "id": "color-mix",
+      "name": "color-mix() function",
+      "supports": "(color: color-mix(in oklch, red, blue))",
+      "bcd": [
+        "css.types.color.color-mix"
+      ]
+    }
+  ],
+  "enhancements": [
+    {
+      "id": "exit-animation",
+      "name": "Exit animation in the top layer (overlay)",
+      "supports": "(overlay: auto)",
+      "bcd": [
+        "css.properties.overlay"
+      ],
+      "engines": {
+        "chromium": "117",
+        "gecko": false,
+        "webkit": false
+      },
+      "notes": "Elsewhere the dialog closes without animation."
+    }
+  ],
+  "engines": {
+    "chromium": "135",
+    "gecko": "146",
+    "webkit": "27.3"
+  }
+}

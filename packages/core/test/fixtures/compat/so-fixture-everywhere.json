@@ -1,0 +1,18 @@
+{
+  "component": "so-fixture-everywhere",
+  "features": [
+    {
+      "id": "grid",
+      "name": "CSS grid",
+      "supports": "(display: grid)",
+      "bcd": [
+        "css.properties.display.grid"
+      ]
+    }
+  ],
+  "engines": {
+    "chromium": "57",
+    "gecko": "52",
+    "webkit": "10.1"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "@so-css/vue",
+  "type": "module",
+  "version": "0.0.0",
+  "description": "Vue 3 adapters for so-css components",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/laruiss/so-css.git",
+    "directory": "packages/vue"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./meta": {
+      "types": "./types/meta/index.d.ts",
+      "default": "./dist/meta/index.js"
+    }
+  },
+  "module": "./dist/index.js",
+  "types": "./types/index.d.ts",
+  "files": [
+    "dist",
+    "types"
+  ],
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.json",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "@so-css/core": "workspace:^"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^8.4.6",
+    "vue": "^3.5.48"
+  }
+}

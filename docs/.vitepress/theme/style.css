@@ -1,0 +1,32 @@
+/* Hidden unless a feature query in the component's warning stylesheet reveals it. */
+.compat-warning,
+.compat-warning [data-feature] {
+  display: none;
+}
+
+.compat-warning {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-inline-start: 4px solid var(--vp-c-warning-1);
+  border-radius: 4px;
+  background: var(--vp-c-warning-soft);
+}
+
+/*
+ * Brand color: violet from stormier.ninja (#6b21a8 light, #b07ce8 dark).
+ * Shades are derived with relative color syntax.
+ */
+:root {
+  --so-docs-violet: #6b21a8;
+  --vp-c-brand-1: var(--so-docs-violet);
+  --vp-c-brand-2: oklch(from var(--so-docs-violet) calc(l + 0.08) c h);
+  --vp-c-brand-3: var(--so-docs-violet);
+  --vp-c-brand-soft: color-mix(in oklch, var(--so-docs-violet) 14%, transparent);
+}
+
+.dark {
+  --so-docs-violet: #b07ce8;
+  --vp-c-brand-2: oklch(from var(--so-docs-violet) calc(l - 0.08) c h);
+  --vp-c-brand-3: oklch(from var(--so-docs-violet) calc(l - 0.22) c h);
+  --vp-c-brand-soft: color-mix(in oklch, var(--so-docs-violet) 16%, transparent);
+}

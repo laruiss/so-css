@@ -1,0 +1,18 @@
+{
+  "component": "so-fixture-chromium-only",
+  "features": [
+    {
+      "id": "unknown-feature",
+      "name": "Unknown feature",
+      "supports": "(display: so-unknown)",
+      "bcd": [
+        "css.properties.scroll-target-group"
+      ]
+    }
+  ],
+  "engines": {
+    "chromium": "140",
+    "gecko": false,
+    "webkit": false
+  }
+}

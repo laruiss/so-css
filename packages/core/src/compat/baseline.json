@@ -1,0 +1,10 @@
+{
+  "description": "Platform features every so-css component relies on through the shared tokens and stylesheet structure. Merged into every published declaration.",
+  "features": [
+    { "id": "cascade-layers", "name": "Cascade layers (@layer)", "supports": "(color: oklch(from white l c h))", "proxy": true, "bcd": ["css.at-rules.layer"], "notes": "Tested through relative color syntax, which shipped later in every engine." },
+    { "id": "scope", "name": "Scoped styles (@scope)", "supports": "selector(:scope)", "proxy": true, "bcd": ["css.at-rules.scope"], "notes": "CSS cannot detect @scope; the warning cannot reveal its absence." },
+    { "id": "light-dark", "name": "light-dark() color function", "supports": "(color: light-dark(white, black))", "bcd": ["css.types.color.light-dark"] },
+    { "id": "relative-colors", "name": "Relative color syntax", "supports": "(color: oklch(from white l c h))", "bcd": ["css.types.color.oklch.relative_syntax"] },
+    { "id": "registered-properties", "name": "Registered custom properties (@property)", "supports": "(color: oklch(from white l c h))", "proxy": true, "bcd": ["css.at-rules.property"], "notes": "Tested through relative color syntax, which shipped later in every engine." }
+  ]
+}

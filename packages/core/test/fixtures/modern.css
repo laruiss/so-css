@@ -1,0 +1,12 @@
+@layer so.components {
+  .so-fixture {
+    color: light-dark(oklch(20% .02 250), oklch(95% .01 250));
+    background: oklch(from var(--so-seed) calc(l - .1) c h);
+    & .so-fixture__inner {
+      color: contrast-color(var(--so-accent));
+    }
+  }
+}
+@scope (.so-fixture) {
+  :scope { scroll-target-group: auto; }
+}

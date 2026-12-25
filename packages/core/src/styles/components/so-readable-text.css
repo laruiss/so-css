@@ -1,0 +1,25 @@
+/*
+ * so-readable-text: text that stays readable on any background.
+ *
+ * - blend mode: the text is painted white with a difference blend, so it turns
+ *   dark over light areas and light over dark ones, whatever lies behind it.
+ * - contrast mode: for a known background color, the browser picks a text
+ *   color that contrasts with it.
+ */
+@layer so.reset, so.tokens, so.components;
+
+@layer so.components {
+  @scope (.so-readable-text) {
+    :scope[data-mode='blend'] {
+      color: white;
+      mix-blend-mode: difference;
+    }
+
+    :scope[data-mode='contrast'] {
+      padding: var(--so-readable-text-padding, 0.1em 0.3em);
+      border-radius: var(--so-readable-text-radius, calc(var(--so-radius) / 2));
+      background-color: var(--so-readable-text-bg, var(--so-surface));
+      color: contrast-color(var(--so-readable-text-bg, var(--so-surface)));
+    }
+  }
+}

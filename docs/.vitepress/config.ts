@@ -1,0 +1,40 @@
+import { defineConfig } from 'vitepress'
+
+export default defineConfig({
+  lang: 'en-US',
+  title: 'so-css',
+  description: 'Vue components powered by modern CSS and native HTML, with no JavaScript logic.',
+  cleanUrls: true,
+  // so-css relies on modern CSS: keep Vite from rewriting it for older browsers.
+  vite: {
+    build: { cssTarget: 'esnext' },
+  },
+  themeConfig: {
+    nav: [
+      { text: 'Guide', link: '/guide/getting-started' },
+      { text: 'Components', link: '/components/readable-text' },
+    ],
+    sidebar: [
+      {
+        text: 'Guide',
+        items: [
+          { text: 'Getting started', link: '/guide/getting-started' },
+          { text: 'Installation', link: '/guide/installation' },
+          { text: 'Usage', link: '/guide/usage' },
+          { text: 'State belongs to the DOM', link: '/guide/state-belongs-to-the-dom' },
+          { text: 'Theming', link: '/guide/theming' },
+          { text: 'Browser support', link: '/guide/browser-support' },
+        ],
+      },
+      {
+        text: 'Components',
+        items: [
+          { text: 'Dialog', link: '/components/dialog' },
+          { text: 'ReadableText', link: '/components/readable-text' },
+          { text: 'ShapeWrap', link: '/components/shape-wrap' },
+          { text: 'Toc', link: '/components/toc' },
+        ],
+      },
+    ],
+  },
+})

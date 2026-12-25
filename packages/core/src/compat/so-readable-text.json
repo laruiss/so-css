@@ -1,0 +1,9 @@
+{
+  "$schema": "./schema.json",
+  "component": "so-readable-text",
+  "features": [
+    { "id": "mix-blend-mode", "name": "mix-blend-mode: difference", "supports": "(mix-blend-mode: difference)", "bcd": ["css.properties.mix-blend-mode"] },
+    { "id": "contrast-color", "name": "contrast-color() function", "supports": "(color: contrast-color(red))", "bcd": ["css.types.color.contrast-color"] }
+  ],
+  "engines": { "chromium": "147", "gecko": "146", "webkit": "26.4" }
+}

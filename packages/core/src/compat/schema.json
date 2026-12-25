@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://so-css.dev/schemas/compat.json",
+  "title": "so-css component compatibility declaration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "component",
+    "features",
+    "engines"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "component": {
+      "description": "Component id, matching its class name (for example so-dialog).",
+      "type": "string",
+      "pattern": "^so-[a-z][a-z0-9-]*$"
+    },
+    "features": {
+      "description": "Platform features the component relies on.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "supports",
+          "bcd"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "name": {
+            "description": "Human-readable feature name.",
+            "type": "string"
+          },
+          "supports": {
+            "description": "CSS @supports condition that is true when the feature is available.",
+            "type": "string"
+          },
+          "proxy": {
+            "description": "True when the feature cannot be detected in CSS and `supports` tests a feature shipped alongside it.",
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "bcd": {
+            "description": "MDN browser-compat-data keys backing this feature, used to check the declared engine versions.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "engines": {
+      "description": "Minimum stable version per engine, or false when the engine does not support the component.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chromium",
+        "gecko",
+        "webkit"
+      ],
+      "properties": {
+        "chromium": {
+          "$ref": "#/$defs/support"
+        },
+        "gecko": {
+          "$ref": "#/$defs/support"
+        },
+        "webkit": {
+          "$ref": "#/$defs/support"
+        }
+      }
+    },
+    "enhancements": {
+      "description": "Purely cosmetic features some supported engines lack. They do not restrict the declared engine support.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "supports",
+          "bcd",
+          "engines"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "supports": {
+            "type": "string"
+          },
+          "bcd": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "engines": {
+            "$ref": "#/properties/engines"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "support": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)*$"
+        },
+        {
+          "const": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+<script setup lang="ts">
+import type { Ref } from 'vue'
+import { useId } from 'vue'
+
+defineProps<{ label?: string, value?: Ref<string> }>()
+const id = useId()
+</script>
+
+<template>
+  <span :id="id" class="so-pure"><slot /></span>
+</template>

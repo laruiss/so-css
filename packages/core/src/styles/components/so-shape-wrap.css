@@ -1,0 +1,38 @@
+/*
+ * so-shape-wrap: text flowing around the outline of a visual.
+ *
+ * The visual floats to a logical side; shape-outside makes the text follow
+ * either the opaque area of its image or a geometric shape. The root is a
+ * flow root, so it always contains the float.
+ */
+@layer so.reset, so.tokens, so.components;
+
+@layer so.components {
+  @scope (.so-shape-wrap) {
+    :scope {
+      display: flow-root;
+    }
+
+    .so-shape-wrap__visual {
+      display: block;
+      float: inline-start;
+      max-width: var(--so-shape-wrap-visual-max-width, 50%);
+      height: auto;
+      /* The outline cannot extend past the margin box: the gap needs room on the text side. */
+      margin: 0;
+      margin-inline-end: var(--so-shape-wrap-margin, 1rem);
+      shape-image-threshold: var(--so-shape-wrap-threshold, 0.5);
+      shape-margin: var(--so-shape-wrap-margin, 1rem);
+    }
+
+    /* A custom visual without an image outline wraps along a geometric shape, or its box. */
+    :where(.so-shape-wrap__visual) {
+      shape-outside: var(--so-shape-wrap-shape, margin-box);
+    }
+
+    :scope[data-side='end'] .so-shape-wrap__visual {
+      float: inline-end;
+      margin-inline: var(--so-shape-wrap-margin, 1rem) 0;
+    }
+  }
+}

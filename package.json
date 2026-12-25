@@ -1,0 +1,49 @@
+{
+  "name": "so-css-monorepo",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@10.28.1",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r exec vue-tsc --noEmit",
+    "lint": "eslint .",
+    "format": "eslint . --fix",
+    "prepare": "husky",
+    "build": "pnpm --filter @so-css/core build && pnpm --filter @so-css/vue build",
+    "publint": "pnpm -r --filter '@so-css/core' --filter '@so-css/vue' exec publint --strict",
+    "test": "pnpm build && vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:browser": "vitest run --project browser",
+    "docs:dev": "pnpm build && pnpm --filter @so-css/docs dev",
+    "docs:build": "pnpm build && pnpm --filter @so-css/docs build",
+    "test:integration": "pnpm build && vitest run --project integration"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^10.0.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@types/node": "^24.19.5",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vue/compiler-sfc": "^3.5.48",
+    "@vue/server-renderer": "^3.5.48",
+    "@vue/test-utils": "^2.6.0",
+    "@vue/tsconfig": "^0.9.1",
+    "ajv": "^8.20.0",
+    "eslint": "^10.17.0",
+    "husky": "^9.1.7",
+    "jsdom": "^31.3.0",
+    "lint-staged": "^17.7.1",
+    "playwright": "^1.66.1",
+    "publint": "^0.3.25",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.48",
+    "vue-tsc": "^3.4.4"
+  }
+}

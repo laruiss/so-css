@@ -1,0 +1,10 @@
+{
+  "$schema": "./schema.json",
+  "component": "so-toc",
+  "features": [
+    { "id": "scroll-target-group", "name": "Scroll target groups (scroll-target-group)", "supports": "(scroll-target-group: auto)", "bcd": ["css.properties.scroll-target-group"] },
+    { "id": "target-current", "name": ":target-current pseudo-class", "supports": "selector(:target-current)", "bcd": ["css.selectors.target-current"] },
+    { "id": "has", "name": ":has() pseudo-class", "supports": "selector(:has(a))", "bcd": ["css.selectors.has"] }
+  ],
+  "engines": { "chromium": "140", "gecko": false, "webkit": false }
+}
