@@ -57,7 +57,7 @@ The field grows from `minLines` to `maxLines`, then scrolls. Users can also resi
 The error message appears when the value breaks a native constraint (`required`, `minlength`, `maxlength`), and only after the user has interacted with the field. It disappears as soon as the value is valid again.
 
 - Write one message that covers every constraint of the field: CSS cannot tell which one failed.
-- The message is part of the field's description only while it is displayed, so screen readers do not read it on a valid field.
+- The message is part of the field's description only while it is displayed, so screen readers do not read it on a valid field. This was checked with VoiceOver in Safari.
 - Errors found by a server are not supported yet.
 
 ## Props

@@ -42,6 +42,7 @@ The control targets the tooltip by its `id`, with two attributes:
 | --- | --- |
 | Pointer over the control, or keyboard focus | The tooltip appears after a short delay. |
 | Pointer over the tooltip | It stays visible. |
+| Long press on a touch screen | The tooltip appears. A normal tap still activates the control. |
 | Pointer or focus leaves | It disappears. |
 | <kbd>Escape</kbd> | It disappears, and focus stays on the control. |
 
@@ -92,6 +93,8 @@ The tooltip appears above its control by default. `placement` selects another si
 ## Browser support
 
 <CompatTable component="so-tooltip" />
+
+In Safari, where the tooltip is not displayed, VoiceOver announces its text with the control. Touch behavior was checked in Chrome on Android.
 
 There is no fallback with `:hover`: it could not be dismissed with Escape, which accessibility guidelines require (WCAG 1.4.13).
 

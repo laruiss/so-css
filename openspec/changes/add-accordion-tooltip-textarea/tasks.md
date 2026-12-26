@@ -17,7 +17,7 @@
 - [x] 3.1 Write the stylesheet (placement, flipping, transition, reduced motion, `--so-tooltip-*` tokens), the markup contracts and the compatibility declaration, and verify the schema and MDN data tests pass
 - [x] 3.2 Implement the `SoTooltip` adapter (required id, `placement`) and export it, and verify contract unit tests for each option and the resolver test
 - [x] 3.3 Write browser tests for hover, keyboard focus, Escape, pointer over the tooltip, each placement, flipping and the description of the control, and verify they pass on Chromium
-- [ ] 3.4 Verify in Firefox and WebKit that the tooltip stays hidden and its control works, check the touch behavior on a device, and record the findings in the documentation
+- [x] 3.4 Verify in Firefox and WebKit that the tooltip stays hidden and its control works, check the touch behavior on a device, and record the findings in the documentation
 - [x] 3.5 Write the documentation page (demos, props, tokens, plain HTML, compatibility table, "never essential information" advice), add it to the sidebar, and verify the docs build and the warning shows in an unsupported engine
 
 ## 4. SoTextarea
@@ -36,7 +36,7 @@
 
 ## 6. Integration checks
 
-- [ ] 6.1 Check the three components with a screen reader in an engine other than Chromium, and record the findings in their documentation
+- [x] 6.1 Check the three components with a screen reader in an engine other than Chromium, and record the findings in their documentation
 - [x] 6.2 Run `openspec validate --strict`, lint, type checks, publint, the full test suite on all engines and both Netlify builds, and verify all pass in a fresh clone
 
 ## Workflow follow-up

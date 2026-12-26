@@ -66,7 +66,7 @@ If each panel is a section of the page, put a heading in the `title` slot. It ta
 </SoAccordion>
 ```
 
-Some screen readers announce the header as a button and ignore the heading inside it. Do not rely on headings as the only way to navigate between panels.
+VoiceOver in Safari announces whether each panel is open or closed. Some screen readers announce the header as a button and ignore the heading inside it. Do not rely on headings as the only way to navigate between panels.
 
 ## Animation
 
