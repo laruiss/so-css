@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.1.0](https://github.com/laruiss/so-css/compare/vue-v1.0.0...vue-v1.1.0) (2026-12-26)
+
+
+### Features
+
+* add accordion, tooltip and textarea components ([e0fb0f0](https://github.com/laruiss/so-css/commit/e0fb0f022071f6c9a6740365e6fa17a340db483d))
+* add accordion, tooltip and textarea components ([6e735cd](https://github.com/laruiss/so-css/commit/6e735cd4fc585d9e6e4e437df4097cd83ec1f5f1))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @so-css/core bumped to 1.1.0
+
 ## 1.0.0 (2026-12-26)
 
 
