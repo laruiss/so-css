@@ -30,3 +30,10 @@
   --vp-c-brand-3: oklch(from var(--so-docs-violet) calc(l - 0.22) c h);
   --vp-c-brand-soft: color-mix(in oklch, var(--so-docs-violet) 16%, transparent);
 }
+
+/* VitePress adds margins to every <summary> and <p> of the content. */
+.vp-doc .so-accordion__header,
+.vp-doc .so-textarea__hint,
+.vp-doc .so-textarea__error {
+  margin: 0;
+}

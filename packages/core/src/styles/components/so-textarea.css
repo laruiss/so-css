@@ -1,0 +1,68 @@
+/*
+ * so-textarea: labelled multi-line field that grows with its content.
+ *
+ * The hint and the error message share the element that describes the field.
+ * While the error is hidden it is left out of the description, so it is only
+ * announced once displayed.
+ */
+@layer so.reset, so.tokens, so.components;
+
+@layer so.components {
+  @scope (.so-textarea) {
+    :scope {
+      display: grid;
+      gap: var(--so-textarea-gap, 0.375rem);
+      color: var(--so-textarea-color, var(--so-text));
+    }
+
+    .so-textarea__label {
+      justify-self: start;
+      font-weight: var(--so-textarea-label-weight, 600);
+    }
+
+    .so-textarea__field {
+      --so-textarea-block-extra: calc(var(--so-textarea-padding, 0.625rem) * 2 + 2px);
+
+      field-sizing: content;
+      width: 100%;
+      min-height: calc(var(--so-textarea-min-lines, 3) * 1lh + var(--so-textarea-block-extra));
+      max-height: calc(var(--so-textarea-max-lines, 12) * 1lh + var(--so-textarea-block-extra));
+      margin: 0;
+      padding: var(--so-textarea-padding, 0.625rem);
+      border: 1px solid var(--so-textarea-border-color, var(--so-text-muted));
+      border-radius: var(--so-textarea-radius, var(--so-radius));
+      background: var(--so-textarea-bg, var(--so-surface-raised));
+      color: inherit;
+      font: inherit;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .so-textarea__messages {
+      font-size: var(--so-textarea-message-size, 0.875rem);
+    }
+
+    .so-textarea__hint,
+    .so-textarea__error {
+      margin: 0;
+    }
+
+    .so-textarea__hint {
+      color: var(--so-textarea-hint-color, var(--so-text-muted));
+    }
+
+    .so-textarea__error {
+      display: none;
+      color: var(--so-textarea-error-color, light-dark(oklch(48% 0.19 27), oklch(78% 0.13 25)));
+      font-weight: 600;
+    }
+
+    .so-textarea__field:user-invalid {
+      border-color: var(--so-textarea-error-color, light-dark(oklch(48% 0.19 27), oklch(78% 0.13 25)));
+    }
+
+    :scope:has(.so-textarea__field:user-invalid) .so-textarea__error {
+      display: block;
+    }
+  }
+}

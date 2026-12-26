@@ -11,7 +11,15 @@ const sections = [
   { id: 'phases', label: 'A month of phases' },
   { id: 'colors', label: 'What color is it?' },
   { id: 'eclipse', label: 'In Earth’s shadow' },
+  { id: 'questions', label: 'Common questions' },
+  { id: 'observation', label: 'Your observation' },
   { id: 'page', label: 'About this page' },
+]
+
+const questions = [
+  { id: 'illusion', title: 'Why does the Moon look bigger near the horizon?', text: 'It does not get bigger. Hold a coin at arm’s length against it, near the horizon and again a few hours later: it covers the same part of the Moon. This is an illusion of perception, and its exact cause is still debated.' },
+  { id: 'dark-side', title: 'Is there a dark side of the Moon?', text: 'There is a far side, which we never see from Earth, but it gets as much sunlight as the near side. During a new moon, the far side is fully lit.' },
+  { id: 'daytime', title: 'Why can I see it during the day?', text: 'It is bright enough to stand out against a blue sky, and it is above the horizon for about half of the day. Try the afternoon around first quarter, or the morning around last quarter.' },
 ]
 
 const landmarks = [
@@ -128,9 +136,12 @@ const schemes = [
         <p>You can find these with binoculars. Pick one to see where to look.</p>
         <ul class="landmarks">
           <li v-for="landmark in landmarks" :key="landmark.id">
-            <button type="button" class="button" :commandfor="landmark.id" command="show-modal">
+            <button type="button" class="button" :commandfor="landmark.id" command="show-modal" :interestfor="`${landmark.id}-size`" :aria-describedby="`${landmark.id}-size`">
               {{ landmark.name }}
             </button>
+            <SoTooltip :id="`${landmark.id}-size`">
+              {{ landmark.size }}
+            </SoTooltip>
           </li>
         </ul>
         <SoDialog v-for="landmark in landmarks" :id="landmark.id" :key="landmark.id" :title="landmark.name" closedby="any">
@@ -189,6 +200,22 @@ const schemes = [
         </SoShapeWrap>
       </section>
 
+      <section id="questions">
+        <h2>Common questions</h2>
+        <SoAccordion v-for="question in questions" :key="question.id" :title="question.title">
+          <p>{{ question.text }}</p>
+        </SoAccordion>
+        <p class="unsupported unsupported--accordion">
+          Your browser does not animate the opening of the answers yet. Everything else works the same.
+        </p>
+      </section>
+
+      <section id="observation">
+        <h2>Your observation</h2>
+        <p>Go out tonight, look up, and write down what you see: the phase, the color, the landmarks you recognize.</p>
+        <SoTextarea label="What did you see?" hint="Your note stays on this page. It is not sent anywhere, and it is lost when you reload." error="Write at least 10 characters." required minlength="10" autocomplete="off" />
+      </section>
+
       <section id="page">
         <h2>About this page</h2>
         <p>It was written with Vue components, rendered to HTML at build time and published without scripts. The controls below are plain radio buttons: CSS reads which one is checked, and every color follows from a single seed.</p>
@@ -218,6 +245,12 @@ const schemes = [
           <dd>The text around the Moon and along Earth’s shadow.</dd>
           <dt>SoDialog</dt>
           <dd>The three landmarks.</dd>
+          <dt>SoTooltip</dt>
+          <dd>The size of each landmark, when you hover or focus its button.</dd>
+          <dt>SoAccordion</dt>
+          <dd>The common questions.</dd>
+          <dt>SoTextarea</dt>
+          <dd>The field for your observation, which grows with your text.</dd>
         </dl>
         <p><a href="https://github.com/laruiss/so-css/tree/main/examples/demo">Read the source of this page</a></p>
       </section>
@@ -288,7 +321,7 @@ main a { color: var(--so-accent); }
 .layout {
   display: grid;
   grid-template-columns: 13rem minmax(0, 42rem);
-  gap: clamp(2rem, 7vw, 7rem);
+  gap: clamp(2rem, 4vw, 5rem);
   max-width: 76rem;
   margin-inline: auto;
   padding: 4rem clamp(1rem, 4vw, 3rem) 8rem;
@@ -317,6 +350,7 @@ h3 { margin: 2.5rem 0 0.5rem; font-size: 1.25rem; }
 .button:hover { background: var(--so-accent-hover); }
 .landmarks { display: flex; flex-wrap: wrap; gap: 0.75rem; padding: 0; list-style: none; }
 .landmark__facts { color: var(--so-text-muted); }
+.so-accordion__body p { margin: 0; }
 .so-dialog__body p { margin: 0 0 0.75rem; }
 
 .phases {
@@ -353,12 +387,15 @@ h3 { margin: 2.5rem 0 0.5rem; font-size: 1.25rem; }
 @supports not (scroll-target-group: auto) {
   .unsupported--toc { display: block; }
 }
+@supports not (interpolate-size: allow-keywords) {
+  .unsupported--accordion { display: block; }
+}
 @supports not (color: contrast-color(red)) {
   .unsupported--page { display: block; }
 }
 
 /* Without empty margins on the sides, a fixed bar would cover the text. */
-@media (max-width: 74rem) {
+@media (max-width: 79.5rem) {
   .masthead { position: absolute; }
 }
 @media (max-width: 52rem) {

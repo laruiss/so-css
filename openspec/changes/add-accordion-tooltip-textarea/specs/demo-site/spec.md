@@ -16,6 +16,20 @@ The demo SHALL use each component of the library at least once, as a working par
 - **WHEN** a visitor follows any link of the table of contents
 - **THEN** the page moves to the matching section
 
+### Requirement: Unsupported browsers
+
+The demo SHALL tell visitors when their browser lacks a feature it relies on, and its content SHALL stay readable.
+
+#### Scenario: No current section highlight
+
+- **WHEN** a visitor opens the demo in a browser that cannot highlight the current section
+- **THEN** a note next to the table of contents says so, and its links still work
+
+#### Scenario: No height animation
+
+- **WHEN** a visitor opens the demo in a browser that cannot animate the opening of a disclosure panel
+- **THEN** a note under the panels says so, and the panels still open and close
+
 ## ADDED Requirements
 
 ### Requirement: Text typed in the demo stays on the page

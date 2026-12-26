@@ -51,6 +51,9 @@ describe('demo app', () => {
       'toc',
       'shape-wrap',
       'dialog',
+      'accordion',
+      'tooltip',
+      'textarea',
     ])
       expect(await page.locator(`.so-${name}`).count(), name).toBeGreaterThan(0)
   })
@@ -74,6 +77,44 @@ describe('demo app', () => {
     await expect.poll(() => dialog.isVisible()).toBe(true)
     await dialog.getByRole('button', { name: 'Done' }).click()
     await expect.poll(() => dialog.isVisible()).toBe(false)
+  })
+
+  it('shows the size of a landmark in a tooltip, and in its dialog', async () => {
+    const button = page.getByRole('button', { name: 'Copernicus' })
+    const tooltip = page.locator('#copernicus-size')
+    await button.hover()
+    await expect.poll(() => tooltip.isVisible()).toBe(true)
+    const size = (await tooltip.textContent())!.trim()
+    await button.click()
+    const dialog = page.getByRole('dialog', { name: 'Copernicus' })
+    await expect.poll(() => dialog.isVisible()).toBe(true)
+    expect(await dialog.textContent()).toContain(size)
+    await dialog.getByRole('button', { name: 'Done' }).click()
+    await expect.poll(() => dialog.isVisible()).toBe(false)
+  })
+
+  it('opens a question', async () => {
+    const answer = page.locator('.so-accordion__body').first()
+    expect(await answer.isVisible()).toBe(false)
+    await page.locator('.so-accordion__header').first().click()
+    await expect.poll(() => answer.isVisible()).toBe(true)
+  })
+
+  it('validates the observation without sending it anywhere', async () => {
+    const requests: string[] = []
+    page.on('request', request => requests.push(request.url()))
+    const field = page.getByRole('textbox', { name: 'What did you see?' })
+    const error = page.locator('.so-textarea__error')
+    expect(await page.getByText('It is not sent anywhere').isVisible()).toBe(true)
+    await field.pressSequentially('A halo')
+    await field.press('Tab')
+    await expect.poll(() => error.isVisible()).toBe(true)
+    await field.pressSequentially(' around the Moon')
+    await field.press('Enter')
+    await field.press('Tab')
+    await expect.poll(() => error.isVisible()).toBe(false)
+    expect(requests).toEqual([])
+    expect(page.url()).not.toContain('halo')
   })
 
   it('changes the accent and the color scheme', async () => {

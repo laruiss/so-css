@@ -5,7 +5,7 @@ declare module 'vitest/browser' {
   interface BrowserCommands {
     emulateColorScheme: (colorScheme: 'light' | 'dark' | 'no-preference') => Promise<void>
     emulateReducedMotion: (reducedMotion: 'reduce' | 'no-preference') => Promise<void>
-    accessibleProperties: (selector: string) => Promise<{ role?: string, name?: string, properties: Record<string, unknown> }>
+    accessibleProperties: (selector: string) => Promise<{ role?: string, name?: string, description?: string, properties: Record<string, unknown> }>
     mouseClickAt: (x: number, y: number) => Promise<void>
     serveCrossOrigin: (url: string, file: string, contentType: string) => Promise<void>
     isVisibleWithoutJs: (html: string, selector: string) => Promise<boolean>

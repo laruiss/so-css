@@ -1,0 +1,8 @@
+<script setup lang="ts">
+defineProps<{ label: string }>()
+const model = defineModel<string>()
+</script>
+
+<template>
+  <label>{{ label }} <textarea v-model="model" /></label>
+</template>

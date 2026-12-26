@@ -8,14 +8,14 @@ const bcd: any = bcdData
 type Engine = 'chromium' | 'gecko' | 'webkit'
 const BROWSERS: Record<Engine, string> = { chromium: 'chrome', gecko: 'firefox', webkit: 'safari' }
 
-/** First stable, unflagged version of `key` in `browser` per MDN data, or false. */
+/** First stable (previews excluded), unflagged version of `key` in `browser` per MDN data, or false. */
 function versionAdded(key: string, browser: string): string | false {
   const node = key.split('.').reduce((n, k) => n?.[k], bcd)
   if (!node?.__compat) {
     throw new Error(`Unknown browser-compat-data key: ${key}`)
   }
   const entries = [node.__compat.support[browser]].flat()
-  const entry = entries.find((e: { flags?: unknown, version_added: unknown }) => !e.flags && typeof e.version_added === 'string')
+  const entry = entries.find((e: { flags?: unknown, version_added: unknown }) => !e.flags && typeof e.version_added === 'string' && e.version_added !== 'preview')
   return entry
     ? String(entry.version_added).replace(/^≤/, '')
     : false
@@ -55,6 +55,7 @@ describe('compatibility declarations against MDN data', async () => {
 
   it('computes the required version of a feature set', () => {
     expect(requiredVersion(['css.properties.scroll-target-group'], 'gecko')).toBe(false)
+    expect(requiredVersion(['css.properties.interpolate-size'], 'webkit')).toBe(false)
     expect(requiredVersion(['css.at-rules.layer', 'css.at-rules.scope'], 'chromium')).toBe('118')
   })
 
