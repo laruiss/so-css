@@ -1,7 +1,7 @@
 {
   "name": "@so-css/vue",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Vue 3 adapters for so-css components",
   "license": "MIT",
   "repository": {
