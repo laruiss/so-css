@@ -30,6 +30,11 @@ The demo SHALL tell visitors when their browser lacks a feature it relies on, an
 - **WHEN** a visitor opens the demo in a browser that does not display tooltips
 - **THEN** a note next to the controls says so, and tells where to find the same information
 
+#### Scenario: No error message
+
+- **WHEN** a visitor opens the demo in a browser that cannot detect an invalid field after interaction
+- **THEN** a note next to the field says that the error message is not shown, and states what is expected
+
 #### Scenario: No height animation
 
 - **WHEN** a visitor opens the demo in a browser that cannot animate the opening of a disclosure panel
