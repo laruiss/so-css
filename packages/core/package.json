@@ -1,7 +1,7 @@
 {
   "name": "@so-css/core",
   "type": "module",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Standalone CSS, theme tokens and compatibility metadata for so-css components",
   "license": "MIT",
   "repository": {
