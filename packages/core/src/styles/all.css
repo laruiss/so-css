@@ -1,5 +1,8 @@
 @import './tokens.css';
+@import './components/so-accordion.css';
 @import './components/so-dialog.css';
 @import './components/so-readable-text.css';
 @import './components/so-shape-wrap.css';
+@import './components/so-textarea.css';
 @import './components/so-toc.css';
+@import './components/so-tooltip.css';

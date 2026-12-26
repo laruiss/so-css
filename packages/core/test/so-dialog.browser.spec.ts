@@ -113,6 +113,8 @@ describe('animations', () => {
 
   it('fades in when opening', async () => {
     await commands.emulateReducedMotion('no-preference')
+    // Long enough to still be running when a slow machine looks at it.
+    document.documentElement.style.setProperty('--so-duration', '5s')
     mount(markup())
     await open()
     expect(dialog().getAnimations().length).toBeGreaterThan(0)

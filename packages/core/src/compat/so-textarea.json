@@ -1,0 +1,43 @@
+{
+  "$schema": "./schema.json",
+  "component": "so-textarea",
+  "features": [
+    {
+      "id": "field-sizing",
+      "name": "Automatic field size (field-sizing)",
+      "supports": "(field-sizing: content)",
+      "bcd": [
+        "css.properties.field-sizing"
+      ]
+    },
+    {
+      "id": "user-invalid",
+      "name": "Validation state after interaction (:user-invalid)",
+      "supports": "selector(:user-invalid)",
+      "bcd": [
+        "css.selectors.user-invalid"
+      ]
+    },
+    {
+      "id": "has",
+      "name": ":has() selector",
+      "supports": "selector(:has(a))",
+      "bcd": [
+        "css.selectors.has"
+      ]
+    },
+    {
+      "id": "lh-unit",
+      "name": "Line height unit (lh)",
+      "supports": "(height: 1lh)",
+      "bcd": [
+        "css.types.length.lh"
+      ]
+    }
+  ],
+  "engines": {
+    "chromium": "123",
+    "gecko": "152",
+    "webkit": "26.4"
+  }
+}

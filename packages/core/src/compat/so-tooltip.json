@@ -1,0 +1,50 @@
+{
+  "$schema": "./schema.json",
+  "component": "so-tooltip",
+  "features": [
+    {
+      "id": "interest-invokers",
+      "name": "Interest invokers (interestfor)",
+      "supports": "(interest-delay: 0s)",
+      "bcd": [
+        "html.elements.button.interestfor",
+        "html.elements.a.interestfor"
+      ],
+      "notes": "Tested through interest-delay, the CSS property of the same feature."
+    },
+    {
+      "id": "popover-hint",
+      "name": "Hint popovers (popover=\"hint\")",
+      "supports": "(interest-delay: 0s)",
+      "proxy": true,
+      "bcd": [
+        "html.global_attributes.popover.hint"
+      ],
+      "notes": "HTML attributes cannot be detected in CSS. The warning tests interest-delay, a close but imperfect proxy."
+    },
+    {
+      "id": "anchor-positioning",
+      "name": "Anchor positioning (position-area, position-try-fallbacks)",
+      "supports": "(position-area: top)",
+      "bcd": [
+        "css.properties.position-area",
+        "css.properties.position-try-fallbacks"
+      ]
+    },
+    {
+      "id": "starting-style",
+      "name": "Entry animations (@starting-style)",
+      "supports": "(transition-behavior: allow-discrete)",
+      "proxy": true,
+      "bcd": [
+        "css.at-rules.starting-style",
+        "css.properties.transition-behavior"
+      ]
+    }
+  ],
+  "engines": {
+    "chromium": "151",
+    "gecko": false,
+    "webkit": false
+  }
+}

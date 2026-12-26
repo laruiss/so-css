@@ -35,10 +35,13 @@ export default defineConfig({
       {
         text: 'Components',
         items: [
+          { text: 'Accordion', link: '/components/accordion' },
           { text: 'Dialog', link: '/components/dialog' },
           { text: 'ReadableText', link: '/components/readable-text' },
           { text: 'ShapeWrap', link: '/components/shape-wrap' },
+          { text: 'Textarea', link: '/components/textarea' },
           { text: 'Toc', link: '/components/toc' },
+          { text: 'Tooltip', link: '/components/tooltip' },
         ],
       },
     ],

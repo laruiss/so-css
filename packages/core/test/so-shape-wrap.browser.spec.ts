@@ -76,7 +76,8 @@ describe('outline', () => {
     const host = render(circle, { style: '--so-shape-wrap-margin: 0px' })
     await loaded(host)
     // Line 0 sits next to a transparent corner, line 10 next to the widest part of the circle.
-    expect(lineStart(host, 0)).toBeLessThan(lineStart(host, 10) - 50)
+    // The outline has its own image request, which may end after the visible image is ready.
+    await expect.poll(() => lineStart(host, 10) - lineStart(host, 0), { timeout: 5000 }).toBeGreaterThan(50)
     expect(lineStart(host, 10)).toBeGreaterThanOrEqual(199)
   })
 

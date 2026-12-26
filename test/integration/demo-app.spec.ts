@@ -10,9 +10,13 @@ import { resolve } from 'node:path'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { toComponentId } from '../../packages/vue/src/meta/resolver.ts'
 
 const root = resolve(import.meta.dirname, '../../examples/demo')
 const dist = resolve(root, 'dist')
+
+/** Id of every component of the library, from its stylesheets. */
+const components = readdirSync(resolve(root, '../../packages/core/src/styles/components')).map(file => file.replace(/\.css$/, '')).sort()
 
 let server: PreviewServer
 let browser: Browser
@@ -46,13 +50,9 @@ describe('demo app', () => {
   })
 
   it('uses every component', async () => {
-    for (const name of [
-      'readable-text',
-      'toc',
-      'shape-wrap',
-      'dialog',
-    ])
-      expect(await page.locator(`.so-${name}`).count(), name).toBeGreaterThan(0)
+    expect(components.length).toBeGreaterThan(0)
+    for (const id of components)
+      expect(await page.locator(`.${id}`).count(), id).toBeGreaterThan(0)
   })
 
   it('links every entry of the table of contents to a section', async () => {
@@ -60,6 +60,19 @@ describe('demo app', () => {
     expect(links.length).toBeGreaterThan(0)
     for (const link of links)
       expect(await page.locator((await link.getAttribute('href'))!).count()).toBe(1)
+  })
+
+  it('links each component of the final list to a place that uses it', async () => {
+    const listed = await page.locator('.components dt').allTextContents()
+    expect(listed.map(name => toComponentId(name.trim())).sort()).toEqual(components)
+    const entries = await page.locator('.components dd').all()
+    expect(entries.length).toBe(listed.length)
+    for (const entry of entries) {
+      const links = await entry.locator('a[href^="#"]').all()
+      expect(links.length).toBeGreaterThan(0)
+      for (const link of links)
+        expect(await page.locator((await link.getAttribute('href'))!).count()).toBe(1)
+    }
   })
 
   it('links to the documentation and the repository', async () => {
@@ -74,6 +87,44 @@ describe('demo app', () => {
     await expect.poll(() => dialog.isVisible()).toBe(true)
     await dialog.getByRole('button', { name: 'Done' }).click()
     await expect.poll(() => dialog.isVisible()).toBe(false)
+  })
+
+  it('shows the size of a landmark in a tooltip, and in its dialog', async () => {
+    const button = page.getByRole('button', { name: 'Copernicus' })
+    const tooltip = page.locator('#copernicus-size')
+    await button.hover()
+    await expect.poll(() => tooltip.isVisible()).toBe(true)
+    const size = (await tooltip.textContent())!.trim()
+    await button.click()
+    const dialog = page.getByRole('dialog', { name: 'Copernicus' })
+    await expect.poll(() => dialog.isVisible()).toBe(true)
+    expect(await dialog.textContent()).toContain(size)
+    await dialog.getByRole('button', { name: 'Done' }).click()
+    await expect.poll(() => dialog.isVisible()).toBe(false)
+  })
+
+  it('opens a question', async () => {
+    const answer = page.locator('.so-accordion__body').first()
+    expect(await answer.isVisible()).toBe(false)
+    await page.locator('.so-accordion__header').first().click()
+    await expect.poll(() => answer.isVisible()).toBe(true)
+  })
+
+  it('validates the observation without sending it anywhere', async () => {
+    const requests: string[] = []
+    page.on('request', request => requests.push(request.url()))
+    const field = page.getByRole('textbox', { name: 'What did you see?' })
+    const error = page.locator('.so-textarea__error')
+    expect(await page.getByText('It is not sent anywhere').isVisible()).toBe(true)
+    await field.pressSequentially('A halo')
+    await field.press('Tab')
+    await expect.poll(() => error.isVisible()).toBe(true)
+    await field.pressSequentially(' around the Moon')
+    await field.press('Enter')
+    await field.press('Tab')
+    await expect.poll(() => error.isVisible()).toBe(false)
+    expect(requests).toEqual([])
+    expect(page.url()).not.toContain('halo')
   })
 
   it('changes the accent and the color scheme', async () => {

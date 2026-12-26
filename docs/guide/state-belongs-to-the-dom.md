@@ -34,6 +34,7 @@ The platform offers several ways to change a component's state from HTML:
 | Mechanism | What it does |
 | --- | --- |
 | `commandfor` + `command` | A button runs a command (`show-modal`, `close`, `toggle-popover`...) on the element whose id it targets. |
+| `interestfor` | A button or link shows a hint while the user hovers or focuses it. |
 | `popovertarget` | A button shows, hides or toggles a popover. |
 | `<details name="...">` | Disclosure widgets sharing a name behave as an exclusive group. |
 | `<form method="dialog">` | Submitting the form closes the enclosing dialog. |
@@ -48,6 +49,17 @@ Because the state is not held by Vue:
 
 This is a deliberate trade-off. In exchange, components never get out of sync with the DOM, focus handling and dismissal are done by the browser, and there is no script to load before the page is interactive.
 
+## Form fields
+
+The text typed in a field is not interface state: it is **your application's data**. Components that wrap a native form field, such as `SoTextarea`, therefore accept `v-model`.
+
+This is the only exception, and it is a narrow one:
+
+- the binding is passed unchanged to the native field;
+- no behavior or appearance of the component depends on it.
+
+Without `v-model`, or with JavaScript disabled, the field works the same and is submitted with its form.
+
 ## Ids are part of the API
 
-Declarative controls target elements by id. Components that can be targeted, such as `SoDialog`, therefore take a **required** `id` prop: you need to know the id to write the control that points to it.
+Declarative controls target elements by id. Components that can be targeted, such as `SoDialog` and `SoTooltip`, therefore take a **required** `id` prop: you need to know the id to write the control that points to it.

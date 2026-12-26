@@ -80,6 +80,7 @@ export const accessibleProperties: BrowserCommand<[selector: string]> = async (c
     return {
       role: node.role?.value,
       name: node.name?.value,
+      description: node.description?.value,
       properties: Object.fromEntries((node.properties ?? []).map(p => [p.name, p.value.value])),
     }
   }

@@ -1,0 +1,48 @@
+{
+  "$schema": "./schema.json",
+  "component": "so-accordion",
+  "features": [
+    {
+      "id": "details-name",
+      "name": "Disclosure groups (<details name>)",
+      "supports": "selector(::details-content)",
+      "proxy": true,
+      "bcd": [
+        "html.elements.details",
+        "html.elements.details.name"
+      ],
+      "notes": "HTML attributes cannot be detected in CSS. The warning tests ::details-content, which shipped later in every engine."
+    },
+    {
+      "id": "has",
+      "name": ":has() selector",
+      "supports": "selector(:has(a))",
+      "bcd": [
+        "css.selectors.has"
+      ]
+    }
+  ],
+  "enhancements": [
+    {
+      "id": "height-animation",
+      "name": "Height animation (interpolate-size, ::details-content)",
+      "supports": "(interpolate-size: allow-keywords)",
+      "bcd": [
+        "css.properties.interpolate-size",
+        "css.selectors.details-content",
+        "css.properties.transition-behavior"
+      ],
+      "engines": {
+        "chromium": "131",
+        "gecko": false,
+        "webkit": false
+      },
+      "notes": "Elsewhere the panel opens and closes without animation."
+    }
+  ],
+  "engines": {
+    "chromium": "123",
+    "gecko": "146",
+    "webkit": "26.4"
+  }
+}
