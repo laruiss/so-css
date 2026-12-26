@@ -75,8 +75,8 @@
 
 ## 11. Releases
 
-- [ ] 11.1 Add the release-please manifest configuration (both packages, `linked-versions` and `node-workspace` plugins) and the GitHub Actions workflow, and verify a dry run proposes the same version for both packages
-- [ ] 11.2 Verify that the `node-workspace` plugin keeps the `workspace:^` dependency of `@so-css/vue` on `@so-css/core` intact in the Release PR, and adjust the configuration if it does not
+- [x] 11.1 Add the release-please manifest configuration (both packages, `linked-versions` and `node-workspace` plugins) and the GitHub Actions workflow, and verify a dry run proposes the same version for both packages
+- [x] 11.2 Verify that the `node-workspace` plugin keeps the `workspace:^` dependency of `@so-css/vue` on `@so-css/core` intact in the Release PR, and adjust the configuration if it does not
 - [x] 11.3 Add the npm publishing step (runs only when releases are created, `pnpm publish` with trusted publishing and provenance), and verify with `pnpm publish --dry-run` that the packed `@so-css/vue` depends on a concrete `@so-css/core` version
 - [x] 11.4 Make the release and publishing jobs depend on the test workflow, and verify through the job graph that neither can run when the tests fail
 
@@ -86,7 +86,7 @@
 - [x] 12.2 Server-render a page with all four components and verify their behavior works with JavaScript disabled
 - [x] 12.3 Run `openspec validate add-so-css-foundation --strict`, the full test suite on all engines, `pnpm build`, `publint` and `pnpm docs:build`, and verify all pass
 - [x] 12.4 Add a GitHub Actions test workflow (pull requests and pushes to `main`) running lint, build, type checks, publint, the full test suite on all engines and the docs build, and verify each of these steps passes in a fresh clone
-- [ ] 12.5 Verify the test workflow passes on GitHub, including the three engines on Linux
+- [x] 12.5 Verify the test workflow passes on GitHub, including the three engines on Linux
 
 ## Workflow follow-up
 

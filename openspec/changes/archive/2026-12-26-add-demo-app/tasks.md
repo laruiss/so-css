@@ -12,8 +12,8 @@
 
 - [x] 2.1 Add `netlify.toml` and verify its build command produces the published directory in a fresh clone
 - [x] 2.2 Connect the GitHub repository to a Netlify site and verify the public URL serves the demo
-- [ ] 2.3 Make the shared `netlify.toml` build the documentation or the demo depending on the site, and verify each public URL serves its own content
-- [ ] 2.4 Link the demo to the documentation and the repository, and link the documentation (home page and navigation) and the README to the demo, and verify the links work at the public URLs
+- [x] 2.3 Make the shared `netlify.toml` build the documentation or the demo depending on the site, and verify each public URL serves its own content
+- [x] 2.4 Link the demo to the documentation and the repository, and link the documentation (home page and navigation) and the README to the demo, and verify the links work at the public URLs
 
 ## Workflow follow-up
 
