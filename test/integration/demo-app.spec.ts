@@ -62,6 +62,12 @@ describe('demo app', () => {
       expect(await page.locator((await link.getAttribute('href'))!).count()).toBe(1)
   })
 
+  it('links to the documentation and the repository', async () => {
+    const nav = page.getByRole('navigation', { name: 'Project' })
+    expect(await nav.getByRole('link', { name: 'Docs' }).getAttribute('href')).toBe('https://so-css.netlify.app/')
+    expect(await nav.getByRole('link', { name: 'so-css on GitHub' }).getAttribute('href')).toBe('https://github.com/laruiss/so-css')
+  })
+
   it('opens and closes a landmark dialog', async () => {
     const dialog = page.getByRole('dialog', { name: 'Tycho' })
     await page.getByRole('button', { name: 'Tycho' }).click()

@@ -7,6 +7,9 @@ Component library where behavior comes from modern CSS and native HTML, not Java
 
 Components work before hydration and with JavaScript disabled. Some of them rely on features shipped in a single browser engine: each component documents its compatibility.
 
+- [Documentation](https://so-css.netlify.app/)
+- [Demo](https://demo-so-css.netlify.app/), a page using every component without any JavaScript
+
 ## Development
 
 ```sh

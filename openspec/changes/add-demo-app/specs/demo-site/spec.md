@@ -8,12 +8,12 @@ Public demo page that shows the so-css components working together in realistic 
 
 ### Requirement: Page without JavaScript
 
-The published demo SHALL contain no script, inline or external, and all its features SHALL work with JavaScript disabled.
+The published demo page SHALL contain no script, inline or external, and all its features SHALL work with JavaScript disabled.
 
 #### Scenario: Published files
 
 - **WHEN** the demo is built for publication
-- **THEN** its HTML contains no script element and its files include no JavaScript
+- **THEN** its HTML contains no script element and the demo's own files include no JavaScript
 
 #### Scenario: JavaScript disabled
 
@@ -66,11 +66,25 @@ The demo SHALL be usable on a phone-sized screen without horizontal scrolling.
 - **WHEN** the demo is displayed 375 pixels wide
 - **THEN** the page does not scroll horizontally
 
+### Requirement: Links between demo and documentation
+
+The demo SHALL link to the documentation and to the source repository from the top of the page, and the documentation SHALL link to the demo from its home page and from the navigation shown on every page.
+
+#### Scenario: From the demo
+
+- **WHEN** a visitor opens the demo
+- **THEN** the top of the page has links with explicit names to the documentation and to the repository
+
+#### Scenario: From the documentation
+
+- **WHEN** a visitor is on any page of the documentation
+- **THEN** its navigation has a link to the demo
+
 ### Requirement: Public availability
 
-The demo SHALL be available at a public URL that reflects the current state of the `main` branch.
+The demo and the documentation SHALL be available at public URLs that reflect the current state of the `main` branch.
 
 #### Scenario: Update after a push
 
-- **WHEN** a change to the demo or to the components is pushed to `main` and builds successfully
-- **THEN** the public demo is updated without manual action
+- **WHEN** a change to the demo, the documentation or the components is pushed to `main` and builds successfully
+- **THEN** the public site is updated without manual action

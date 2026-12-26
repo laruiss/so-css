@@ -1,7 +1,8 @@
-# Publishes the demo app (examples/demo): static HTML and CSS, no JavaScript.
+# Shared by two sites: so-css (documentation) and demo-so-css (examples/demo).
+# These settings override the ones of the Netlify UI, so the script picks what to build.
 [build]
-command = "pnpm demo:build"
-publish = "examples/demo/dist"
+command = "sh scripts/netlify-build.sh"
+publish = "netlify-dist"
 
 [build.environment]
 NODE_VERSION = "24"

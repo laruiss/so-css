@@ -9,6 +9,10 @@ hero:
     - theme: brand
       text: Get started
       link: /guide/getting-started
+    - theme: alt
+      text: See the demo
+      link: https://demo-so-css.netlify.app/
+      target: _self
 
 features:
   - title: Platform first

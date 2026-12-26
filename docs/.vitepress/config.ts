@@ -13,6 +13,12 @@ export default defineConfig({
     nav: [
       { text: 'Guide', link: '/guide/getting-started' },
       { text: 'Components', link: '/components/readable-text' },
+      {
+        text: 'Demo',
+        link: 'https://demo-so-css.netlify.app/',
+        target: '_self',
+        noIcon: true,
+      },
     ],
     sidebar: [
       {

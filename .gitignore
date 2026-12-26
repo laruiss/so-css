@@ -9,3 +9,4 @@ coverage
 .tmp
 .vitest
 dist-only-toc
+netlify-dist

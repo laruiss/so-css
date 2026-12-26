@@ -9,14 +9,15 @@ The documentation shows each component in isolation, and the existing example ap
 - Add a demo app, a short illustrated guide to the Moon, where each of the four components has a real purpose.
 - Publish it as static HTML and CSS, with no JavaScript at all.
 - Let visitors change the accent color and the color scheme, to show theming from a single seed.
-- Publish the demo on Netlify, updated on every push to `main`.
+- Publish the demo on Netlify, updated on every push to `main`, next to the documentation site that builds from the same repository.
+- Link the demo and the documentation to each other.
 - Add root scripts to run and build the demo, and to run the existing example app.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `demo-site`: public demo page showing the components working together without JavaScript.
+- `demo-site`: public demo page showing the components working together without JavaScript, linked with the documentation.
 
 ### Modified Capabilities
 
@@ -25,5 +26,5 @@ The documentation shows each component in isolation, and the existing example ap
 ## Impact
 
 - New private workspace package `examples/demo`. Nothing changes in the published packages.
-- New `netlify.toml` at the root, and a Netlify site connected to the GitHub repository.
+- New `netlify.toml` at the root, and a second Netlify site connected to the GitHub repository.
 - New integration test, run by the existing test workflow.
