@@ -144,6 +144,9 @@ const schemes = [
             </SoTooltip>
           </li>
         </ul>
+        <p class="unsupported unsupported--tooltip">
+          Your browser does not show tooltips on these buttons yet. The size of each landmark is also in its description.
+        </p>
         <SoDialog v-for="landmark in landmarks" :id="landmark.id" :key="landmark.id" :title="landmark.name" closedby="any">
           <p class="landmark__facts">
             {{ landmark.kind }}. {{ landmark.size }}.
@@ -386,6 +389,9 @@ h3 { margin: 2.5rem 0 0.5rem; font-size: 1.25rem; }
 .unsupported { display: none; color: var(--so-text-muted); font-size: 0.875rem; }
 @supports not (scroll-target-group: auto) {
   .unsupported--toc { display: block; }
+}
+@supports not (interest-delay: 0s) {
+  .unsupported--tooltip { display: block; }
 }
 @supports not (interpolate-size: allow-keywords) {
   .unsupported--accordion { display: block; }

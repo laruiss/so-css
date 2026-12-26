@@ -25,6 +25,11 @@ The demo SHALL tell visitors when their browser lacks a feature it relies on, an
 - **WHEN** a visitor opens the demo in a browser that cannot highlight the current section
 - **THEN** a note next to the table of contents says so, and its links still work
 
+#### Scenario: No tooltips
+
+- **WHEN** a visitor opens the demo in a browser that does not display tooltips
+- **THEN** a note next to the controls says so, and tells where to find the same information
+
 #### Scenario: No height animation
 
 - **WHEN** a visitor opens the demo in a browser that cannot animate the opening of a disclosure panel
