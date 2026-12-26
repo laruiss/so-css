@@ -256,7 +256,7 @@ const schemes = [
           <dt>SoAccordion</dt>
           <dd><a href="#questions">The common questions</a>.</dd>
           <dt>SoTextarea</dt>
-          <dd><a href="#observation">The field for your observation</a>, which grows with your text.</dd>
+          <dd><a href="#observation">The field for your observation</a>, which grows with your text and shows an error message if you leave it with fewer characters than required.</dd>
         </dl>
         <p><a href="https://github.com/laruiss/so-css/tree/main/examples/demo">Read the source of this page</a></p>
       </section>
