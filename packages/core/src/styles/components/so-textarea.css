@@ -65,4 +65,10 @@
       display: block;
     }
   }
+
+  /* Outside @scope: Firefox does not paint scoped ::placeholder rules, although it reports them as applied. */
+  .so-textarea__field::placeholder {
+    color: var(--so-textarea-hint-color, var(--so-text-muted));
+    opacity: 1;
+  }
 }

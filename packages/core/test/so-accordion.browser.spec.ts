@@ -87,8 +87,8 @@ describe('appearance', () => {
   it('joins adjacent panels with a single separator and rounded outer corners', () => {
     mount(panel + panel + panel)
     const styles = panels().map(p => getComputedStyle(p))
-    expect(styles.map(s => s.borderTopWidth)).toEqual(['1px', '0px', '0px'])
-    expect(styles.map(s => s.borderBottomWidth)).toEqual(['1px', '1px', '1px'])
+    expect(styles.map(s => s.borderTopWidth)).toEqual(['1px', '1px', '1px'])
+    expect(styles.map(s => s.borderBottomWidth)).toEqual(['0px', '0px', '1px'])
     expect(styles.map(s => s.borderTopLeftRadius)).toEqual(['8px', '0px', '0px'])
     expect(styles.map(s => s.borderBottomRightRadius)).toEqual(['0px', '0px', '8px'])
     expect(panels()[1]!.getBoundingClientRect().top).toBe(panels()[0]!.getBoundingClientRect().bottom)

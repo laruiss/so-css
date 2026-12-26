@@ -16,14 +16,18 @@
       color: var(--so-accordion-color, var(--so-text));
     }
 
-    /* Adjacent panels share one separator; only the outer corners are rounded. */
+    /*
+     * Adjacent panels share one separator; only the outer corners are rounded.
+     * The separator belongs to the panel painted last: at fractional positions,
+     * its background could otherwise cover the border of the previous one.
+     */
     .so-accordion + :scope {
-      border-block-start: 0;
       border-start-start-radius: 0;
       border-start-end-radius: 0;
     }
 
     :scope:has(+ .so-accordion) {
+      border-block-end: 0;
       border-end-start-radius: 0;
       border-end-end-radius: 0;
     }

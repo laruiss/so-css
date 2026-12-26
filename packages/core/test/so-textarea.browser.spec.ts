@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { commands, server, userEvent } from 'vitest/browser'
-import { cleanup, computed, injectCss, mount } from '../../../test/css-fixtures.ts'
+import { cleanup, computed, injectCss, mount, renderedColor } from '../../../test/css-fixtures.ts'
 import messages from '../contracts/so-textarea/messages.html?raw'
 import options from '../contracts/so-textarea/options.html?raw'
 import component from '../src/styles/components/so-textarea.css?raw'
@@ -90,4 +90,13 @@ it('uses its border token', () => {
   document.documentElement.style.setProperty('--so-textarea-border-color', 'rgb(1, 2, 3)')
   mount(html)
   expect(computed('.so-textarea__field', 'border-top-color')).toBe('rgb(1, 2, 3)')
+})
+
+it('paints the placeholder with the hint color', async () => {
+  // Rendered pixels: Firefox reports styles it does not paint.
+  document.documentElement.style.setProperty('--so-textarea-hint-color', 'rgb(200, 0, 0)')
+  mount(html.replace('<textarea', '<textarea placeholder="████████" style="font: 40px/1 monospace; padding: 0; width: 160px"'))
+  const [red, green, blue] = await renderedColor(field(), 0.3, 0.2)
+  expect(red).toBeGreaterThan(150)
+  expect(Math.max(green, blue)).toBeLessThan(60)
 })

@@ -72,7 +72,7 @@ The error message appears when the value breaks a native constraint (`required`,
 | `minLines` | `number` | `3` | Minimum visible lines. |
 | `maxLines` | `number` | `12` | Lines after which the field scrolls. |
 
-Every other attribute and listener (`name`, `required`, `autocomplete`, `disabled`…) goes to the native field, except `class` and `style`, which stay on the root element.
+Every other attribute and listener (`name`, `required`, `placeholder`, `autocomplete`, `disabled`…) goes to the native field, except `class` and `style`, which stay on the root element.
 
 ## Slots
 
@@ -90,7 +90,7 @@ Every other attribute and listener (`name`, `required`, `autocomplete`, `disable
 | `--so-textarea-color` | `var(--so-text)` | Text color. |
 | `--so-textarea-border-color` | `var(--so-text-muted)` | Border color. |
 | `--so-textarea-error-color` | red, light or dark | Error message, and border of an invalid field. |
-| `--so-textarea-hint-color` | `var(--so-text-muted)` | Hint color. |
+| `--so-textarea-hint-color` | `var(--so-text-muted)` | Hint and placeholder color. |
 | `--so-textarea-radius` | `var(--so-radius)` | Corner radius. |
 | `--so-textarea-padding` | `0.625rem` | Padding of the field. |
 | `--so-textarea-gap` | `0.375rem` | Space between the label, the field and the messages. |

@@ -213,7 +213,7 @@ const schemes = [
       <section id="observation">
         <h2>Your observation</h2>
         <p>Go out tonight, look up, and write down what you see: the phase, the color, the landmarks you recognize.</p>
-        <SoTextarea label="What did you see?" hint="Your note stays on this page. It is not sent anywhere, and it is lost when you reload." error="Write at least 10 characters." required minlength="10" autocomplete="off" />
+        <SoTextarea label="What did you see?" placeholder="If you add more lines, this field grows in height." hint="Your note stays on this page. It is not sent anywhere, and it is lost when you reload." error="Write at least 10 characters." required minlength="10" autocomplete="off" />
       </section>
 
       <section id="page">
