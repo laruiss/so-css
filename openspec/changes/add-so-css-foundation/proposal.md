@@ -34,7 +34,8 @@ The web platform can now do natively, in CSS and HTML, much of what component li
 ## Impact
 
 - New repository: monorepo structure and tooling (Vite, Vitest browser mode on Chromium, Firefox and WebKit, vue-tsc, ESLint, publint), with a setup modeled on `vue-dsfr`.
-- Releases: release-please (Release PRs, linked versions for all packages) in GitHub Actions, then npm publishing via trusted publishing (OIDC) with provenance.
+- Continuous integration: a GitHub Actions workflow runs lint, build, type checks, publint, the full test suite on all three engines and the docs build, on pull requests and on pushes to `main`.
+- Releases: release-please (Release PRs, linked versions for all packages) in GitHub Actions, only once the tests pass on `main`, then npm publishing via trusted publishing (OIDC) with provenance.
 - Dependencies: `vue` as a peerDependency; TypeScript stays on 6.x until `vue-tsc` supports TypeScript 7.
 - npm publishing: `@so-css/core` and `@so-css/vue` (the `so-css` npm organization must be reserved).
 - Public API: named exports only; a `@so-css/vue/meta` subpath with an `unplugin-vue-components` resolver that also imports the CSS of each component used.

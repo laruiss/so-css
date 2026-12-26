@@ -109,6 +109,8 @@ Deviations:
 
 - **Unit tests** (Vitest, jsdom): each adapter renders exactly the contract markup for a given set of props.
 - **Behavior tests** (Vitest browser mode, Playwright) on `chromium`, `firefox` and `webkit`, filtered by the declared engines (D6). They can target the contract in plain HTML, which makes them reusable by future adapters.
+- **Continuous integration** (`.github/workflows/test.yml`), on every pull request and every push to `main`: lint, build, type checks, publint, all Vitest projects and the docs build. The build runs before the type checks and tests, which resolve `@so-css/*` through the built packages.
+- **Releases wait for the tests** (D9): `release.yml` calls `test.yml` as a reusable workflow on every push to `main`, and its release and publishing jobs only run if it succeeds. `test.yml` itself is only triggered by pull requests, so that a push to `main` does not run the tests twice.
 
 ## Risks / Trade-offs
 
@@ -121,6 +123,7 @@ Deviations:
 - [JSX typing of `commandfor` and `popovertarget` is uncertain for a future React adapter] → to be handled in the change that adds React.
 - [release-please's `node-workspace` plugin may mishandle pnpm's `workspace:` protocol] → verify during setup; if needed, let pnpm rewrite `workspace:` specifiers at publish time and exclude them from the plugin.
 - [Linked versions produce "empty" releases of a package whose content did not change] → accepted; the changelog makes it clear which package actually changed.
+- [GitHub does not trigger workflows on a Release PR created with the default token, so it may show no test check] → accepted; the tests run after the merge, before any tag, GitHub Release or npm publication.
 
 ## Open Questions
 

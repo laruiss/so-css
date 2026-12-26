@@ -1,4 +1,4 @@
-import { mkdtemp, readFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { buildCompat, readDeclarations } from '../scripts/build-compat.ts'
@@ -11,7 +11,9 @@ describe('compatibility declarations build', () => {
   })
 
   it('publishes declarations readable by consumers', async () => {
-    const out = await mkdtemp(resolve(import.meta.dirname, '.tmp/compat-'))
+    const tmp = resolve(import.meta.dirname, '.tmp')
+    await mkdir(tmp, { recursive: true })
+    const out = await mkdtemp(resolve(tmp, 'compat-'))
     await buildCompat(fixtures, out)
     const { declarations, ENGINES } = await import(/* @vite-ignore */ join(out, 'index.js'))
     expect(ENGINES).toEqual(['chromium', 'gecko', 'webkit'])

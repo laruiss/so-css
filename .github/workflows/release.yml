@@ -10,7 +10,13 @@ permissions:
   id-token: write # npm trusted publishing (OIDC) and provenance
 
 jobs:
+  test:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/test.yml
+
   release-please:
+    needs: test
     runs-on: ubuntu-latest
     outputs:
       releases_created: ${{ steps.release.outputs.releases_created }}
