@@ -58,7 +58,7 @@ The demo SHALL NOT send or store the text that visitors type, and SHALL tell the
 
 ### Requirement: Components can be located in the demo
 
-The demo SHALL list the components it uses, with links to the places that use each of them.
+The demo SHALL list every component of the library, with links to the places that use each of them.
 
 #### Scenario: Going to a component
 

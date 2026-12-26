@@ -10,9 +10,13 @@ import { resolve } from 'node:path'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { toComponentId } from '../../packages/vue/src/meta/resolver.ts'
 
 const root = resolve(import.meta.dirname, '../../examples/demo')
 const dist = resolve(root, 'dist')
+
+/** Id of every component of the library, from its stylesheets. */
+const components = readdirSync(resolve(root, '../../packages/core/src/styles/components')).map(file => file.replace(/\.css$/, '')).sort()
 
 let server: PreviewServer
 let browser: Browser
@@ -46,16 +50,9 @@ describe('demo app', () => {
   })
 
   it('uses every component', async () => {
-    for (const name of [
-      'readable-text',
-      'toc',
-      'shape-wrap',
-      'dialog',
-      'accordion',
-      'tooltip',
-      'textarea',
-    ])
-      expect(await page.locator(`.so-${name}`).count(), name).toBeGreaterThan(0)
+    expect(components.length).toBeGreaterThan(0)
+    for (const id of components)
+      expect(await page.locator(`.${id}`).count(), id).toBeGreaterThan(0)
   })
 
   it('links every entry of the table of contents to a section', async () => {
@@ -66,8 +63,10 @@ describe('demo app', () => {
   })
 
   it('links each component of the final list to a place that uses it', async () => {
+    const listed = await page.locator('.components dt').allTextContents()
+    expect(listed.map(name => toComponentId(name.trim())).sort()).toEqual(components)
     const entries = await page.locator('.components dd').all()
-    expect(entries.length).toBe(await page.locator('.components dt').count())
+    expect(entries.length).toBe(listed.length)
     for (const entry of entries) {
       const links = await entry.locator('a[href^="#"]').all()
       expect(links.length).toBeGreaterThan(0)
