@@ -1,0 +1,7 @@
+# Publishes the demo app (examples/demo): static HTML and CSS, no JavaScript.
+[build]
+command = "pnpm demo:build"
+publish = "examples/demo/dist"
+
+[build.environment]
+NODE_VERSION = "24"

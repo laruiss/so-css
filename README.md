@@ -11,6 +11,10 @@ Components work before hydration and with JavaScript disabled. Some of them rely
 
 ```sh
 pnpm install
+pnpm docs:dev     # documentation site with live demos
+pnpm demo:dev     # demo app (examples/demo), published on Netlify
+pnpm examples:dev # integration test app (examples/vue-app)
+pnpm test         # full test suite
 ```
 
 ## License

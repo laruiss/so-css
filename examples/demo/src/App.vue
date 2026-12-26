@@ -1,0 +1,366 @@
+<script setup lang="ts">
+// Components and their CSS come from soCssResolver. This code runs at build time only.
+const sections = [
+  {
+    id: 'surface',
+    label: 'The surface',
+    children: [
+      { id: 'landmarks', label: 'Three landmarks' },
+    ],
+  },
+  { id: 'phases', label: 'A month of phases' },
+  { id: 'colors', label: 'What color is it?' },
+  { id: 'eclipse', label: 'In Earth’s shadow' },
+  { id: 'page', label: 'About this page' },
+]
+
+const landmarks = [
+  {
+    id: 'tranquility',
+    name: 'Sea of Tranquility',
+    kind: 'Lava plain',
+    size: 'About 870 km across',
+    text: 'A basalt plain, dark because its rock is rich in iron. Apollo 11 landed near its southern edge on 20 July 1969.',
+    look: 'Right of center, easy to see with the naked eye.',
+  },
+  {
+    id: 'tycho',
+    name: 'Tycho',
+    kind: 'Impact crater',
+    size: 'About 85 km across',
+    text: 'One of the youngest large craters, roughly 108 million years old. Its bright rays cross much of the near side.',
+    look: 'Far south, brightest around the full moon.',
+  },
+  {
+    id: 'copernicus',
+    name: 'Copernicus',
+    kind: 'Impact crater',
+    size: 'About 93 km across',
+    text: 'A crater with terraced walls and a group of central peaks, formed around 800 million years ago.',
+    look: 'Left of center, best one or two days after first quarter.',
+  },
+]
+
+const phases = [
+  { name: 'New moon', at: 0, rises: 'Rises at sunrise' },
+  { name: 'Waxing crescent', at: 0.125, rises: 'Rises mid-morning' },
+  { name: 'First quarter', at: 0.25, rises: 'Rises around noon' },
+  { name: 'Waxing gibbous', at: 0.375, rises: 'Rises mid-afternoon' },
+  { name: 'Full moon', at: 0.5, rises: 'Rises at sunset' },
+  { name: 'Waning gibbous', at: 0.625, rises: 'Rises mid-evening' },
+  { name: 'Last quarter', at: 0.75, rises: 'Rises around midnight' },
+  { name: 'Waning crescent', at: 0.875, rises: 'Rises before dawn' },
+]
+
+/** Lit part of the disc, as seen from the northern hemisphere (drawn waxing, mirrored when waning). */
+function litPath(at: number): string {
+  const terminator = Math.cos(2 * Math.PI * at)
+  return `M0 -1A1 1 0 0 1 0 1A${Math.abs(terminator).toFixed(3)} 1 0 0 ${terminator > 0
+    ? 0
+    : 1} 0 -1Z`
+}
+
+const colors = [
+  { name: 'High in the sky', background: '#eef0f3' },
+  { name: 'Near the horizon', background: '#f0a541' },
+  { name: 'Total eclipse', background: '#7d2415' },
+  { name: 'Earthshine', background: '#26364f' },
+  { name: 'The actual rock', background: '#4c4a48' },
+]
+
+const accents = [
+  { id: 'tide', label: 'Tide' },
+  { id: 'harvest', label: 'Harvest' },
+  { id: 'eclipse', label: 'Eclipse' },
+]
+const schemes = [
+  { id: 'system', label: 'System' },
+  { id: 'light', label: 'Light' },
+  { id: 'dark', label: 'Dark' },
+]
+</script>
+
+<template>
+  <SoReadableText as="header" class="masthead">
+    <a href="#top">The Moon</a>
+    <a href="https://github.com/laruiss/so-css">so-css on GitHub</a>
+  </SoReadableText>
+
+  <div id="top" class="hero">
+    <SoReadableText as="h1" class="hero__title">
+      Half of it is always lit
+    </SoReadableText>
+  </div>
+
+  <div class="layout">
+    <aside class="aside">
+      <SoToc :items="sections" label="On this page" />
+      <p class="unsupported unsupported--toc">
+        Your browser does not highlight the current section yet. The links still work.
+      </p>
+    </aside>
+
+    <main>
+      <p class="lead">
+        A short field guide to the Moon. It is also a demo: the menu follows your reading, text wraps around shapes and dialogs open, all without a single line of JavaScript on this page.
+      </p>
+      <p class="unsupported unsupported--page">
+        This page uses recent CSS and HTML that your browser does not fully support, so some parts may look plain or not respond.
+      </p>
+
+      <section id="surface">
+        <h2>The surface</h2>
+        <SoShapeWrap src="/moon.svg" alt="Drawing of the near side of the Moon, with dark plains and bright craters" margin="1.5rem" class="moon">
+          <p>Look up on a clear night and you always see the same face. The Moon turns once on its axis in the time it takes to go around Earth, so the far side stayed unknown until a Soviet probe, Luna 3, photographed it in 1959.</p>
+          <p>The dark patches are called seas, or maria. Early observers thought they might hold water. They are plains of basalt, left by lava that filled huge impact basins billions of years ago. The brighter areas around them are older highlands, covered in craters.</p>
+          <p>With no air and no rain, almost nothing wears the surface down. A footprint left by an astronaut can last for millions of years.</p>
+        </SoShapeWrap>
+
+        <h3 id="landmarks">
+          Three landmarks
+        </h3>
+        <p>You can find these with binoculars. Pick one to see where to look.</p>
+        <ul class="landmarks">
+          <li v-for="landmark in landmarks" :key="landmark.id">
+            <button type="button" class="button" :commandfor="landmark.id" command="show-modal">
+              {{ landmark.name }}
+            </button>
+          </li>
+        </ul>
+        <SoDialog v-for="landmark in landmarks" :id="landmark.id" :key="landmark.id" :title="landmark.name" closedby="any">
+          <p class="landmark__facts">
+            {{ landmark.kind }}. {{ landmark.size }}.
+          </p>
+          <p>{{ landmark.text }}</p>
+          <p><strong>Where to look:</strong> {{ landmark.look }}</p>
+          <template #actions>
+            <button type="button" class="button" :commandfor="landmark.id" command="close">
+              Done
+            </button>
+          </template>
+        </SoDialog>
+      </section>
+
+      <section id="phases">
+        <h2>A month of phases</h2>
+        <p>The Sun always lights one half of the Moon. What changes is how much of that half faces us. The full cycle takes about 29.5 days, and the phase also tells you when the Moon rises.</p>
+        <ol class="phases">
+          <li v-for="phase in phases" :key="phase.name">
+            <svg viewBox="-1.05 -1.05 2.1 2.1" aria-hidden="true">
+              <circle r="1" class="phases__dark" />
+              <path v-if="phase.at" :d="litPath(phase.at)" :transform="phase.at > 0.5 ? 'scale(-1 1)' : undefined" class="phases__lit" />
+            </svg>
+            <strong>{{ phase.name }}</strong>
+            <span>{{ phase.rises }}</span>
+          </li>
+        </ol>
+        <p class="note">
+          Drawn as seen from the northern hemisphere. In the southern hemisphere, the lit side is reversed.
+        </p>
+      </section>
+
+      <section id="colors">
+        <h2>What color is it?</h2>
+        <p>It looks white against a black sky, but its rock is about as dark as worn asphalt. Near the horizon, the air scatters blue light away and the Moon turns orange. The browser chose the text color of each label below to suit its background.</p>
+        <ul class="colors">
+          <li v-for="color in colors" :key="color.name">
+            <SoReadableText mode="contrast" :background="color.background" class="colors__label">
+              {{ color.name }}
+            </SoReadableText>
+          </li>
+        </ul>
+      </section>
+
+      <section id="eclipse">
+        <h2>In Earth’s shadow</h2>
+        <SoShapeWrap side="end" shape="polygon(100% 0, 100% 100%, 0 50%)" margin="1rem" class="cone">
+          <template #visual>
+            <div class="cone__shadow" />
+          </template>
+          <p>Earth casts a cone of shadow about 1.4 million kilometers long, pointing away from the Sun. The Moon crosses it only when it is full, and only if the three bodies line up closely enough. Its orbit is tilted by about five degrees, so most months it passes above or below.</p>
+          <p>At the Moon’s distance the shadow is still more than twice as wide as the Moon, which is why totality can last over an hour and a half. The Moon does not vanish: sunlight bent through our atmosphere still reaches it, tinted red by every sunrise and sunset on Earth at once.</p>
+          <p>You can watch a lunar eclipse without any protection for your eyes.</p>
+        </SoShapeWrap>
+      </section>
+
+      <section id="page">
+        <h2>About this page</h2>
+        <p>It was written with Vue components, rendered to HTML at build time and published without scripts. The controls below are plain radio buttons: CSS reads which one is checked, and every color follows from a single seed.</p>
+        <form class="controls">
+          <fieldset>
+            <legend>Accent</legend>
+            <label v-for="(accent, index) in accents" :key="accent.id">
+              <input :id="`accent-${accent.id}`" type="radio" name="accent" :checked="index === 0">
+              {{ accent.label }}
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend>Color scheme</legend>
+            <label v-for="(scheme, index) in schemes" :key="scheme.id">
+              <input :id="`scheme-${scheme.id}`" type="radio" name="scheme" :checked="index === 0">
+              {{ scheme.label }}
+            </label>
+          </fieldset>
+        </form>
+        <h3>Where the components are</h3>
+        <dl class="components">
+          <dt>SoReadableText</dt>
+          <dd>The title and the bar at the top, which change color with what is behind them, and the color labels.</dd>
+          <dt>SoToc</dt>
+          <dd>The menu, which marks the section you are reading.</dd>
+          <dt>SoShapeWrap</dt>
+          <dd>The text around the Moon and along Earth’s shadow.</dd>
+          <dt>SoDialog</dt>
+          <dd>The three landmarks.</dd>
+        </dl>
+        <p><a href="https://github.com/laruiss/so-css/tree/main/examples/demo">Read the source of this page</a></p>
+      </section>
+    </main>
+  </div>
+</template>
+
+<style>
+:root {
+  --so-seed: oklch(50% 0.13 245);
+}
+:root:has(#accent-harvest:checked) { --so-seed: oklch(54% 0.13 60); }
+:root:has(#accent-eclipse:checked) { --so-seed: oklch(48% 0.16 28); }
+:root:has(#scheme-light:checked) { color-scheme: light; }
+:root:has(#scheme-dark:checked) { color-scheme: dark; }
+
+/* The seed is dark enough for text on light surfaces: lift it on dark ones. */
+:root {
+  --so-accent: light-dark(var(--so-seed), oklch(from var(--so-seed) 78% c h));
+}
+
+body {
+  margin: 0;
+  background: var(--so-surface);
+  color: var(--so-text);
+  font: 1.0625rem/1.65 'Avenir Next', Avenir, 'Segoe UI', system-ui, sans-serif;
+}
+
+main a { color: var(--so-accent); }
+:focus-visible { outline: 3px solid var(--so-accent); outline-offset: 3px; }
+
+/* Blends with the whole page scrolling underneath. */
+.masthead {
+  position: fixed;
+  z-index: 1;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  font-weight: 600;
+  pointer-events: none;
+}
+.masthead a { color: inherit; text-decoration: none; pointer-events: auto; }
+.masthead a:hover { text-decoration: underline; }
+.masthead :focus-visible { outline-color: currentColor; }
+
+/* Night on one side, day on the other: the title crosses the line. */
+.hero {
+  display: grid;
+  align-items: center;
+  min-height: min(82svh, 46rem);
+  padding: 5rem clamp(1rem, 4vw, 3rem) 3rem;
+  isolation: isolate;
+  background: radial-gradient(circle at 105% 50%, #e9ecf0 0 62%, #0a0c11 62.1%);
+}
+.hero__title {
+  max-width: 9ch;
+  margin: 0;
+  font-size: clamp(3.25rem, 13.5vw, 12rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 42rem);
+  gap: clamp(2rem, 7vw, 7rem);
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: 4rem clamp(1rem, 4vw, 3rem) 8rem;
+}
+.aside { position: sticky; top: 5rem; align-self: start; }
+.lead { margin-top: 0; font-size: 1.375rem; line-height: 1.5; text-wrap: pretty; }
+
+section { margin-top: 5.5rem; }
+section, h3 { scroll-margin-top: 4.5rem; }
+section > h2 { margin: 0 0 1rem; font-size: 2.25rem; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+h3 { margin: 2.5rem 0 0.5rem; font-size: 1.25rem; }
+
+.moon .so-shape-wrap__visual { width: 20rem; }
+.moon p:first-of-type, .cone p:first-of-type { margin-top: 0; }
+
+.button {
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-radius: var(--so-radius);
+  background: var(--so-accent);
+  color: var(--so-on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.button:hover { background: var(--so-accent-hover); }
+.landmarks { display: flex; flex-wrap: wrap; gap: 0.75rem; padding: 0; list-style: none; }
+.landmark__facts { color: var(--so-text-muted); }
+.so-dialog__body p { margin: 0 0 0.75rem; }
+
+.phases {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 2rem 1rem;
+  margin: 2rem 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.35;
+}
+.phases svg { display: block; width: 4.5rem; margin-bottom: 0.75rem; }
+.phases__dark { fill: #20242d; stroke: var(--so-border); stroke-width: 0.03; }
+.phases__lit { fill: #e4e7ec; }
+.phases strong, .phases span { display: block; }
+.phases span, .note { color: var(--so-text-muted); font-size: 0.9375rem; }
+
+.colors { margin: 2rem 0; padding: 0; list-style: none; --so-readable-text-padding: 1.1rem 1.25rem; --so-readable-text-radius: 0; }
+.colors__label { display: block; font-weight: 600; }
+
+.cone .so-shape-wrap__visual { width: 22rem; }
+.cone__shadow { aspect-ratio: 1; background: linear-gradient(90deg, #7d2415, #20242d 70%); clip-path: polygon(100% 0, 100% 100%, 0 50%); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; margin: 2rem 0; }
+.controls fieldset { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; padding: 0; border: 0; }
+.controls legend { margin-bottom: 0.25rem; padding: 0; font-weight: 600; }
+.controls label { display: flex; align-items: center; gap: 0.4rem; min-height: 2.25rem; cursor: pointer; }
+.controls input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--so-accent); }
+.components dt { font-weight: 600; }
+.components dd { margin: 0 0 0.75rem; }
+
+/* CSS-only notices for browsers missing a feature. */
+.unsupported { display: none; color: var(--so-text-muted); font-size: 0.875rem; }
+@supports not (scroll-target-group: auto) {
+  .unsupported--toc { display: block; }
+}
+@supports not (color: contrast-color(red)) {
+  .unsupported--page { display: block; }
+}
+
+/* Without empty margins on the sides, a fixed bar would cover the text. */
+@media (max-width: 74rem) {
+  .masthead { position: absolute; }
+}
+@media (max-width: 52rem) {
+  .hero { background: radial-gradient(circle at 160vw 50%, #e9ecf0 0 110vw, #0a0c11 calc(110vw + 1px)); }
+  .layout { grid-template-columns: minmax(0, 1fr); padding-top: 2.5rem; }
+  .aside { position: static; }
+}
+@media (max-width: 34rem) {
+  section > h2 { font-size: 1.875rem; }
+  .lead { font-size: 1.2rem; }
+  .moon .so-shape-wrap__visual, .cone .so-shape-wrap__visual { width: 9.5rem; }
+}
+</style>

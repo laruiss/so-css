@@ -20,6 +20,9 @@
     "test:browser": "vitest run --project browser",
     "docs:dev": "pnpm build && pnpm --filter @so-css/docs dev",
     "docs:build": "pnpm build && pnpm --filter @so-css/docs build",
+    "examples:dev": "pnpm build && pnpm --filter @so-css/example-vue-app dev",
+    "demo:dev": "pnpm build && pnpm --filter @so-css/demo dev",
+    "demo:build": "pnpm build && pnpm --filter @so-css/demo build",
     "test:integration": "pnpm build && vitest run --project integration"
   },
   "devDependencies": {
