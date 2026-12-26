@@ -122,7 +122,7 @@ describe('accessibility and theming', () => {
   })
 
   it('fades in, unless the user prefers reduced motion', async () => {
-    document.documentElement.style.setProperty('--so-duration', '2s')
+    document.documentElement.style.setProperty('--so-duration', '10s')
     setup()
     await hover()
     expect(tooltip().getAnimations().length).toBe(0)

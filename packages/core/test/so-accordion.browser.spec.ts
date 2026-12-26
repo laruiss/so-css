@@ -106,34 +106,34 @@ describe('height animation', () => {
   const animates = CSS.supports('interpolate-size', 'allow-keywords')
   const height = (): number => panels()[0]!.getBoundingClientRect().height
 
-  /** Opens a tall panel with a slow transition and returns its height once opening has started. */
-  async function openTall(): Promise<{ closed: number, opening: number }> {
-    document.documentElement.style.setProperty('--so-duration', '3s')
+  /**
+   * Opens a tall panel and returns its closed height. The transition is far
+   * longer than what the assertions wait for, so a full height reached in time
+   * can only mean there is no animation, however slow the machine is.
+   */
+  function openTall(): number {
+    document.documentElement.style.setProperty('--so-duration', '60s')
     mount(panel.replace('No.', '<div style="height: 1000px"></div>'))
     const closed = height()
     panels()[0]!.open = true
-    await new Promise(resolve => setTimeout(resolve, 100))
-    return {
-      closed,
-      opening: height(),
-    }
+    return closed
   }
 
   it.runIf(animates)('opens gradually', async () => {
     await commands.emulateReducedMotion('no-preference')
-    const { closed, opening } = await openTall()
-    expect(opening).toBeGreaterThan(closed)
-    expect(opening).toBeLessThan(closed + 1000)
+    const closed = openTall()
+    await expect.poll(height, { timeout: 5000 }).toBeGreaterThan(closed)
+    expect(height()).toBeLessThan(closed + 1000)
   })
 
   it.skipIf(animates)('opens at full height at once elsewhere', async () => {
     await commands.emulateReducedMotion('no-preference')
-    const { closed, opening } = await openTall()
-    expect(opening).toBeGreaterThanOrEqual(closed + 1000)
+    const closed = openTall()
+    await expect.poll(height).toBeGreaterThanOrEqual(closed + 1000)
   })
 
   it('opens at full height at once when the user prefers reduced motion', async () => {
-    const { closed, opening } = await openTall()
-    expect(opening).toBeGreaterThanOrEqual(closed + 1000)
+    const closed = openTall()
+    await expect.poll(height).toBeGreaterThanOrEqual(closed + 1000)
   })
 })
