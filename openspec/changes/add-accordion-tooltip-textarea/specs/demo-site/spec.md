@@ -56,6 +56,15 @@ The demo SHALL NOT send or store the text that visitors type, and SHALL tell the
 - **WHEN** a visitor types in the field and uses the page
 - **THEN** no request containing the text is sent, and the text does not appear in the URL
 
+### Requirement: Components can be located in the demo
+
+The demo SHALL list the components it uses, with links to the places that use each of them.
+
+#### Scenario: Going to a component
+
+- **WHEN** a visitor follows a link in the description of a component
+- **THEN** the page moves to a place where that component is used
+
 ### Requirement: Tooltips of the demo are not essential
 
 Any information shown in a tooltip of the demo SHALL also be available elsewhere on the page without a tooltip.

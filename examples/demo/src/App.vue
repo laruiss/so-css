@@ -106,7 +106,7 @@ const schemes = [
     </SoReadableText>
   </div>
 
-  <div class="layout">
+  <div id="menu" class="layout">
     <aside class="aside">
       <SoToc :items="sections" label="On this page" />
       <p class="unsupported unsupported--toc">
@@ -244,19 +244,19 @@ const schemes = [
         <h3>Where the components are</h3>
         <dl class="components">
           <dt>SoReadableText</dt>
-          <dd>The title and the bar at the top, which change color with what is behind them, and the color labels.</dd>
+          <dd><a href="#top">The title</a> and the bar at the top, which change color with what is behind them, and <a href="#colors">the color labels</a>.</dd>
           <dt>SoToc</dt>
-          <dd>The menu, which marks the section you are reading.</dd>
+          <dd><a href="#menu">The menu</a>, which marks the section you are reading.</dd>
           <dt>SoShapeWrap</dt>
-          <dd>The text around the Moon and along Earth’s shadow.</dd>
+          <dd>The text around <a href="#surface">the Moon</a> and along <a href="#eclipse">Earth’s shadow</a>.</dd>
           <dt>SoDialog</dt>
-          <dd>The three landmarks.</dd>
+          <dd>The descriptions of <a href="#landmarks">the three landmarks</a>, when you activate their buttons.</dd>
           <dt>SoTooltip</dt>
-          <dd>The size of each landmark, when you hover or focus its button.</dd>
+          <dd>The size of <a href="#landmarks">each landmark</a>, when you hover or focus its button.</dd>
           <dt>SoAccordion</dt>
-          <dd>The common questions.</dd>
+          <dd><a href="#questions">The common questions</a>.</dd>
           <dt>SoTextarea</dt>
-          <dd>The field for your observation, which grows with your text.</dd>
+          <dd><a href="#observation">The field for your observation</a>, which grows with your text.</dd>
         </dl>
         <p><a href="https://github.com/laruiss/so-css/tree/main/examples/demo">Read the source of this page</a></p>
       </section>

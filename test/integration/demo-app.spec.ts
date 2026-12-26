@@ -65,6 +65,17 @@ describe('demo app', () => {
       expect(await page.locator((await link.getAttribute('href'))!).count()).toBe(1)
   })
 
+  it('links each component of the final list to a place that uses it', async () => {
+    const entries = await page.locator('.components dd').all()
+    expect(entries.length).toBe(await page.locator('.components dt').count())
+    for (const entry of entries) {
+      const links = await entry.locator('a[href^="#"]').all()
+      expect(links.length).toBeGreaterThan(0)
+      for (const link of links)
+        expect(await page.locator((await link.getAttribute('href'))!).count()).toBe(1)
+    }
+  })
+
   it('links to the documentation and the repository', async () => {
     const nav = page.getByRole('navigation', { name: 'Project' })
     expect(await nav.getByRole('link', { name: 'Docs' }).getAttribute('href')).toBe('https://so-css.netlify.app/')
