@@ -1,0 +1,92 @@
+/*
+ * so-sticky-header: page header that stays at the top.
+ *
+ * Where the engine can tell that the header is stuck, it looks raised
+ * and, on request, leaves the view while the page scrolls down. Elsewhere it simply
+ * stays visible: its background and border are enough to separate it.
+ */
+@layer so.reset, so.tokens, so.components;
+
+@layer so.components {
+  /* Targets of in-page links stop below the header. */
+  :root:has(.so-sticky-header) {
+    scroll-padding-top: var(--so-sticky-header-height, 4rem);
+  }
+
+  /*
+   * The scrolling direction is a state of the scrolling area. The container is
+   * named, as the header, which is closer, would answer an unnamed query.
+   */
+  :root:has(.so-sticky-header) {
+    container: so-scroller / scroll-state;
+  }
+
+  @scope (.so-sticky-header) {
+    :scope {
+      position: sticky;
+      z-index: var(--so-sticky-header-z-index, 1);
+      top: 0;
+      container-type: scroll-state;
+
+      /* Its box stays in place when the bar is hidden: let clicks through. */
+      pointer-events: none;
+    }
+
+    .so-sticky-header__bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--so-sticky-header-gap, 0.5rem 1rem);
+      min-height: var(--so-sticky-header-height, 4rem);
+      padding: var(--so-sticky-header-padding, 0.5rem var(--so-space));
+      border-bottom: 1px solid var(--so-sticky-header-border-color, var(--so-border));
+      background-color: var(--so-sticky-header-bg, var(--so-surface));
+      color: var(--so-sticky-header-color, var(--so-text));
+      pointer-events: auto;
+    }
+
+    @container scroll-state(stuck: top) {
+      /* Black hardly shows on a dark page: there, the shadow is a gray lighter than the page. */
+      .so-sticky-header__bar {
+        background-color: var(
+          --so-sticky-header-stuck-bg,
+          var(--so-sticky-header-bg, light-dark(oklch(from var(--so-seed) 90% 0.015 h), var(--so-surface-raised)))
+        );
+        box-shadow: var(
+          --so-sticky-header-shadow,
+          0 2px 10px light-dark(rgb(0 0 0 / 0.15), oklch(from var(--so-seed) 55% 0.02 h))
+        );
+      }
+
+      /* On the way up, the bar is a little lighter, but still not as when it is released. */
+      @container so-scroller scroll-state(scrolled: top) {
+        .so-sticky-header__bar {
+          background-color: var(
+            --so-sticky-header-up-bg,
+            var(
+              --so-sticky-header-stuck-bg,
+              var(--so-sticky-header-bg, light-dark(oklch(from var(--so-seed) 94% 0.01 h), oklch(from var(--so-seed) 28% 0.02 h)))
+            )
+          );
+        }
+      }
+
+      /* The bar comes back for keyboard users as soon as focus enters it. */
+      @container so-scroller scroll-state(scrolled: bottom) {
+        :scope[data-auto-hide]:not(:focus-within) .so-sticky-header__bar {
+          translate: 0 calc(-100% - 1rem);
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .so-sticky-header__bar {
+        transition:
+          translate var(--so-duration) var(--so-easing),
+          background-color var(--so-duration) var(--so-easing),
+          box-shadow var(--so-duration) var(--so-easing);
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import vue from '@vitejs/plugin-vue'
 import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
-import { accessibleProperties, emulateColorScheme, emulateReducedMotion, isVisibleWithoutJs, mouseClickAt, serveCrossOrigin } from './test/browser-commands.ts'
+import { accessibleProperties, emulateColorScheme, emulateReducedMotion, isVisibleWithoutJs, mouseClickAt, mouseWheel, serveCrossOrigin } from './test/browser-commands.ts'
 import { excludedFor } from './test/engine-filter.ts'
 
 export default defineConfig({
@@ -42,6 +42,7 @@ export default defineConfig({
               emulateReducedMotion,
               isVisibleWithoutJs,
               mouseClickAt,
+              mouseWheel,
               serveCrossOrigin,
             },
             // Each engine skips the tests of components it does not support.

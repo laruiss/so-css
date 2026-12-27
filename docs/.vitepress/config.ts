@@ -54,6 +54,7 @@ export default defineConfig({
           { text: 'ReadableText', link: '/components/readable-text' },
           { text: 'Select', link: '/components/select' },
           { text: 'ShapeWrap', link: '/components/shape-wrap' },
+          { text: 'StickyHeader', link: '/components/sticky-header' },
           { text: 'Textarea', link: '/components/textarea' },
           { text: 'Toc', link: '/components/toc' },
           { text: 'Tooltip', link: '/components/tooltip' },

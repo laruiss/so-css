@@ -49,6 +49,11 @@
   font-weight: bold;
 }
 
+/* SoStickyHeader makes room for itself on the page: here it only lives in a demo. */
+:root {
+  scroll-padding-top: auto;
+}
+
 .docs-demo {
   margin: 1rem 0;
 }

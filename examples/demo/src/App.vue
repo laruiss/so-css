@@ -112,8 +112,11 @@ const schemes = [
 </script>
 
 <template>
-  <SoReadableText as="header" class="masthead">
-    <a href="#top">The Moon</a>
+  <SoStickyHeader id="masthead" class="masthead">
+    <a class="masthead__home" href="#top" interestfor="masthead-hint" aria-describedby="masthead-hint">The Moon</a>
+    <SoTooltip id="masthead-hint" placement="bottom">
+      You are not imagining it: this bar changes its background and gains a shadow when it sticks. It also gets lighter when you scroll back up. All of it is CSS.
+    </SoTooltip>
     <nav aria-label="Project">
       <a href="https://so-css.netlify.app/">Docs</a>
       <a href="https://github.com/laruiss/so-css">
@@ -121,7 +124,7 @@ const schemes = [
         so-css on GitHub
       </a>
     </nav>
-  </SoReadableText>
+  </SoStickyHeader>
 
   <div id="top" class="hero">
     <SoReadableText as="h1" class="hero__title">
@@ -143,6 +146,10 @@ const schemes = [
       </p>
       <p class="unsupported unsupported--page">
         This page uses recent CSS and HTML that your browser does not fully support, so some parts may look plain or not respond.
+      </p>
+
+      <p class="unsupported unsupported--sticky-header">
+        Your browser does not make the bar at the top look raised yet. The bar still stays visible while you scroll.
       </p>
 
       <section id="surface">
@@ -271,7 +278,7 @@ const schemes = [
         <h3>Where the components are</h3>
         <dl class="components">
           <dt>SoReadableText</dt>
-          <dd><a href="#top">The title</a> and the bar at the top, which change color with what is behind them, and <a href="#colors">the color labels</a>.</dd>
+          <dd><a href="#top">The title</a>, which changes color with what is behind it, and <a href="#colors">the color labels</a>.</dd>
           <dt>SoToc</dt>
           <dd><a href="#menu">The menu</a>, which marks the section you are reading.</dd>
           <dt>SoSelect</dt>
@@ -281,9 +288,11 @@ const schemes = [
           <dt>SoDialog</dt>
           <dd>The descriptions of <a href="#landmarks">the three landmarks</a>, when you activate their buttons.</dd>
           <dt>SoTooltip</dt>
-          <dd>The size of <a href="#landmarks">each landmark</a>, when you hover or focus its button.</dd>
+          <dd>The size of <a href="#landmarks">each landmark</a>, when you hover or focus its button, and a word about <a href="#masthead">the bar at the top</a>.</dd>
           <dt>SoAccordion</dt>
           <dd><a href="#questions">The common questions</a>.</dd>
+          <dt>SoStickyHeader</dt>
+          <dd><a href="#masthead">The bar at the top</a>, which stays visible while you scroll and then looks raised. It is lighter when you scroll back up.</dd>
           <dt>SoTextarea</dt>
           <dd><a href="#observation">The field for your observation</a>, which grows with your text and shows an error message if you leave it with fewer characters than required.</dd>
         </dl>
@@ -317,30 +326,28 @@ body {
 main a { color: var(--so-accent); }
 :focus-visible { outline: 3px solid var(--so-accent); outline-offset: 3px; }
 
-/* Blends with the whole page scrolling underneath. */
 .masthead {
-  position: fixed;
-  z-index: 1;
-  inset: 0 0 auto;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem clamp(1rem, 4vw, 3rem);
+  --so-sticky-header-padding: 0.5rem clamp(1rem, 4vw, 3rem);
   font-weight: 600;
-  pointer-events: none;
+
+  /* Always in view: following a link to it must not move the page. */
+  scroll-margin-top: -4rem;
 }
+/* Fills the free space, so that hovering the bar itself shows its tooltip. */
+.masthead__home { flex: 1; min-height: 2.5rem; }
+/* Below the bar, to leave the shadow it talks about in view. */
+#masthead-hint { --so-tooltip-gap: 1.5rem; }
 .masthead nav { display: flex; gap: clamp(1rem, 3vw, 2rem); }
 .masthead svg { width: 1.2em; height: 1.2em; fill: currentColor; }
-.masthead a { display: inline-flex; align-items: center; gap: 0.4em; color: inherit; text-decoration: none; pointer-events: auto; }
+.masthead a { display: inline-flex; align-items: center; gap: 0.4em; color: inherit; text-decoration: none; }
 .masthead a:hover { text-decoration: underline; }
-.masthead :focus-visible { outline-color: currentColor; }
 
 /* Night on one side, day on the other: the title crosses the line. */
 .hero {
   display: grid;
   align-items: center;
-  min-height: min(82svh, 46rem);
-  padding: 5rem clamp(1rem, 4vw, 3rem) 3rem;
+  min-height: min(82svh - 4rem, 42rem);
+  padding: 3rem clamp(1rem, 4vw, 3rem);
   isolation: isolate;
   background: radial-gradient(circle at 105% 50%, #e9ecf0 0 62%, #0a0c11 62.1%);
 }
@@ -365,8 +372,8 @@ main a { color: var(--so-accent); }
 .lead { margin-top: 0; font-size: 1.375rem; line-height: 1.5; text-wrap: pretty; }
 
 section { margin-top: 5.5rem; }
-section, h3 { scroll-margin-top: 4.5rem; }
-#phase { scroll-margin-top: 7rem; }
+section, h3 { scroll-margin-top: 1rem; }
+#phase { scroll-margin-top: 3rem; }
 .phase { margin-block: 1.5rem; }
 section > h2 { margin: 0 0 1rem; font-size: 2.25rem; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
 h3 { margin: 2.5rem 0 0.5rem; font-size: 1.25rem; }
@@ -424,6 +431,9 @@ h3 { margin: 2.5rem 0 0.5rem; font-size: 1.25rem; }
 @supports not (scroll-target-group: auto) {
   .unsupported--toc { display: block; }
 }
+@supports not (container-type: scroll-state) {
+  .unsupported--sticky-header { display: block; }
+}
 @supports not (interest-delay: 0s) {
   .unsupported--tooltip { display: block; }
 }
@@ -440,10 +450,6 @@ h3 { margin: 2.5rem 0 0.5rem; font-size: 1.25rem; }
   .unsupported--page { display: block; }
 }
 
-/* Without empty margins on the sides, a fixed bar would cover the text. */
-@media (max-width: 79.5rem) {
-  .masthead { position: absolute; }
-}
 @media (max-width: 52rem) {
   .hero { background: radial-gradient(circle at 160vw 50%, #e9ecf0 0 110vw, #0a0c11 calc(110vw + 1px)); }
   .layout { grid-template-columns: minmax(0, 1fr); padding-top: 2.5rem; }

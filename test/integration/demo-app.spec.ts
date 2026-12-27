@@ -81,6 +81,20 @@ describe('demo app', () => {
     expect(await nav.getByRole('link', { name: 'so-css on GitHub' }).getAttribute('href')).toBe('https://github.com/laruiss/so-css')
   })
 
+  it('keeps its header visible, without covering the targets of links', async () => {
+    const bar = page.getByRole('banner')
+    const docs = bar.getByRole('link', { name: 'Docs' })
+    for (const name of ['Common questions', 'A month of phases']) {
+      await page.locator('.so-toc').getByRole('link', { name }).click()
+      const heading = page.getByRole('heading', { name })
+      await expect.poll(async () => (await heading.boundingBox())!.y).toBeLessThan(200)
+      const { y, height } = (await bar.boundingBox())!
+      expect(y).toBe(0)
+      expect((await heading.boundingBox())!.y).toBeGreaterThanOrEqual(height)
+      expect(await docs.isVisible()).toBe(true)
+    }
+  })
+
   it('opens and closes a landmark dialog', async () => {
     const dialog = page.getByRole('dialog', { name: 'Tycho' })
     await page.getByRole('button', { name: 'Tycho' }).click()
@@ -101,6 +115,15 @@ describe('demo app', () => {
     expect(await dialog.textContent()).toContain(size)
     await dialog.getByRole('button', { name: 'Done' }).click()
     await expect.poll(() => dialog.isVisible()).toBe(false)
+  })
+
+  it('explains the changes of its header in a tooltip', async () => {
+    await page.getByRole('banner').getByRole('link', { name: 'The Moon' }).hover()
+    const tooltip = page.locator('#masthead-hint')
+    await expect.poll(() => tooltip.isVisible()).toBe(true)
+    expect((await tooltip.boundingBox())!.y).toBeGreaterThan(70)
+    await page.mouse.move(0, 400)
+    await expect.poll(() => tooltip.isVisible()).toBe(false)
   })
 
   it('opens a question', async () => {
