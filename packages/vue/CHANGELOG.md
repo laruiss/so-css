@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.1.1](https://github.com/laruiss/so-css/compare/vue-v1.1.0...vue-v1.1.1) (2026-12-27)
+
+
+### Miscellaneous Chores
+
+* **vue:** Synchronize so-css versions
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @so-css/core bumped to 1.1.1
+
 ## [1.1.0](https://github.com/laruiss/so-css/compare/vue-v1.0.0...vue-v1.1.0) (2026-12-26)
 
 

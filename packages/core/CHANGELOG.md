@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/laruiss/so-css/compare/core-v1.1.0...core-v1.1.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* keep dialogs centered on pages with a CSS reset ([f516a39](https://github.com/laruiss/so-css/commit/f516a394de39162b7383183fdc2736692a142b29))
+
 ## [1.1.0](https://github.com/laruiss/so-css/compare/core-v1.0.0...core-v1.1.0) (2026-12-26)
 
 
