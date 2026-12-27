@@ -27,7 +27,7 @@ The demo SHALL use each component of the library at least once, as a working par
 #### Scenario: Components present
 
 - **WHEN** a visitor reads the demo
-- **THEN** they find a table of contents, text adapting to its background, text wrapping around shapes, dialogs, disclosure panels, tooltips and a text field
+- **THEN** they find a table of contents, text adapting to its background, text wrapping around shapes, dialogs, disclosure panels, tooltips, a choice field and a text field
 
 #### Scenario: Table of contents targets
 
@@ -72,6 +72,11 @@ The demo SHALL tell visitors when their browser lacks a feature it relies on, an
 - **WHEN** a visitor opens the demo in a browser that cannot animate the opening of a disclosure panel
 - **THEN** a note under the panels says so, and the panels still open and close
 
+#### Scenario: Native menu
+
+- **WHEN** a visitor opens the demo in a browser that cannot style the menu of a choice field
+- **THEN** a note next to the field says that the browser shows its own menu, and the field still works
+
 ### Requirement: Small screens
 
 The demo SHALL be usable on a phone-sized screen without horizontal scrolling.
@@ -106,17 +111,17 @@ The demo and the documentation SHALL be available at public URLs that reflect th
 
 ### Requirement: Text typed in the demo stays on the page
 
-The demo SHALL NOT send or store the text that visitors type, and SHALL tell them so next to the field.
+The demo SHALL NOT send or store the text that visitors type or the option they choose, and SHALL tell them so next to the fields.
 
 #### Scenario: Notice
 
-- **WHEN** a visitor reaches the text field of the demo
-- **THEN** a visible text says that the note stays on the page and is lost on reload
+- **WHEN** a visitor reaches the fields of the demo
+- **THEN** a visible text says that the choice and the note stay on the page and are lost on reload
 
 #### Scenario: No submission
 
-- **WHEN** a visitor types in the field and uses the page
-- **THEN** no request containing the text is sent, and the text does not appear in the URL
+- **WHEN** a visitor chooses an option, types in the text field and uses the page
+- **THEN** no request containing the choice or the text is sent, and neither appears in the URL
 
 ### Requirement: Components can be located in the demo
 
