@@ -209,6 +209,14 @@
 
         .so-carousel__slides {
           scroll-timeline: --so-carousel-list inline;
+
+          /* Slides stop after the shadow, which covers the gap before them. */
+          scroll-padding-inline: 1rem;
+        }
+
+        /* Leaves room for both shadows and the edge of the next slide. */
+        .so-carousel__slide {
+          max-width: calc(100% - 3rem);
         }
 
         .so-carousel__slides::before,

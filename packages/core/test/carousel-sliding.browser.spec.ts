@@ -15,6 +15,8 @@ body { margin: 0 }
 .so-carousel__slide { height: 100px; background: silver }
 `
 
+const hasControls = CSS.supports('selector(::scroll-button(*))')
+
 const list = (): HTMLElement => document.querySelector('.so-carousel__slides')!
 function slides(): HTMLElement[] {
   return [
@@ -25,12 +27,17 @@ function slides(): HTMLElement[] {
 /** Index of the slide aligned with the start of the list, or -1 between slides. */
 function current(): number {
   const { left, right } = list().getBoundingClientRect()
+  // Slides stop after the shadow, except the first one, which has none before it.
+  const padding = Number.parseFloat(getComputedStyle(list()).scrollPaddingInlineStart) || 0
+  const start = list().scrollLeft === 0
+    ? 0
+    : padding
   const rtl = getComputedStyle(list()).direction === 'rtl'
   return slides().findIndex((slide) => {
     const box = slide.getBoundingClientRect()
     return Math.abs(rtl
-      ? box.right - right
-      : box.left - left) < 2
+      ? right - box.right - start
+      : box.left - left - start) < 2
   })
 }
 
@@ -57,6 +64,8 @@ describe('sliding', () => {
   it('follows the arrow keys', async () => {
     mount(carousel)
     list().focus()
+    // WebKit on Linux sometimes ignored a key pressed right after the mount: let the list be painted.
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
     await userEvent.keyboard('{ArrowRight}')
     await expect.poll(current).toBe(1)
     await userEvent.keyboard('{ArrowLeft}')
@@ -91,7 +100,8 @@ describe('slides', () => {
   it('are never wider than the carousel', () => {
     document.documentElement.style.setProperty('--so-carousel-slide-size', '900px')
     mount(carousel)
-    expect(slides()[0]!.offsetWidth).toBe(300)
+    // Without buttons, the edge of the next slide stays visible.
+    expect(slides()[0]!.offsetWidth).toBe(hasControls ? 300 : 252)
   })
 
   it('keep their layout on a page with a CSS reset', () => {
@@ -105,8 +115,6 @@ describe('slides', () => {
     expect(slides()[1]!.offsetLeft).toBeGreaterThan(slides()[0]!.offsetLeft)
   })
 })
-
-const hasControls = CSS.supports('selector(::scroll-button(*))')
 
 it('has generated controls exactly in the engines declared for them', () => {
   expect(hasControls).toBe(server.browser === 'chromium')
@@ -131,6 +139,13 @@ describe.skipIf(hasControls)('without generated controls', () => {
     await expect.poll(shadows).toEqual(['1', '1'])
     list().scrollTo(9999, 0)
     await expect.poll(shadows).toEqual(['1', '0'])
+  })
+
+  it('stops slides after the shadow, which does not cover them', async () => {
+    mount(carousel)
+    slides()[1]!.scrollIntoView({ block: 'nearest', inline: 'start' })
+    await expect.poll(shadows).toEqual(['1', '1'])
+    expect(slides()[1]!.getBoundingClientRect().left - list().getBoundingClientRect().left).toBeCloseTo(16, 0)
   })
 
   it('has no shadow when every slide fits', async () => {

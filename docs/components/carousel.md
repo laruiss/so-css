@@ -71,7 +71,7 @@ There is no automatic sliding: moving content must be easy to pause, which canno
 
 | Token | Default | Description |
 | --- | --- | --- |
-| `--so-carousel-slide-size` | `100%`, a little less without buttons | Width of slides, limited to the width of the carousel. |
+| `--so-carousel-slide-size` | `100%`, a little less without buttons | Width of slides, limited to the width of the carousel. In browsers with the inner shadows, the limit is 3rem less, to keep the edge of the next slide visible. |
 | `--so-carousel-gap` | `var(--so-space)` | Space between slides. |
 | `--so-carousel-shadow-color` | translucent black, or white in dark mode | Color of the inner shadows, in browsers without buttons. |
 | `--so-carousel-button-size` | `2.75rem` | Size of the buttons. |

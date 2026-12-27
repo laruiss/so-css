@@ -71,11 +71,13 @@ When every slide fits, `@container not scroll-state(scrollable: x)` hides the co
 
 There, inner shadows also mark each side where slides are hidden (asked by the user, as macOS and phones hide scrollbars at rest). They are pseudo-elements of the list, positioned from the root, so they stay in place over slides with a background, and they let clicks through. The scroll timeline of the list shows and hides them. A first version had them on the root with `timeline-scope`: it passed in Playwright's WebKit, but Safari 27.3 on iOS found no timeline, so the user saw no shadow. That can only be checked in the simulator or on a device. Scroll timelines are supported from Firefox 159 and Safari 26, and older versions have no shadow. They are white in dark mode, where black does not show.
 
+Where there are shadows, slides stop 1rem after the start of the list (`scroll-padding-inline`), so that the shadow covers the gap and not the slide. Slides are then limited to the width of the carousel minus 3rem, or a full-width slide would be cut on the other side.
+
 Buttons and dots are declared as required features, not as enhancements, as `SoToc` does for its current link: they are controls, not decoration. The documentation therefore shows its warning in Firefox and Safari, with the explanation that sliding still works.
 
 ### D7. Width of slides
 
-`--so-carousel-slide-size` sets the width of slides, the full width by default. A value set by the user is used as is in every engine, so the documentation recommends widths that cut the last visible slide.
+`--so-carousel-slide-size` sets the width of slides, the full width by default. A value set by the user is used in every engine, within the limit described in D6, so the documentation recommends widths that cut the last visible slide.
 
 The buttons and dots share a row under the slides, which keeps the full width for slides on phones.
 
