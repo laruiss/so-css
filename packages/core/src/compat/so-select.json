@@ -1,0 +1,46 @@
+{
+  "$schema": "./schema.json",
+  "component": "so-select",
+  "features": [
+    {
+      "id": "user-invalid",
+      "name": "Validation state after interaction (:user-invalid)",
+      "supports": "selector(:user-invalid)",
+      "bcd": [
+        "css.selectors.user-invalid"
+      ]
+    },
+    {
+      "id": "has",
+      "name": ":has() selector",
+      "supports": "selector(:has(a))",
+      "bcd": [
+        "css.selectors.has"
+      ]
+    }
+  ],
+  "enhancements": [
+    {
+      "id": "styled-menu",
+      "name": "Styled menu (appearance: base-select)",
+      "supports": "(appearance: base-select)",
+      "bcd": [
+        "css.properties.appearance.base-select",
+        "css.selectors.picker",
+        "css.selectors.picker-icon",
+        "css.selectors.checkmark"
+      ],
+      "engines": {
+        "chromium": "135",
+        "gecko": false,
+        "webkit": "27"
+      },
+      "notes": "Elsewhere the browser shows its native menu."
+    }
+  ],
+  "engines": {
+    "chromium": "123",
+    "gecko": "146",
+    "webkit": "26.4"
+  }
+}

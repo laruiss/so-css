@@ -1,0 +1,17 @@
+<script setup lang="ts">
+defineProps<{ options: { value: string, label: string }[] }>()
+const model = defineModel<string>()
+</script>
+
+<template>
+  <select v-if="'modelValue' in ($.vnode.props ?? {}) || 'model-value' in ($.vnode.props ?? {})" v-model="model">
+    <option v-for="option in options" :key="option.value" :value="option.value" :selected="option.value === model">
+      {{ option.label }}
+    </option>
+  </select>
+  <select v-else>
+    <option v-for="option in options" :key="option.value" :value="option.value">
+      {{ option.label }}
+    </option>
+  </select>
+</template>

@@ -51,14 +51,20 @@ This is a deliberate trade-off. In exchange, components never get out of sync wi
 
 ## Form fields
 
-The text typed in a field is not interface state: it is **your application's data**. Components that wrap a native form field, such as `SoTextarea`, therefore accept `v-model`.
+The text typed or the option chosen in a field is not interface state: it is **your application's data**. Components that wrap a native form field, such as `SoTextarea` and `SoSelect`, therefore accept `v-model`.
 
 This is the only exception, and it is a narrow one:
 
 - the binding is passed unchanged to the native field;
 - no behavior or appearance of the component depends on it.
 
+`SoSelect` also compares its options with the bound value, for one purpose: marking the chosen one in the HTML, so that server-rendered pages show and submit it without JavaScript.
+
 Without `v-model`, or with JavaScript disabled, the field works the same and is submitted with its form.
+
+::: warning Before hydration
+On a server-rendered page, text typed in a bound `SoTextarea` before hydration is kept, but [an option chosen in a bound `SoSelect` is lost](../components/select#reading-the-value).
+:::
 
 ## Ids are part of the API
 

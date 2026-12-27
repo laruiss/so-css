@@ -18,7 +18,7 @@ A pixel belongs to the outline when its opacity is above `threshold` (0.5 by def
 
 ## Geometric shapes
 
-<DemoBlock src="shape-wrap/polygon" />
+<DemoBlock src="shape-wrap/polygon" styles="so-shape-wrap" />
 
 `shape` accepts `circle()`, `ellipse()`, `polygon()` and `inset()`. It replaces the image outline, so it also works with cross-origin images, and with custom visuals passed in the `visual` slot. Shapes are laid out in the visual's margin box, which includes the `margin` on the text side.
 

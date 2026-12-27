@@ -4,7 +4,9 @@
  * An adapter may only declare props, use slots and generate ids. Anything that
  * holds state, reacts to changes, runs lifecycle code, touches the DOM or
  * listens to events is reported. The only exception is a value binding passed
- * unchanged to a native form field (`defineModel` + `v-model`).
+ * unchanged to a native form field (`defineModel` + `v-model`). A template may
+ * test whether that binding was passed, and mark the chosen `<option>` by
+ * comparing it with the model, so that it is chosen in server-rendered HTML.
  */
 import type { ElementNode, RootNode, TemplateChildNode } from '@vue/compiler-sfc'
 import { parse } from '@vue/compiler-sfc'
@@ -20,6 +22,9 @@ const FORM_FIELDS = new Set(['input', 'select', 'textarea'])
 const ALLOWED_VUE_IMPORTS = new Set(['useId', 'useSlots'])
 
 const FORBIDDEN_GLOBALS = /\b(?:document|window|globalThis|addEventListener|setTimeout|setInterval|requestAnimationFrame|fetch|MutationObserver|ResizeObserver|IntersectionObserver)\b/
+
+/** Tests that a value binding was passed, without reading it. */
+const BINDING_PRESENCE = /'(?:modelValue|model-value)' in \(\$\.vnode\.props \?\? \{\}\)/g
 
 export function findLogic(source: string, filename = 'component.vue'): string[] {
   const { descriptor, errors } = parse(source, { filename })
@@ -51,6 +56,9 @@ export function findLogic(source: string, filename = 'component.vue'): string[] 
     violations.push('declares emits')
   }
   violations.push(...modelViolations(script, descriptor.template?.content ?? ''))
+  if (/(?<![\w$])\$\./.test((descriptor.template?.content ?? '').replace(BINDING_PRESENCE, ''))) {
+    violations.push('reads the component instance')
+  }
   if (descriptor.styles.length) {
     violations.push('has a <style> block (styles belong to @so-css/core)')
   }
@@ -61,7 +69,7 @@ export function findLogic(source: string, filename = 'component.vue'): string[] 
 }
 
 /** A model may only be declared, then bound as is to native form fields. */
-function modelViolations(script: string, template: string): string[] {
+function modelViolations(script: string, source: string): string[] {
   const violations: string[] = []
   const declarations = [
     ...script.matchAll(/(?:const\s+(\w+)\s*=\s*)?\bdefineModel\b/g),
@@ -71,6 +79,7 @@ function modelViolations(script: string, template: string): string[] {
       violations.push('declares a model without binding it to a form field')
       continue
     }
+    const template = source.replace(new RegExp(`(<option\\b[^>]*?)\\s:selected="\\w+\\.value === ${name}"`, 'g'), '$1')
     const uses = (code: string) => code.match(new RegExp(`(?<![\\w$-])${name}(?![\\w$-])`, 'g'))?.length ?? 0
     const bindings = template.match(new RegExp(`\\sv-model="${name}"`, 'g'))?.length ?? 0
     if (uses(script) !== 1 || bindings === 0 || uses(template) !== bindings) {

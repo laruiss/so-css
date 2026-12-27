@@ -37,7 +37,7 @@ When you know the background color, use contrast mode instead.
 
 ## Contrast mode
 
-<DemoBlock src="readable-text/contrast" />
+<DemoBlock src="readable-text/contrast" styles="so-readable-text" />
 
 The element gets the background color, and its text color is computed by the browser to contrast with it. Without a `background`, the surface token is used.
 

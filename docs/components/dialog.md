@@ -39,7 +39,7 @@ Focus then returns to the control that opened the dialog.
 
 ### Closing by clicking outside
 
-<DemoBlock src="dialog/light-dismiss" />
+<DemoBlock src="dialog/light-dismiss" styles="so-dialog" />
 
 ## Animations
 
