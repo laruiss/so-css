@@ -6,7 +6,7 @@ Headers that stay at the top, gain a shadow once content scrolls under them, or 
 
 ## What Changes
 
-- Add `SoStickyHeader`: a header that sticks to the top of the page, which looks raised once it is stuck, and slightly lighter while scrolling up in the dark scheme.
+- Add `SoStickyHeader`: a header that sticks to the top of the page, which looks raised once it is stuck, and slightly lighter while scrolling up.
 - Add an opt-in `auto-hide` option: the header slides out of view while the page scrolls down, and comes back when it scrolls up or when focus enters it.
 - Keep the targets of in-page links below the header, from a height token.
 - These scroll effects are enhancements: they currently work in Chromium only, and the header sticks in the three engines without them.

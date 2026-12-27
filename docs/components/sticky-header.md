@@ -14,7 +14,7 @@ In your page, place the component at the top level and leave `as` out: it render
 
 ## Raised look
 
-In Chromium, the header looks raised when it sticks, and flat again when it is released: it gains a shadow and a slightly different background. In the dark scheme, both are lighter than the page, as a black shadow hardly shows there. The background is a little lighter still while the page scrolls up. In Firefox and Safari it always looks the same: its background is opaque and its border separates it from the content.
+In Chromium, the header looks raised when it sticks, and flat again when it is released: it gains a shadow and a slightly different background. In the dark scheme, both are lighter than the page, as a black shadow hardly shows there. In both schemes, the background is a little lighter while the page scrolls up. In Firefox and Safari it always looks the same: its background is opaque and its border separates it from the content.
 
 ## Hiding while scrolling down
 
@@ -79,8 +79,8 @@ The header sticks to its closest scrolling ancestor, and stops at the end of its
 | --- | --- | --- |
 | `--so-sticky-header-height` | `4rem` | Minimum height, and position of link targets. Set it on the root element. |
 | `--so-sticky-header-bg` | `var(--so-surface)` | Background. Keep it opaque. |
-| `--so-sticky-header-stuck-bg` | `--so-sticky-header-bg` if set, or `var(--so-surface-raised)` | Background once stuck. Keep it opaque. |
-| `--so-sticky-header-up-bg` | the two above if set, or a lighter gray in the dark scheme | Background once stuck, while the page scrolls up. Keep it opaque. |
+| `--so-sticky-header-stuck-bg` | `--so-sticky-header-bg` if set, or a light gray, or `var(--so-surface-raised)` in the dark scheme | Background once stuck. Keep it opaque. |
+| `--so-sticky-header-up-bg` | the two above if set, or a gray a little lighter than the one above | Background once stuck, while the page scrolls up. Keep it opaque. |
 | `--so-sticky-header-color` | `var(--so-text)` | Text color. |
 | `--so-sticky-header-border-color` | `var(--so-border)` | Color of the bottom border. |
 | `--so-sticky-header-shadow` | soft black, or gray in the dark scheme | Shadow once stuck. |

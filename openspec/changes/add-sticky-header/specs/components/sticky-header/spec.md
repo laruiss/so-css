@@ -53,13 +53,13 @@ In engines that can detect it, the header SHALL look raised while it is stuck, a
 - **WHEN** a visitor opens the documentation in an engine without this effect
 - **THEN** no unsupported-browser warning is displayed
 
-### Requirement: Header is lighter while scrolling up on a dark page
+### Requirement: Header is lighter while scrolling up
 
-In engines that can detect the scrolling direction, the background of the stuck header SHALL be slightly lighter after the page scrolls up than after it scrolls down, in the dark color scheme. A background set by the user SHALL be kept.
+In engines that can detect the scrolling direction, the background of the stuck header SHALL be slightly lighter after the page scrolls up than after it scrolls down, in both light and dark color schemes. Both SHALL be visibly different from the background of the header when it is not stuck. A background set by the user SHALL be kept.
 
 #### Scenario: Going back up
 
-- **WHEN** a user scrolls down a dark page, then up without reaching the top
+- **WHEN** a user scrolls down a page, then up without reaching the top
 - **THEN** the background of the header becomes slightly lighter, and goes back to the previous one when scrolling down again
 
 ### Requirement: Hidden header does not block the content

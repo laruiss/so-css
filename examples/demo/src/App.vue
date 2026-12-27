@@ -115,7 +115,7 @@ const schemes = [
   <SoStickyHeader id="masthead" class="masthead">
     <a class="masthead__home" href="#top" interestfor="masthead-hint" aria-describedby="masthead-hint">The Moon</a>
     <SoTooltip id="masthead-hint" placement="bottom">
-      You are not imagining it: this bar changes its background and gains a shadow when it sticks. In dark mode, it also gets lighter when you scroll back up. All of it is CSS.
+      You are not imagining it: this bar changes its background and gains a shadow when it sticks. It also gets lighter when you scroll back up. All of it is CSS.
     </SoTooltip>
     <nav aria-label="Project">
       <a href="https://so-css.netlify.app/">Docs</a>
@@ -292,7 +292,7 @@ const schemes = [
           <dt>SoAccordion</dt>
           <dd><a href="#questions">The common questions</a>.</dd>
           <dt>SoStickyHeader</dt>
-          <dd><a href="#masthead">The bar at the top</a>, which stays visible while you scroll and then looks raised. In dark mode, it is lighter when you scroll back up.</dd>
+          <dd><a href="#masthead">The bar at the top</a>, which stays visible while you scroll and then looks raised. It is lighter when you scroll back up.</dd>
           <dt>SoTextarea</dt>
           <dd><a href="#observation">The field for your observation</a>, which grows with your text and shows an error message if you leave it with fewer characters than required.</dd>
         </dl>

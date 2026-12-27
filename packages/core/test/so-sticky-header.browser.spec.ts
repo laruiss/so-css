@@ -168,22 +168,45 @@ describe('hiding while scrolling down', () => {
     expect(window.scrollY).toBeGreaterThan(400)
   })
 
-  it.runIf(detectsStuck)('makes the bar lighter on the way up in the dark scheme only', async () => {
+  it.runIf(detectsStuck).each([
+    {
+      scheme: 'light',
+      released: 0.99,
+      down: 0.9,
+      up: 0.94,
+    },
+    {
+      scheme: 'dark',
+      released: 0.18,
+      down: 0.23,
+      up: 0.28,
+    },
+  ])('has a distinct background when released, on the way down and on the way up ($scheme)', async ({ scheme, released, down, up }) => {
+    const lightness = (): number => Number(/oklch\(([\d.]+)/.exec(computed('.so-sticky-header__bar', 'background-color'))![1])
+    document.documentElement.style.setProperty('color-scheme', scheme)
+    mount(page(header))
+    expect(lightness()).toBe(released)
+    await commands.mouseWheel(600)
+    await expect.poll(lightness).toBe(down)
+    await commands.mouseWheel(-50)
+    await expect.poll(lightness).toBe(up)
+    await commands.mouseWheel(-600)
+    await expect.poll(lightness).toBe(released)
+  })
+
+  it.runIf(detectsStuck)('keeps a custom background on the way up, unless that one is set too', async () => {
     const background = (): string => computed('.so-sticky-header__bar', 'background-color')
-    document.documentElement.style.setProperty('color-scheme', 'dark')
+    document.documentElement.style.setProperty('--so-sticky-header-bg', 'rgb(1, 2, 3)')
     mount(page(header))
     await commands.mouseWheel(600)
-    await expect.poll(background).toMatch(/^oklch\(0\.23 /)
-    await commands.mouseWheel(-50)
-    await expect.poll(background).toMatch(/^oklch\(0\.28 /)
-    document.documentElement.style.setProperty('color-scheme', 'light')
-    expect(background()).toMatch(/^oklch\(1 /)
-    document.documentElement.style.setProperty('--so-sticky-header-bg', 'rgb(1, 2, 3)')
-    expect(background()).toBe('rgb(1, 2, 3)')
+    await expect.poll(() => window.scrollY).toBe(600)
     document.documentElement.style.setProperty('--so-sticky-header-up-bg', 'rgb(4, 5, 6)')
-    expect(background()).toBe('rgb(4, 5, 6)')
-    await commands.mouseWheel(50)
-    await expect.poll(background).toBe('rgb(1, 2, 3)')
+    await settle()
+    expect(background()).toBe('rgb(1, 2, 3)')
+    await commands.mouseWheel(-50)
+    await expect.poll(background).toBe('rgb(4, 5, 6)')
+    document.documentElement.style.removeProperty('--so-sticky-header-up-bg')
+    expect(background()).toBe('rgb(1, 2, 3)')
   })
 
   it.runIf(detectsStuck)('waits for the header to stick', async () => {

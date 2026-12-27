@@ -49,21 +49,24 @@
     @container scroll-state(stuck: top) {
       /* Black hardly shows on a dark page: there, the shadow is a gray lighter than the page. */
       .so-sticky-header__bar {
-        background-color: var(--so-sticky-header-stuck-bg, var(--so-sticky-header-bg, var(--so-surface-raised)));
+        background-color: var(
+          --so-sticky-header-stuck-bg,
+          var(--so-sticky-header-bg, light-dark(oklch(from var(--so-seed) 90% 0.015 h), var(--so-surface-raised)))
+        );
         box-shadow: var(
           --so-sticky-header-shadow,
           0 2px 10px light-dark(rgb(0 0 0 / 0.15), oklch(from var(--so-seed) 55% 0.02 h))
         );
       }
 
-      /* On the way up, the bar is a little lighter still in the dark scheme. */
+      /* On the way up, the bar is a little lighter, but still not as when it is released. */
       @container so-scroller scroll-state(scrolled: top) {
         .so-sticky-header__bar {
           background-color: var(
             --so-sticky-header-up-bg,
             var(
               --so-sticky-header-stuck-bg,
-              var(--so-sticky-header-bg, light-dark(var(--so-surface-raised), oklch(from var(--so-seed) 28% 0.02 h)))
+              var(--so-sticky-header-bg, light-dark(oklch(from var(--so-seed) 94% 0.01 h), oklch(from var(--so-seed) 28% 0.02 h)))
             )
           );
         }
