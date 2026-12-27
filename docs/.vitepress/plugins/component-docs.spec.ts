@@ -24,15 +24,15 @@ describe('component pages', () => {
   const components = readdirSync(resolve(root, 'packages/core/src/styles/components'))
     .map(file => file.replace('.css', ''))
 
-  it.each(components)('%s shows a demo with its code, its HTML and its stylesheet', async (component) => {
+  it.each(components)('%s shows its demos with their code, their HTML and its stylesheet', async (component) => {
     const page = readFileSync(resolve(root, `docs/components/${component.replace('so-', '')}.md`), 'utf8')
     const { code } = await expandPage(page)
     expect(code).toContain('class="docs-demo"')
-    expect(code).toContain(`${component}.css [CSS]`)
     const html = [
       ...code.matchAll(/```html \[HTML output\]\n(.*?)\n```/gs),
     ].map(match => match[1])
     expect(html.length).toBeGreaterThan(0)
+    expect(code.split(`/${component}.css [CSS]`).length - 1, 'every demo has a CSS tab').toBe(html.length)
     for (const output of html) {
       expect(output).toMatch(new RegExp(`class="${component}["_ ]`))
       expect(output).not.toMatch(/<!--|<\/\w+$/m)

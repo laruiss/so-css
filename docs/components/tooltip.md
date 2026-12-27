@@ -45,7 +45,7 @@ A tooltip describes a control, it does not name it. An icon button still needs i
 
 The tooltip appears above its control by default. `placement` selects another side, and the opposite one is used when space is missing.
 
-<DemoBlock src="tooltip/placement" />
+<DemoBlock src="tooltip/placement" styles="so-tooltip" />
 
 ## Props
 

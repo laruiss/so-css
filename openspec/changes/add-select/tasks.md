@@ -20,6 +20,7 @@
 - [x] 3.1 Write the documentation page with a `DemoBlock` for each main demo (Vue, HTML output and CSS tabs), props, option types, slots, tokens, use with and without `v-model`, a warning about `v-model` on server-rendered pages, limits, and compatibility table, add it to the sidebar, and verify the docs build and the documentation tests pass
 - [x] 3.2 Mention `SoSelect`, how the chosen option is marked and the choice made before hydration in the "Form fields" section of "State belongs to the DOM", and verify its links work
 - [x] 3.3 Check the page in the three engines and at phone width, with the theme of the documentation, and verify the field and its menu look as in the demo app
+- [x] 3.4 Show the CSS tab on every demo of all component pages, and verify that a documentation test requires it
 
 ## 4. Demo app
 

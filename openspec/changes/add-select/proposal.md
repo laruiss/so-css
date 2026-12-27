@@ -21,6 +21,7 @@ Styling the menu of a `<select>` has long been a reason to replace it with a scr
 ### Modified Capabilities
 
 - `component-contract`: an adapter may compare options with the bound value, only to mark the chosen one in the HTML.
+- `component-docs`: every demo of a component page shows the source stylesheet, not only the first one.
 - `demo-site`: the demo uses a choice field, tells visitors when their browser shows its native menu, and keeps their choice on the page like their text.
 
 ## Impact
@@ -28,6 +29,6 @@ Styling the menu of a `<select>` has long been a reason to replace it with a scr
 - `@so-css/core`: one stylesheet, compatibility declaration and set of markup contracts, included in `all.css`.
 - `@so-css/vue`: one named export and its types, resolved by `soCssResolver`. Nothing changes for existing components.
 - Check for logic in adapters: one narrow exception, to mark the chosen option, and new fixtures.
-- Documentation site: one page, the sidebar, and the "Form fields" section of "State belongs to the DOM".
+- Documentation site: a CSS tab on every demo of the existing pages, one new page, the sidebar, and the "Form fields" section of "State belongs to the DOM".
 - Demo app and its integration tests.
 - Next minor release of both packages.

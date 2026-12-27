@@ -14,7 +14,7 @@ Each component is one panel. Panels placed next to each other are displayed as a
 
 Panels sharing a `name` form a group: opening one closes the others.
 
-<DemoBlock src="accordion/group" />
+<DemoBlock src="accordion/group" styles="so-accordion" />
 
 Use it sparingly: closing a panel that someone is reading, or wants to compare with another one, is often a nuisance.
 
