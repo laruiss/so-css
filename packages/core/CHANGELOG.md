@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/laruiss/so-css/compare/core-v1.1.1...core-v1.2.0) (2026-12-27)
+
+
+### Features
+
+* add SoSelect ([b050dfe](https://github.com/laruiss/so-css/commit/b050dfedf2b1245ed5e57161e323e2d566314997))
+
 ## [1.1.1](https://github.com/laruiss/so-css/compare/core-v1.1.0...core-v1.1.1) (2026-12-27)
 
 
