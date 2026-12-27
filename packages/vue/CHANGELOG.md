@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.3.0](https://github.com/laruiss/so-css/compare/vue-v1.2.0...vue-v1.3.0) (2026-12-27)
+
+
+### Features
+
+* add SoStickyHeader ([bdbeca8](https://github.com/laruiss/so-css/commit/bdbeca8d7f4a0b707d9c66dd11ba40f29e349f1d))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @so-css/core bumped to 1.3.0
+
 ## [1.2.0](https://github.com/laruiss/so-css/compare/vue-v1.1.1...vue-v1.2.0) (2026-12-27)
 
 
