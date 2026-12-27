@@ -27,7 +27,7 @@ The demo SHALL use each component of the library at least once, as a working par
 #### Scenario: Components present
 
 - **WHEN** a visitor reads the demo
-- **THEN** they find a table of contents, text adapting to its background, text wrapping around shapes, dialogs, disclosure panels, tooltips, a choice field and a text field
+- **THEN** they find a sticky header, a table of contents, text adapting to its background, text wrapping around shapes, dialogs, disclosure panels, tooltips, a choice field and a text field
 
 #### Scenario: Table of contents targets
 
@@ -77,6 +77,11 @@ The demo SHALL tell visitors when their browser lacks a feature it relies on, an
 - **WHEN** a visitor opens the demo in a browser that cannot style the menu of a choice field
 - **THEN** a note next to the field says that the browser shows its own menu, and the field still works
 
+#### Scenario: No raised header
+
+- **WHEN** a visitor opens the demo in a browser that cannot detect that the header is stuck
+- **THEN** a note says that it does not look raised, and the header still stays at the top
+
 ### Requirement: Small screens
 
 The demo SHALL be usable on a phone-sized screen without horizontal scrolling.
@@ -93,7 +98,7 @@ The demo SHALL link to the documentation and to the source repository from the t
 #### Scenario: From the demo
 
 - **WHEN** a visitor opens the demo
-- **THEN** the top of the page has links with explicit names to the documentation and to the repository
+- **THEN** the top of the page has links with explicit names to the documentation and to the repository, which stay visible while scrolling
 
 #### Scenario: From the documentation
 
