@@ -1,0 +1,60 @@
+{
+  "$schema": "./schema.json",
+  "component": "so-sticky-header",
+  "features": [
+    {
+      "id": "sticky",
+      "name": "Sticky positioning",
+      "supports": "(position: sticky)",
+      "bcd": [
+        "css.properties.position.sticky"
+      ]
+    },
+    {
+      "id": "has",
+      "name": ":has() selector",
+      "supports": "selector(:has(a))",
+      "bcd": [
+        "css.selectors.has"
+      ]
+    }
+  ],
+  "enhancements": [
+    {
+      "id": "stuck-shadow",
+      "name": "Shadow once stuck (scroll-state(stuck))",
+      "supports": "(container-type: scroll-state)",
+      "bcd": [
+        "css.properties.container-type.scroll-state",
+        "css.at-rules.container.scroll-state_queries.stuck"
+      ],
+      "engines": {
+        "chromium": "133",
+        "gecko": false,
+        "webkit": false
+      },
+      "notes": "Elsewhere the header keeps its border, without a shadow."
+    },
+    {
+      "id": "auto-hide",
+      "name": "Hiding while scrolling down (scroll-state(scrolled))",
+      "supports": "(container-type: scroll-state)",
+      "bcd": [
+        "css.properties.container-type.scroll-state",
+        "css.at-rules.container.scroll-state_queries.stuck",
+        "css.at-rules.container.scroll-state_queries.scrolled"
+      ],
+      "engines": {
+        "chromium": "144",
+        "gecko": false,
+        "webkit": false
+      },
+      "notes": "Elsewhere the header stays visible. CSS cannot detect this state: container-type: scroll-state shipped earlier."
+    }
+  ],
+  "engines": {
+    "chromium": "123",
+    "gecko": "146",
+    "webkit": "26.4"
+  }
+}

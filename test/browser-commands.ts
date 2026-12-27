@@ -99,6 +99,17 @@ export const mouseClickAt: BrowserCommand<[x: number, y: number]> = async (ctx, 
   await ctx.page.mouse.click((box?.x ?? 0) + x, (box?.y ?? 0) + y)
 }
 
+/** Scrolls with the mouse wheel over the top left corner of the tested frame. */
+export const mouseWheel: BrowserCommand<[deltaY: number]> = async (ctx, deltaY) => {
+  if (ctx.provider.name !== 'playwright') {
+    throw new Error('mouseWheel requires the playwright provider')
+  }
+  const frame = await ctx.frame()
+  const box = await (await frame.frameElement()).boundingBox()
+  await ctx.page.mouse.move((box?.x ?? 0) + 20, (box?.y ?? 0) + 150)
+  await ctx.page.mouse.wheel(0, deltaY)
+}
+
 /**
  * Serves `file` at `url`, from another origin and without CORS headers, so
  * tests can check behaviors that depend on cross-origin restrictions.

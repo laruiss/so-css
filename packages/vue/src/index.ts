@@ -8,6 +8,8 @@ export type { SoSelectGroup, SoSelectOption, SoSelectProps } from './components/
 export { default as SoSelect } from './components/SoSelect/SoSelect.vue'
 export type { SoShapeWrapProps } from './components/SoShapeWrap/SoShapeWrap.types'
 export { default as SoShapeWrap } from './components/SoShapeWrap/SoShapeWrap.vue'
+export type { SoStickyHeaderProps } from './components/SoStickyHeader/SoStickyHeader.types'
+export { default as SoStickyHeader } from './components/SoStickyHeader/SoStickyHeader.vue'
 export type { SoTextareaProps } from './components/SoTextarea/SoTextarea.types'
 export { default as SoTextarea } from './components/SoTextarea/SoTextarea.vue'
 export type { SoTocItem, SoTocProps } from './components/SoToc/SoToc.types'

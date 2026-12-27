@@ -1,0 +1,70 @@
+/*
+ * so-sticky-header: page header that stays at the top.
+ *
+ * Where the engine can tell that the header is stuck, it gains a shadow and,
+ * on request, leaves the view while the page scrolls down. Elsewhere it simply
+ * stays visible: its background and border are enough to separate it.
+ */
+@layer so.reset, so.tokens, so.components;
+
+@layer so.components {
+  /* Targets of in-page links stop below the header. */
+  :root:has(.so-sticky-header) {
+    scroll-padding-top: var(--so-sticky-header-height, 4rem);
+  }
+
+  /*
+   * The scrolling direction is a state of the scrolling area. The container is
+   * named, as the header, which is closer, would answer an unnamed query.
+   */
+  :root:has(.so-sticky-header[data-auto-hide]) {
+    container: so-scroller / scroll-state;
+  }
+
+  @scope (.so-sticky-header) {
+    :scope {
+      position: sticky;
+      z-index: var(--so-sticky-header-z-index, 1);
+      top: 0;
+      container-type: scroll-state;
+
+      /* Its box stays in place when the bar is hidden: let clicks through. */
+      pointer-events: none;
+    }
+
+    .so-sticky-header__bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--so-sticky-header-gap, 0.5rem 1rem);
+      min-height: var(--so-sticky-header-height, 4rem);
+      padding: var(--so-sticky-header-padding, 0.5rem var(--so-space));
+      border-bottom: 1px solid var(--so-sticky-header-border-color, var(--so-border));
+      background-color: var(--so-sticky-header-bg, var(--so-surface));
+      color: var(--so-sticky-header-color, var(--so-text));
+      pointer-events: auto;
+    }
+
+    @container scroll-state(stuck: top) {
+      .so-sticky-header__bar {
+        box-shadow: var(--so-sticky-header-shadow, 0 2px 8px light-dark(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.6)));
+      }
+
+      /* The bar comes back for keyboard users as soon as focus enters it. */
+      @container so-scroller scroll-state(scrolled: bottom) {
+        :scope[data-auto-hide]:not(:focus-within) .so-sticky-header__bar {
+          translate: 0 calc(-100% - 1rem);
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .so-sticky-header__bar {
+        transition:
+          translate var(--so-duration) var(--so-easing),
+          box-shadow var(--so-duration) var(--so-easing);
+      }
+    }
+  }
+}

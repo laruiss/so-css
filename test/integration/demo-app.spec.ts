@@ -81,6 +81,20 @@ describe('demo app', () => {
     expect(await nav.getByRole('link', { name: 'so-css on GitHub' }).getAttribute('href')).toBe('https://github.com/laruiss/so-css')
   })
 
+  it('keeps its header visible, without covering the targets of links', async () => {
+    const bar = page.getByRole('banner')
+    const docs = bar.getByRole('link', { name: 'Docs' })
+    for (const name of ['Common questions', 'A month of phases']) {
+      await page.locator('.so-toc').getByRole('link', { name }).click()
+      const heading = page.getByRole('heading', { name })
+      await expect.poll(async () => (await heading.boundingBox())!.y).toBeLessThan(200)
+      const { y, height } = (await bar.boundingBox())!
+      expect(y).toBe(0)
+      expect((await heading.boundingBox())!.y).toBeGreaterThanOrEqual(height)
+      expect(await docs.isVisible()).toBe(true)
+    }
+  })
+
   it('opens and closes a landmark dialog', async () => {
     const dialog = page.getByRole('dialog', { name: 'Tycho' })
     await page.getByRole('button', { name: 'Tycho' }).click()
