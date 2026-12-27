@@ -31,9 +31,55 @@
   --vp-c-brand-soft: color-mix(in oklch, var(--so-docs-violet) 16%, transparent);
 }
 
-/* VitePress adds margins to every <summary> and <p> of the content. */
-.vp-doc .so-accordion__header,
-.vp-doc .so-textarea__hint,
-.vp-doc .so-textarea__error {
-  margin: 0;
+/*
+ * VitePress styles every heading, list, link and paragraph of the content, and
+ * resets margins. Its rules are not in a layer, so they win over so-css: drop
+ * them on the elements of so-css, to show the components as they really are.
+ */
+.vp-doc.vp-doc :is([class^='so-'], [class*=' so-']) {
+  all: revert-layer;
+}
+
+/* VitePress also has a layered reset, like Tailwind's: restore browser defaults. */
+.vp-doc.vp-doc .so-dialog {
+  margin: auto;
+}
+
+.vp-doc.vp-doc .so-dialog__title {
+  font-weight: bold;
+}
+
+.docs-demo {
+  margin: 1rem 0;
+}
+
+/* Controls written by the user in a demo; those of so-css have a class. */
+.docs-demo button:not([class]) {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* A long stylesheet scrolls in its tab instead of stretching the page. */
+.vp-code-group .language-css pre {
+  max-height: 32rem;
+  overflow: auto;
+}
+
+/*
+ * VitePress switches tabs with a script. The tabs are radio buttons, so CSS can
+ * show the selected block, even with JavaScript disabled.
+ */
+.vp-code-group:has(> .tabs > input:checked) > .blocks > div {
+  display: none;
+}
+
+.vp-code-group:has(> .tabs > input:nth-of-type(1):checked) > .blocks > div:nth-child(1),
+.vp-code-group:has(> .tabs > input:nth-of-type(2):checked) > .blocks > div:nth-child(2),
+.vp-code-group:has(> .tabs > input:nth-of-type(3):checked) > .blocks > div:nth-child(3) {
+  display: block;
 }

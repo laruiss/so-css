@@ -1,7 +1,3 @@
-<script setup>
-import { SoAccordion } from '@so-css/vue'
-</script>
-
 # Accordion
 
 A panel shown or hidden by its header, alone or in a group. It is a native `<details>` element: the browser handles the keyboard, the state and exclusive groups.
@@ -10,21 +6,7 @@ A panel shown or hidden by its header, alone or in a group. It is a native `<det
 
 ## Demo
 
-<div class="accordion-demo">
-  <SoAccordion title="Does it need a script?" open>No. The browser toggles the panel, even before Vue has loaded.</SoAccordion>
-  <SoAccordion title="Can several panels stay open?">Yes, unless you give them the same <code>name</code>.</SoAccordion>
-  <SoAccordion title="Can I search in a closed panel?">Chromium opens the panel when it contains the text you look for with the browser's search.</SoAccordion>
-</div>
-
-```vue
-<SoAccordion title="Does it need a script?" open>
-  No. The browser toggles the panel, even before Vue has loaded.
-</SoAccordion>
-
-<SoAccordion title="Can several panels stay open?">
-  Yes, unless you give them the same <code>name</code>.
-</SoAccordion>
-```
+<DemoBlock src="accordion/basic" styles="so-accordion" />
 
 Each component is one panel. Panels placed next to each other are displayed as a single block, without a wrapper.
 
@@ -32,20 +14,7 @@ Each component is one panel. Panels placed next to each other are displayed as a
 
 Panels sharing a `name` form a group: opening one closes the others.
 
-<div class="accordion-demo">
-  <SoAccordion name="demo-group" title="First">Opening another panel closes this one.</SoAccordion>
-  <SoAccordion name="demo-group" title="Second">Opening another panel closes this one.</SoAccordion>
-</div>
-
-```vue
-<SoAccordion name="faq" title="First">
-…
-</SoAccordion>
-
-<SoAccordion name="faq" title="Second">
-…
-</SoAccordion>
-```
+<DemoBlock src="accordion/group" />
 
 Use it sparingly: closing a panel that someone is reading, or wants to compare with another one, is often a nuisance.
 
@@ -98,19 +67,6 @@ The height is animated in engines that can animate to an automatic size (`interp
 | `--so-accordion-padding` | `var(--so-space)` | Padding of the header and the content. |
 | `--so-accordion-title-weight` | `600` | Font weight of the title. |
 
-## Plain HTML
-
-```html
-<details class="so-accordion" name="faq" open>
-  <summary class="so-accordion__header">Does it need a script?</summary>
-  <div class="so-accordion__body">No.</div>
-</details>
-```
-
 ## Browser support
 
 <CompatTable component="so-accordion" />
-
-<style>
-.accordion-demo { margin: 1rem 0; }
-</style>
