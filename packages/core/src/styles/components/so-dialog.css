@@ -13,6 +13,8 @@
     :scope {
       width: 100%;
       max-width: var(--so-dialog-max-width, min(32rem, calc(100vw - 2rem)));
+      /* Browser default, removed by CSS resets such as Tailwind's. */
+      margin: auto;
       padding: 0;
       border: 1px solid var(--so-dialog-border-color, var(--so-border));
       border-radius: var(--so-dialog-radius, var(--so-radius));
@@ -76,6 +78,7 @@
       flex: 1;
       margin: 0;
       font-size: var(--so-dialog-title-size, 1.125rem);
+      font-weight: bold;
       line-height: 1.3;
     }
 
