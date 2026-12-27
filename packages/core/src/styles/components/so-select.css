@@ -1,0 +1,109 @@
+/*
+ * so-select: labelled native choice field.
+ *
+ * The closed field is styled everywhere. The open menu is styled where the
+ * engine supports `appearance: base-select`; elsewhere the native menu opens.
+ *
+ * The hint and the error message share the element that describes the field.
+ * While the error is hidden it is left out of the description, so it is only
+ * announced once displayed.
+ */
+@layer so.reset, so.tokens, so.components;
+
+@layer so.components {
+  @scope (.so-select) {
+    :scope {
+      display: grid;
+      gap: var(--so-select-gap, 0.375rem);
+      color: var(--so-select-color, var(--so-text));
+    }
+
+    .so-select__label {
+      justify-self: start;
+      font-weight: var(--so-select-label-weight, 600);
+    }
+
+    .so-select__field {
+      width: 100%;
+      margin: 0;
+      padding: var(--so-select-padding, 0.625rem);
+      border: 1px solid var(--so-select-border-color, var(--so-text-muted));
+      border-radius: var(--so-select-radius, var(--so-radius));
+      background-color: var(--so-select-bg, var(--so-surface-raised));
+      color: inherit;
+      font: inherit;
+      line-height: 1.5;
+    }
+
+    .so-select__field:disabled {
+      opacity: 0.6;
+    }
+
+    .so-select__messages {
+      font-size: var(--so-select-message-size, 0.875rem);
+    }
+
+    .so-select__hint,
+    .so-select__error {
+      margin: 0;
+    }
+
+    .so-select__hint {
+      color: var(--so-select-hint-color, var(--so-text-muted));
+    }
+
+    .so-select__error {
+      display: none;
+      color: var(--so-select-error-color, light-dark(oklch(48% 0.19 27), oklch(78% 0.13 25)));
+      font-weight: 600;
+    }
+
+    .so-select__field:user-invalid {
+      border-color: var(--so-select-error-color, light-dark(oklch(48% 0.19 27), oklch(78% 0.13 25)));
+    }
+
+    :scope:has(.so-select__field:user-invalid) .so-select__error {
+      display: block;
+    }
+
+    @supports (appearance: base-select) {
+      .so-select__field,
+      .so-select__field::picker(select) {
+        appearance: base-select;
+      }
+
+      .so-select__field::picker(select) {
+        margin-block: 0.25rem;
+        padding: 0.25rem;
+        border: 1px solid var(--so-select-border-color, var(--so-text-muted));
+        border-radius: var(--so-select-radius, var(--so-radius));
+        background-color: var(--so-select-menu-bg, var(--so-surface-raised));
+        color: var(--so-select-color, var(--so-text));
+      }
+
+      .so-select__field optgroup {
+        padding-block-start: 0.5rem;
+        /* WebKit dims group names itself: a muted color would be hard to read. */
+        color: var(--so-select-color, var(--so-text));
+      }
+
+      .so-select__field option {
+        padding: 0.5rem;
+        border-radius: calc(var(--so-select-radius, var(--so-radius)) - 0.25rem);
+        color: var(--so-select-color, var(--so-text));
+      }
+
+      .so-select__field option:disabled {
+        opacity: 0.6;
+      }
+
+      .so-select__field option:enabled:is(:hover, :focus) {
+        background-color: var(--so-select-highlight, color-mix(in oklch, var(--so-accent) 16%, transparent));
+      }
+
+      .so-select__field option::checkmark {
+        color: var(--so-accent);
+      }
+    }
+  }
+}

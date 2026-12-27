@@ -110,12 +110,37 @@ describe('demo app', () => {
     await expect.poll(() => answer.isVisible()).toBe(true)
   })
 
+  it('validates the phase observed without sending it anywhere', async () => {
+    const requests: string[] = []
+    page.on('request', request => requests.push(request.url()))
+    const field = page.getByRole('combobox', { name: 'Which phase was it?' })
+    const error = page.locator('.so-select__error')
+    expect(await page.getByText('Your choice stays on this page.').isVisible()).toBe(true)
+    expect(await error.isVisible()).toBe(false)
+    // Type the first letters of an option, as scripted choices are not interactions.
+    await field.focus()
+    await page.keyboard.type('full')
+    expect(await field.inputValue()).toBe('full-moon')
+    // Browsers start a new search after a pause.
+    await page.waitForTimeout(1200)
+    await page.keyboard.type('choose')
+    expect(await field.inputValue()).toBe('')
+    await page.keyboard.press('Tab')
+    await expect.poll(() => error.isVisible()).toBe(true)
+    await page.keyboard.press('Shift+Tab')
+    await page.keyboard.type('waxing g')
+    expect(await field.inputValue()).toBe('waxing-gibbous')
+    await expect.poll(() => error.isVisible()).toBe(false)
+    expect(requests).toEqual([])
+    expect(page.url()).not.toContain('waxing')
+  })
+
   it('validates the observation without sending it anywhere', async () => {
     const requests: string[] = []
     page.on('request', request => requests.push(request.url()))
     const field = page.getByRole('textbox', { name: 'What did you see?' })
     const error = page.locator('.so-textarea__error')
-    expect(await page.getByText('It is not sent anywhere').isVisible()).toBe(true)
+    expect(await page.getByText('Your note stays on this page.').isVisible()).toBe(true)
     await field.pressSequentially('A halo')
     await field.press('Tab')
     await expect.poll(() => error.isVisible()).toBe(true)

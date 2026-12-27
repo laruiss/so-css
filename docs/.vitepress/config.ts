@@ -52,6 +52,7 @@ export default defineConfig({
           { text: 'Accordion', link: '/components/accordion' },
           { text: 'Dialog', link: '/components/dialog' },
           { text: 'ReadableText', link: '/components/readable-text' },
+          { text: 'Select', link: '/components/select' },
           { text: 'ShapeWrap', link: '/components/shape-wrap' },
           { text: 'Textarea', link: '/components/textarea' },
           { text: 'Toc', link: '/components/toc' },

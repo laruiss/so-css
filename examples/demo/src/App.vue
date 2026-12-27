@@ -68,6 +68,29 @@ function litPath(at: number): string {
     : 1} 0 -1Z`
 }
 
+const phaseOptions = [
+  { value: 'new-moon', label: 'New moon' },
+  { value: 'full-moon', label: 'Full moon' },
+  {
+    label: 'Growing',
+    options: phaseChoices(0, 0.5),
+  },
+  {
+    label: 'Shrinking',
+    options: phaseChoices(0.5, 1),
+  },
+]
+
+/** Options for the phases strictly between two points of the cycle. */
+function phaseChoices(start: number, end: number): { value: string, label: string }[] {
+  return phases
+    .filter(({ at }) => at > start && at < end)
+    .map(({ name }) => ({
+      value: name.toLowerCase().replaceAll(' ', '-'),
+      label: name,
+    }))
+}
+
 const colors = [
   { name: 'High in the sky', background: '#eef0f3' },
   { name: 'Near the horizon', background: '#f0a541' },
@@ -216,6 +239,10 @@ const schemes = [
       <section id="observation">
         <h2>Your observation</h2>
         <p>Go out tonight, look up, and write down what you see: the phase, the color, the landmarks you recognize.</p>
+        <SoSelect id="phase" class="phase" label="Which phase was it?" placeholder="Choose a phase" hint="Your choice stays on this page. It is not sent anywhere, and it is lost when you reload." error="Choose a phase." :options="phaseOptions" required autocomplete="off" />
+        <p class="unsupported unsupported--select">
+          Your browser opens its own menu for this field instead of a styled one. Everything else works the same.
+        </p>
         <SoTextarea label="What did you see?" placeholder="If you add more lines, this field grows in height." hint="Your note stays on this page. It is not sent anywhere, and it is lost when you reload." error="Write at least 10 characters." required minlength="10" autocomplete="off" />
         <p class="unsupported unsupported--textarea">
           Your browser does not show the error message of this field. Your note should have at least 10 characters.
@@ -247,6 +274,8 @@ const schemes = [
           <dd><a href="#top">The title</a> and the bar at the top, which change color with what is behind them, and <a href="#colors">the color labels</a>.</dd>
           <dt>SoToc</dt>
           <dd><a href="#menu">The menu</a>, which marks the section you are reading.</dd>
+          <dt>SoSelect</dt>
+          <dd><a href="#phase">The phase you observed</a>, which shows an error message if you go back to the first choice.</dd>
           <dt>SoShapeWrap</dt>
           <dd>The text around <a href="#surface">the Moon</a> and along <a href="#eclipse">Earth’s shadow</a>.</dd>
           <dt>SoDialog</dt>
@@ -337,6 +366,8 @@ main a { color: var(--so-accent); }
 
 section { margin-top: 5.5rem; }
 section, h3 { scroll-margin-top: 4.5rem; }
+#phase { scroll-margin-top: 7rem; }
+.phase { margin-block: 1.5rem; }
 section > h2 { margin: 0 0 1rem; font-size: 2.25rem; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
 h3 { margin: 2.5rem 0 0.5rem; font-size: 1.25rem; }
 
@@ -398,6 +429,9 @@ h3 { margin: 2.5rem 0 0.5rem; font-size: 1.25rem; }
 }
 @supports not selector(:user-invalid) {
   .unsupported--textarea { display: block; }
+}
+@supports not (appearance: base-select) {
+  .unsupported--select { display: block; }
 }
 @supports not (interpolate-size: allow-keywords) {
   .unsupported--accordion { display: block; }
