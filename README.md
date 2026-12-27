@@ -1,3 +1,5 @@
+<img src="docs/public/logo.svg" alt="" width="96" height="96">
+
 # so-css
 
 Component library where behavior comes from modern CSS and native HTML, not JavaScript.

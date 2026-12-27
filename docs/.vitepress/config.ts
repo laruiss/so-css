@@ -6,6 +6,12 @@ export default defineConfig({
   title: 'so-css',
   description: 'Vue components powered by modern CSS and native HTML, with no JavaScript logic.',
   cleanUrls: true,
+  head: [
+    [
+      'link',
+      { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' },
+    ],
+  ],
   // so-css relies on modern CSS: keep Vite from rewriting it for older browsers.
   vite: {
     build: { cssTarget: 'esnext' },
@@ -14,6 +20,7 @@ export default defineConfig({
     ],
   },
   themeConfig: {
+    logo: '/logo.svg',
     nav: [
       { text: 'Guide', link: '/guide/getting-started' },
       { text: 'Components', link: '/components/readable-text' },
