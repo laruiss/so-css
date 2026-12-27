@@ -139,12 +139,17 @@ Without a bound value, framework adapters SHALL leave the choice to the native f
 
 ### Requirement: Limits of value binding are documented
 
-The documentation SHALL state that a choice made in a bound field before hydration is replaced by the application's value, and which initial value shows the placeholder. It SHALL show the limit about hydration in a warning.
+The documentation SHALL state that a choice made in a bound field before hydration is replaced by the application's value, and which initial value shows the placeholder. It SHALL show the limit about hydration in a warning, and explain how an application can keep such a choice.
 
 #### Scenario: Reading about the binding
 
 - **WHEN** a user reads the section of the documentation about `v-model`
 - **THEN** it describes both limits, the one about server-rendered pages in a visible warning, and tells to start from an empty string to show the placeholder
+
+#### Scenario: Keeping a choice made before hydration
+
+- **WHEN** an application follows the documented solution and a user chooses an option of a bound field before hydration
+- **THEN** the choice is kept after hydration, and the application's value is updated with it
 
 ### Requirement: The styled menu is an enhancement
 

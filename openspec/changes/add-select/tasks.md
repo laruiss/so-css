@@ -21,6 +21,7 @@
 - [x] 3.2 Mention `SoSelect`, how the chosen option is marked and the choice made before hydration in the "Form fields" section of "State belongs to the DOM", and verify its links work
 - [x] 3.3 Check the page in the three engines and at phone width, with the theme of the documentation, and verify the field and its menu look as in the demo app
 - [x] 3.4 Show the CSS tab on every demo of all component pages, and verify that a documentation test requires it
+- [x] 3.5 Document how an application can keep a choice made before hydration, and verify the solution with a hydration test on the three engines
 
 ## 4. Demo app
 

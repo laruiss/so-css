@@ -70,23 +70,26 @@ describe.each(['chromium', 'firefox', 'webkit'] as const)('soSelect in %s', (eng
 
   afterAll(() => browser?.close())
 
-  it('has the bound value in the server HTML, and keeps both fields as they were when hydrated', async () => {
-    expect(await values()).toEqual(['aurora', ''])
+  it('has the bound value in the server HTML, and keeps the fields as they were when hydrated', async () => {
+    expect(await values()).toEqual(['aurora', '', 'aurora'])
     await hydrate()
-    expect(await values()).toEqual(['aurora', ''])
+    expect(await values()).toEqual(['aurora', '', 'aurora'])
     expect(messages.filter(message => /hydration .*mismatch|\[Vue warn\]/i.test(message))).toEqual([])
     await page.selectOption('#bound', 'halo')
-    expect(await page.locator('output').textContent()).toBe('halo')
+    expect(await page.locator('output').first().textContent()).toBe('halo')
   })
 
-  it('keeps a choice made before hydration in the unbound field only', async () => {
+  it('keeps a choice made before hydration in the unbound field, or with the documented solution', async () => {
     await page.selectOption('#bound', 'halo')
     await page.selectOption('#unbound', 'halo')
+    await page.selectOption('#kept', 'halo')
     await hydrate()
     // Documented limit: the application's value wins in a bound field.
-    expect(await values()).toEqual(['aurora', 'halo'])
+    await expect.poll(values).toEqual(['aurora', 'halo', 'halo'])
+    expect(await page.locator('output').allTextContents()).toEqual(['aurora', 'halo'])
+    expect(messages.filter(message => /hydration .*mismatch|\[Vue warn\]/i.test(message))).toEqual([])
     await page.getByRole('button', { name: 'Update' }).click()
     await page.getByText('Updated 1 times').waitFor()
-    expect(await values()).toEqual(['aurora', 'halo'])
+    expect(await values()).toEqual(['aurora', 'halo', 'halo'])
   })
 })

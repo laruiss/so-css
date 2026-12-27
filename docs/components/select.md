@@ -74,8 +74,47 @@ To choose an option in advance, start from its value: `ref('aurora')`.
 ::: warning `v-model` on server-rendered pages
 **A choice made before Vue has hydrated the page is lost**: the field goes back to the value of your application. This only happens with `v-model`. Without it, the choice is kept.
 
-If your page can take time to hydrate and you only need the value on submit, prefer a `name` in a form.
+If your page can take time to hydrate and you only need the value on submit, prefer a `name` in a form. Otherwise, [keep the early choice](#keeping-a-choice-made-before-hydration) from your application.
 :::
+
+### Keeping a choice made before hydration
+
+Until Vue hydrates the page, the choice is in the field itself. Your application can read it during setup, before Vue replaces it, and put it back once mounted:
+
+```vue
+<script setup>
+import { SoSelect } from '@so-css/vue'
+import { onMounted, ref } from 'vue'
+
+const sky = ref('')
+const phenomena = [
+  { value: 'halo', label: 'Halo' },
+  { value: 'aurora', label: 'Aurora' },
+]
+
+// There is no document on the server, and no field yet on later navigations.
+const early = typeof document === 'undefined'
+  ? undefined
+  : document.getElementById('sky')?.value
+
+onMounted(() => {
+  if (early !== undefined)
+    sky.value = early
+})
+</script>
+
+<template>
+  <SoSelect
+    id="sky"
+    v-model="sky"
+    label="What did you see?"
+    placeholder="Choose a phenomenon"
+    :options="phenomena"
+  />
+</template>
+```
+
+Give the field an `id` of your own, unique in the page. Wait for `onMounted` to set the value: changing it during setup would make the page differ from the server HTML.
 
 The option matching the bound value is already chosen in the server HTML, so the right value is shown and submitted without JavaScript. For this, the component compares each option with the bound value, [the only place where so-css reads it](../guide/state-belongs-to-the-dom#form-fields).
 
