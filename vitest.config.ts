@@ -15,7 +15,7 @@ export default defineConfig({
         test: {
           name: 'unit',
           environment: 'jsdom',
-          include: ['packages/**/*.spec.ts', 'docs/.vitepress/theme/**/*.spec.ts', 'test/**/*.spec.ts'],
+          include: ['packages/**/*.spec.ts', 'docs/.vitepress/{plugins,theme}/**/*.spec.ts', 'test/**/*.spec.ts'],
           exclude: ['**/node_modules/**', '**/*.browser.spec.ts', 'test/integration/**'],
         },
       },

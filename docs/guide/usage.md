@@ -62,7 +62,7 @@ import '@so-css/core/so-readable-text.css'
 
 ## Plain HTML
 
-`@so-css/core` works without any framework. Load the stylesheet and write the markup documented on each component page:
+`@so-css/core` works without any framework. Load the stylesheet and write the markup shown in the "HTML output" tab of each component page:
 
 ```html
 <link rel="stylesheet" href="/node_modules/@so-css/core/dist/all.css">

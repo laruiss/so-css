@@ -1,31 +1,12 @@
-<script setup>
-import { SoToc } from '@so-css/vue'
-
-const items = [
-  { id: 'how-it-works', label: 'How it works' },
-  { id: 'usage', label: 'Usage', children: [
-    { id: 'items', label: 'Items' },
-    { id: 'custom-labels', label: 'Custom labels' },
-  ] },
-  { id: 'accessibility', label: 'Accessibility' },
-  { id: 'props', label: 'Props' },
-  { id: 'tokens', label: 'Tokens' },
-  { id: 'plain-html', label: 'Plain HTML' },
-  { id: 'browser-support', label: 'Browser support' },
-]
-</script>
-
 # Toc
 
 A table of contents that highlights the entry of the section in view while you scroll (scroll-spy). The browser tracks the current section: there is no scroll listener and no `IntersectionObserver`.
 
 <CompatWarning component="so-toc" />
 
-<div class="toc-demo">
-  <SoToc :items="items" label="On this page" />
-</div>
+<DemoBlock src="toc/basic" part="live" />
 
-The table of contents above is a live demo: scroll this page in a supporting browser and watch the highlighted entry follow you.
+The table of contents on this page is a live demo: scroll this page in a supporting browser and watch the highlighted entry follow you.
 
 ## How it works
 
@@ -37,28 +18,9 @@ Following a link scrolls to its section, smoothly unless the user prefers reduce
 
 ### Items
 
-```vue
-<script setup lang="ts">
-import type { SoTocItem } from '@so-css/vue'
-import { SoToc } from '@so-css/vue'
+This is the code of the table of contents of this page:
 
-const items: SoTocItem[] = [
-  { id: 'intro', label: 'Intro' },
-  {
-    id: 'api',
-    label: 'API',
-    children: [
-      { id: 'props', label: 'Props' },
-      { id: 'slots', label: 'Slots' },
-    ]
-  },
-]
-</script>
-
-<template>
-  <SoToc :items="items" label="On this page" />
-</template>
-```
+<DemoBlock src="toc/basic" part="code" styles="so-toc" />
 
 Each `id` is the id of a section in the page. Children are rendered as a nested list.
 
@@ -108,31 +70,15 @@ This is checked by an automated test reading Chromium's accessibility tree, so t
 | `--so-toc-current-indicator-color` | `var(--so-accent)` | Side indicator of the current entry. |
 | `--so-toc-current-weight` | `600` | Font weight of the current entry. |
 
-## Plain HTML
-
-```html
-<nav class="so-toc" aria-label="On this page">
-  <ol class="so-toc__list">
-    <li class="so-toc__item"><a class="so-toc__link" href="#intro">Intro</a></li>
-    <li class="so-toc__item">
-      <a class="so-toc__link" href="#api">API</a>
-      <ol class="so-toc__list">
-        <li class="so-toc__item"><a class="so-toc__link" href="#props">Props</a></li>
-      </ol>
-    </li>
-  </ol>
-</nav>
-```
-
 ## Browser support
 
 <CompatTable component="so-toc" />
 
 <style>
-.toc-demo {
+.docs-demo[data-demo="toc/basic"] {
   position: sticky;
   top: calc(var(--vp-nav-height) + 1rem);
-  z-index: 1;
+  z-index: 4;
   float: right;
   width: 12rem;
   margin: 0 0 1rem 1rem;

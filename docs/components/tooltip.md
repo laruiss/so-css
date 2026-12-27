@@ -1,7 +1,3 @@
-<script setup>
-import { SoTooltip } from '@so-css/vue'
-</script>
-
 # Tooltip
 
 A short hint attached to a button or a link. The browser shows it on hover and keyboard focus, places it and dismisses it.
@@ -14,22 +10,7 @@ Tooltips currently only appear in Chromium browsers. In other browsers the contr
 
 ## Demo
 
-<div class="tooltip-demo">
-  <button type="button" class="demo-button" interestfor="tip-save" aria-describedby="tip-save">Save</button>
-  <SoTooltip id="tip-save">Saves a draft</SoTooltip>
-  <button type="button" class="demo-button" interestfor="tip-end" aria-describedby="tip-end">Share</button>
-  <SoTooltip id="tip-end" placement="end">Copies a link</SoTooltip>
-</div>
-
-```vue
-<button type="button" interestfor="save-tip" aria-describedby="save-tip">
-  Save
-</button>
-
-<SoTooltip id="save-tip">
-Saves a draft
-</SoTooltip>
-```
+<DemoBlock src="tooltip/basic" styles="so-tooltip" />
 
 The control targets the tooltip by its `id`, with two attributes:
 
@@ -64,6 +45,8 @@ A tooltip describes a control, it does not name it. An icon button still needs i
 
 The tooltip appears above its control by default. `placement` selects another side, and the opposite one is used when space is missing.
 
+<DemoBlock src="tooltip/placement" />
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -83,13 +66,6 @@ The tooltip appears above its control by default. `placement` selects another si
 | `--so-tooltip-max-width` | `min(20rem, 100vw - 2rem)` | Maximum width. |
 | `--so-tooltip-font-size` | `0.875rem` | Font size. |
 
-## Plain HTML
-
-```html
-<button type="button" interestfor="save-tip" aria-describedby="save-tip">Save</button>
-<span class="so-tooltip" id="save-tip" popover="hint" role="tooltip" data-placement="top">Saves a draft</span>
-```
-
 ## Browser support
 
 <CompatTable component="so-tooltip" />
@@ -97,16 +73,3 @@ The tooltip appears above its control by default. `placement` selects another si
 In Safari, where the tooltip is not displayed, VoiceOver announces its text with the control. Touch behavior was checked in Chrome on Android.
 
 There is no fallback with `:hover`: it could not be dismissed with Escape, which accessibility guidelines require (WCAG 1.4.13).
-
-<style>
-.tooltip-demo { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0; }
-.demo-button {
-  padding: 0.4rem 0.9rem;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-1);
-  font: inherit;
-  cursor: pointer;
-}
-</style>

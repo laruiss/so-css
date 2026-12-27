@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { componentDocs } from './plugins/component-docs.ts'
 
 export default defineConfig({
   lang: 'en-US',
@@ -8,6 +9,9 @@ export default defineConfig({
   // so-css relies on modern CSS: keep Vite from rewriting it for older browsers.
   vite: {
     build: { cssTarget: 'esnext' },
+    plugins: [
+      componentDocs(),
+    ],
   },
   themeConfig: {
     nav: [
