@@ -16,6 +16,8 @@ import '@so-css/core/all.css'
 
 Then import components by name where you use them.
 
+If your project uses Tailwind CSS, also [declare the order of the layers](./theming#with-tailwind-css).
+
 ## Keep your build from rewriting modern CSS
 
 By default, Vite rewrites CSS for widely available browsers. It turns `light-dark()` into a workaround that ignores `color-scheme` on a subtree, for example. so-css targets the latest engines on purpose, so tell your bundler not to lower its CSS:

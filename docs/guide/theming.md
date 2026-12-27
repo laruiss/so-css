@@ -21,6 +21,24 @@ Any rule you write **outside a layer** takes precedence over every so-css rule, 
 
 If you put your own styles in layers, declare them after the so-css layers to keep the same behavior.
 
+## With Tailwind CSS
+
+Tailwind CSS 4 also uses layers. Declare their order at the top of your main stylesheet, before any import:
+
+```css
+@layer theme, base, so, components, utilities;
+
+@import 'tailwindcss';
+@import '@so-css/core/all.css';
+```
+
+Tailwind's reset (`base`) then comes before so-css, and its utility classes after. The order of the imports alone cannot do both:
+
+- with so-css first, the reset wins: dialogs, for example, are no longer centered;
+- with Tailwind first, utility classes such as `rounded-none` have no effect on the elements styled by so-css.
+
+If you import `all.css` from JavaScript instead, keep the `@layer` line in your main stylesheet and import that stylesheet first.
+
 ## One seed color
 
 Every color is derived from a single seed color. Change it, and all components are recolored:
