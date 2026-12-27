@@ -24,6 +24,9 @@ export default defineConfig({
         noIcon: true,
       },
     ],
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/laruiss/so-css', ariaLabel: 'so-css on GitHub' },
+    ],
     sidebar: [
       {
         text: 'Guide',
