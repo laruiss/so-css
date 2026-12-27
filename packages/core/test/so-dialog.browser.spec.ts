@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { commands, userEvent } from 'vitest/browser'
-import { cleanup, injectCss, mount } from '../../../test/css-fixtures.ts'
+import { cleanup, computed, injectCss, mount } from '../../../test/css-fixtures.ts'
 import dialogHtml from '../contracts/so-dialog/default.html?raw'
 import opener from '../contracts/so-dialog/opener.html?raw'
 import component from '../src/styles/components/so-dialog.css?raw'
@@ -54,6 +54,22 @@ describe('opening', () => {
   it('is named by its title', () => {
     mount(markup())
     expect(document.getElementById(dialog().getAttribute('aria-labelledby')!)!.textContent).toBe('Delete file?')
+  })
+})
+
+describe('page with a CSS reset', () => {
+  it('stays centered, with a bold title', async () => {
+    cleanup()
+    // As in Tailwind: a layer declared before those of so-css.
+    injectCss('@layer base { * { margin: 0 } h2 { font-weight: inherit } }')
+    injectCss(tokens)
+    injectCss(component)
+    mount(markup())
+    await open()
+    const { left, right, top, bottom } = dialog().getBoundingClientRect()
+    expect(Math.abs(left + right - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
+    expect(Math.abs(top + bottom - window.innerHeight)).toBeLessThanOrEqual(1)
+    expect(computed('.so-dialog__title', 'font-weight')).toBe('700')
   })
 })
 
