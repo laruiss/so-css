@@ -50,6 +50,7 @@ export default defineConfig({
         text: 'Components',
         items: [
           { text: 'Accordion', link: '/components/accordion' },
+          { text: 'Carousel', link: '/components/carousel' },
           { text: 'Dialog', link: '/components/dialog' },
           { text: 'ReadableText', link: '/components/readable-text' },
           { text: 'Select', link: '/components/select' },

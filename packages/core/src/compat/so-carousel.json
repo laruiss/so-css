@@ -1,0 +1,49 @@
+{
+  "$schema": "./schema.json",
+  "component": "so-carousel",
+  "features": [
+    {
+      "id": "scroll-button",
+      "name": "Generated scroll buttons (::scroll-button())",
+      "supports": "selector(::scroll-button(*))",
+      "bcd": [
+        "css.selectors.scroll-button"
+      ]
+    },
+    {
+      "id": "scroll-marker",
+      "name": "Generated scroll markers (::scroll-marker)",
+      "supports": "selector(::scroll-marker)",
+      "bcd": [
+        "css.selectors.scroll-marker",
+        "css.selectors.scroll-marker-group",
+        "css.properties.scroll-marker-group"
+      ]
+    },
+    {
+      "id": "view-timeline",
+      "name": "View timelines",
+      "supports": "(view-timeline: --a x)",
+      "bcd": [
+        "css.properties.view-timeline",
+        "css.properties.animation-timeline",
+        "css.properties.animation-range"
+      ]
+    },
+    {
+      "id": "scroll-snap",
+      "name": "Scroll snapping",
+      "supports": "(scroll-snap-type: x mandatory)",
+      "bcd": [
+        "css.properties.scroll-snap-type",
+        "css.properties.scroll-snap-align",
+        "css.properties.scroll-snap-stop"
+      ]
+    }
+  ],
+  "engines": {
+    "chromium": "135",
+    "gecko": false,
+    "webkit": false
+  }
+}

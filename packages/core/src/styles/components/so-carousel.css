@@ -1,0 +1,259 @@
+/*
+ * so-carousel: horizontal list of slides that stops on each slide.
+ *
+ * The slides are a scrolling list. Where the engine supports it, the previous
+ * and next buttons and the dots are generated here, named by attributes.
+ * Elsewhere, the scrollbar, the edge of the next slide and inner shadows show
+ * there is more.
+ */
+@layer so.reset, so.tokens, so.components;
+
+@layer so.components {
+  @keyframes so-carousel-visible {
+    from,
+    to {
+      background-color: currentcolor;
+      color: var(--so-carousel-dot-current-color, var(--so-accent));
+    }
+  }
+
+  @keyframes so-carousel-more-before {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes so-carousel-more-after {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  @scope (.so-carousel) {
+    :scope {
+      display: grid;
+      grid-template:
+        'slides slides slides' auto
+        'previous dots next' auto / auto minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .so-carousel__slides {
+      display: flex;
+      grid-area: slides;
+      gap: var(--so-carousel-gap, var(--so-space));
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      container-type: scroll-state;
+      list-style: none;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-marker-group: after;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .so-carousel__slides:focus-visible {
+      outline: 2px solid var(--so-accent);
+      outline-offset: 2px;
+    }
+
+    .so-carousel__slide {
+      flex: 0 0 var(--so-carousel-slide-size, 100%);
+      min-width: 0;
+      max-width: 100%;
+      margin: 0;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      view-timeline: --so-carousel-slide x;
+    }
+
+    /* Buttons */
+    .so-carousel__slides::scroll-button(*) {
+      box-sizing: border-box;
+      width: var(--so-carousel-button-size, 2.75rem);
+      height: var(--so-carousel-button-size, 2.75rem);
+      margin: 0.5rem 0 0;
+      padding: 0 0 0.25rem;
+      border: 1px solid var(--so-carousel-button-border-color, var(--so-text-muted));
+      border-radius: 50%;
+      background: var(--so-carousel-button-bg, var(--so-surface));
+      color: var(--so-carousel-button-color, var(--so-text));
+      font: 1.5rem / 1 system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    /* These characters are mirrored in right-to-left pages. */
+    .so-carousel__slides::scroll-button(inline-start) {
+      grid-area: previous;
+      content: '‹' / attr(data-previous);
+    }
+
+    .so-carousel__slides::scroll-button(inline-end) {
+      grid-area: next;
+      content: '›' / attr(data-next);
+    }
+
+    .so-carousel__slides::scroll-button(*):hover {
+      background: var(--so-carousel-button-hover-bg, color-mix(in oklab, var(--so-surface), var(--so-text) 18%));
+    }
+
+    .so-carousel__slides::scroll-button(*):focus-visible {
+      outline: 2px solid var(--so-accent);
+      outline-offset: 2px;
+    }
+
+    .so-carousel__slides::scroll-button(*):disabled {
+      background: transparent;
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* Dots. Their group has size containment: it needs a height. */
+    .so-carousel__slides::scroll-marker-group {
+      display: flex;
+      box-sizing: border-box;
+      grid-area: dots;
+      align-items: center;
+      justify-content: safe center;
+      height: 2.75rem;
+      margin-top: 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    /* The transparent border makes the target larger than the dot. */
+    .so-carousel__slide::scroll-marker {
+      box-sizing: content-box;
+      flex: none;
+      width: var(--so-carousel-dot-size, 0.75rem);
+      height: var(--so-carousel-dot-size, 0.75rem);
+      border: 0.375rem solid transparent;
+      border-radius: 50%;
+      background-color: transparent;
+      background-clip: padding-box;
+      box-shadow: inset 0 0 0 2px;
+      color: var(--so-carousel-dot-color, var(--so-text-muted));
+      content: '' / attr(data-label);
+      cursor: pointer;
+    }
+
+    .so-carousel__slide::scroll-marker:hover {
+      background-color: color-mix(in oklab, transparent, currentcolor 40%);
+    }
+
+    /*
+     * A dot is filled while at least half of its slide is in view. The browser
+     * only has one current marker (:target-current): with several slides in
+     * view, the dots before the last one would be skipped at the end.
+     * No `animation` shorthand: minifiers merge the timeline into it, which
+     * browsers reject.
+     */
+    .so-carousel__slide::scroll-marker {
+      animation-name: so-carousel-visible;
+      animation-timeline: --so-carousel-slide;
+      animation-range: entry 50% exit 50%;
+    }
+
+    .so-carousel__slide::scroll-marker:focus-visible {
+      outline: 2px solid var(--so-accent);
+      outline-offset: -2px;
+    }
+
+    /*
+     * No controls when every slide fits. The dots are not removed with
+     * display: none, or Chromium has no current marker when the page loads.
+     */
+    @container not scroll-state(scrollable: x) {
+      .so-carousel__slides::scroll-button(*) {
+        display: none;
+      }
+
+      .so-carousel__slides::scroll-marker-group {
+        visibility: hidden;
+        height: 0;
+        margin: 0;
+      }
+    }
+
+    /* Without controls, show the scrollbar and the edge of the next slide. */
+    @supports not selector(::scroll-button(*)) {
+      .so-carousel__slides {
+        padding-bottom: 0.5rem;
+        scrollbar-width: auto;
+      }
+
+      .so-carousel__slide {
+        flex-basis: var(--so-carousel-slide-size, calc(100% - 3rem));
+      }
+
+      /*
+       * Inner shadows on the sides where slides are hidden. They are over the
+       * list, or slides with a background would cover them. Without overflow,
+       * the timeline is inactive and they stay transparent. They are white on
+       * dark pages, where black would not show.
+       */
+      @supports (timeline-scope: none) {
+        :scope {
+          --so-carousel-side: 1;
+
+          timeline-scope: --so-carousel-list;
+        }
+
+        :scope:dir(rtl) {
+          --so-carousel-side: -1;
+        }
+
+        .so-carousel__slides {
+          scroll-timeline: --so-carousel-list inline;
+        }
+
+        :scope::before,
+        :scope::after {
+          content: '';
+          z-index: 1;
+          grid-area: slides;
+          align-self: stretch;
+          margin-bottom: 0.5rem;
+          opacity: 0;
+          pointer-events: none;
+          animation-fill-mode: both;
+          animation-timeline: --so-carousel-list;
+        }
+
+        :scope::before {
+          box-shadow: inset calc(var(--so-carousel-side) * 1rem) 0 0.75rem -0.75rem var(--so-carousel-shadow-color, light-dark(oklch(0% 0 0deg / 45%), white));
+          animation-name: so-carousel-more-before;
+          animation-range: 0 2rem;
+        }
+
+        :scope::after {
+          box-shadow: inset calc(var(--so-carousel-side) * -1rem) 0 0.75rem -0.75rem var(--so-carousel-shadow-color, light-dark(oklch(0% 0 0deg / 45%), white));
+          animation-name: so-carousel-more-after;
+          animation-range: calc(100% - 2rem) 100%;
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .so-carousel__slides {
+        scroll-behavior: smooth;
+      }
+    }
+
+    /* The difference between dots relies on backgrounds, removed by default. */
+    @media (forced-colors: active) {
+      .so-carousel__slide::scroll-marker {
+        --so-carousel-dot-current-color: Highlight;
+
+        color: CanvasText;
+        forced-color-adjust: none;
+      }
+
+      .so-carousel__slides::scroll-button(*):disabled {
+        border-color: GrayText;
+        color: GrayText;
+        opacity: 1;
+      }
+    }
+  }
+}

@@ -8,6 +8,11 @@ export interface ResolvedComponent {
   sideEffects: string[]
 }
 
+/** Components styled by the stylesheet of the component they belong to. */
+const PARTS: Record<string, string> = {
+  SoCarouselSlide: 'SoCarousel',
+}
+
 /** `SoReadableText` -> `so-readable-text` */
 export function toComponentId(name: string): string {
   return name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
@@ -30,6 +35,6 @@ export function soCssResolver(name: string): ResolvedComponent | undefined {
   return {
     name,
     from: '@so-css/vue',
-    sideEffects: ['@so-css/core/tokens.css', `@so-css/core/${toComponentId(name)}.css`],
+    sideEffects: ['@so-css/core/tokens.css', `@so-css/core/${toComponentId(PARTS[name] ?? name)}.css`],
   }
 }
