@@ -117,6 +117,33 @@ describe('demo app', () => {
     await expect.poll(() => dialog.isVisible()).toBe(false)
   })
 
+  it('slides the phases with generated controls', async () => {
+    const phases = page.locator('#phase-carousel')
+    await phases.scrollIntoViewIfNeeded()
+    const session = await page.context().newCDPSession(page)
+    const { nodes } = await session.send('Accessibility.getFullAXTree')
+    const names = nodes.filter(node => !node.ignored).map(node => `${node.role?.value}: ${node.name?.value}`)
+    expect(names).toEqual(expect.arrayContaining(['button: Previous phase', 'button: Next phase', 'link: Full moon']))
+
+    const url = page.url()
+    const scrollLeft = () => page.locator('#phase-carousel .so-carousel__slides').evaluate(list => list.scrollLeft)
+    const { x, y, width, height } = (await phases.boundingBox())!
+    const filledDots = () => page.locator('#phase-carousel .so-carousel__slide').evaluateAll(slides => slides.flatMap((slide, index) =>
+      getComputedStyle(slide, '::scroll-marker').backgroundColor === 'rgba(0, 0, 0, 0)'
+        ? []
+        : [index + 1]))
+    await expect.poll(filledDots).toEqual([1, 2, 3])
+    // The controls are not elements: click where they are.
+    await page.mouse.click(x + width - 22, y + height - 22)
+    await expect.poll(filledDots).toEqual([2, 3, 4])
+    expect(await scrollLeft()).toBeGreaterThan(50)
+    // Fifth of eight dots of 24px, centered.
+    await page.mouse.click(x + width / 2 + 12, y + height - 22)
+    await expect.poll(() => phases.getByText('Full moon').isVisible()).toBe(true)
+    await expect.poll(scrollLeft).toBeGreaterThan(500)
+    expect(page.url()).toBe(url)
+  })
+
   it('explains the changes of its header in a tooltip', async () => {
     await page.getByRole('banner').getByRole('link', { name: 'The Moon' }).hover()
     const tooltip = page.locator('#masthead-hint')
