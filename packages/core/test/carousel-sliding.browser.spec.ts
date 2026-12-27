@@ -122,7 +122,7 @@ describe.skipIf(hasControls)('without generated controls', () => {
     }
   })
 
-  const shadows = (): string[] => ['::before', '::after'].map(side => getComputedStyle(document.querySelector('.so-carousel')!, side).opacity)
+  const shadows = (): string[] => ['::before', '::after'].map(side => getComputedStyle(list(), side).opacity)
 
   it('has a shadow on each side where slides are hidden', async () => {
     mount(carousel)
@@ -149,6 +149,6 @@ describe.skipIf(hasControls)('without generated controls', () => {
 describe.runIf(hasControls)('with generated controls', () => {
   it('has no shadow', () => {
     mount(carousel)
-    expect(getComputedStyle(document.querySelector('.so-carousel')!, '::after').content).toBe('none')
+    expect(getComputedStyle(list(), '::after').content).toBe('none')
   })
 })

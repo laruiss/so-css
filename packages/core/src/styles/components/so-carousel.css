@@ -187,16 +187,20 @@
       }
 
       /*
-       * Inner shadows on the sides where slides are hidden. They are over the
-       * list, or slides with a background would cover them. Without overflow,
+       * Inner shadows on the sides where slides are hidden. They belong to the
+       * list, which gives them its scroll timeline, but are positioned from the
+       * root: they stay in place, over slides with a background. The list must
+       * not be positioned. `timeline-scope` on the root would be the other way,
+       * but Safari 27 on iOS finds no timeline then. Without overflow,
        * the timeline is inactive and they stay transparent. They are white on
        * dark pages, where black would not show.
        */
-      @supports (timeline-scope: none) {
+      @supports (scroll-timeline: --so-carousel-list inline) {
         :scope {
           --so-carousel-side: 1;
 
-          timeline-scope: --so-carousel-list;
+          position: relative;
+          isolation: isolate;
         }
 
         :scope:dir(rtl) {
@@ -207,26 +211,25 @@
           scroll-timeline: --so-carousel-list inline;
         }
 
-        :scope::before,
-        :scope::after {
+        .so-carousel__slides::before,
+        .so-carousel__slides::after {
           content: '';
+          position: absolute;
           z-index: 1;
-          grid-area: slides;
-          align-self: stretch;
-          margin-bottom: 0.5rem;
+          inset: 0 0 0.5rem;
           opacity: 0;
           pointer-events: none;
           animation-fill-mode: both;
           animation-timeline: --so-carousel-list;
         }
 
-        :scope::before {
+        .so-carousel__slides::before {
           box-shadow: inset calc(var(--so-carousel-side) * 1rem) 0 0.75rem -0.75rem var(--so-carousel-shadow-color, light-dark(oklch(0% 0 0deg / 45%), white));
           animation-name: so-carousel-more-before;
           animation-range: 0 2rem;
         }
 
-        :scope::after {
+        .so-carousel__slides::after {
           box-shadow: inset calc(var(--so-carousel-side) * -1rem) 0 0.75rem -0.75rem var(--so-carousel-shadow-color, light-dark(oklch(0% 0 0deg / 45%), white));
           animation-name: so-carousel-more-after;
           animation-range: calc(100% - 2rem) 100%;

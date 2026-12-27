@@ -69,7 +69,7 @@ When every slide fits, `@container not scroll-state(scrollable: x)` hides the co
 
 `@supports not selector(::scroll-button(*))` keeps the native scrollbar and makes slides a little narrower, so that the next one shows at the edge (tested). In Chromium the scrollbar is hidden, as the controls replace it.
 
-There, inner shadows also mark each side where slides are hidden (asked by the user, as macOS and phones hide scrollbars at rest). They are pseudo-elements of the root, over the list, so that slides with a background do not cover them, and they let clicks through. A scroll timeline of the list, shared with `timeline-scope`, shows and hides them: it is supported from Firefox 159 and Safari 26, and older versions have no shadow. They are white in dark mode, where black does not show.
+There, inner shadows also mark each side where slides are hidden (asked by the user, as macOS and phones hide scrollbars at rest). They are pseudo-elements of the list, positioned from the root, so they stay in place over slides with a background, and they let clicks through. The scroll timeline of the list shows and hides them. A first version had them on the root with `timeline-scope`: it passed in Playwright's WebKit, but Safari 27.3 on iOS found no timeline, so the user saw no shadow. That can only be checked in the simulator or on a device. Scroll timelines are supported from Firefox 159 and Safari 26, and older versions have no shadow. They are white in dark mode, where black does not show.
 
 Buttons and dots are declared as required features, not as enhancements, as `SoToc` does for its current link: they are controls, not decoration. The documentation therefore shows its warning in Firefox and Safari, with the explanation that sliding still works.
 
