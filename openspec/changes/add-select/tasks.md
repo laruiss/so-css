@@ -31,7 +31,7 @@
 
 ## 5. Integration checks
 
-- [ ] 5.1 Check the field with VoiceOver in Safari and its menu on the iOS Simulator, and record in the documentation what was checked
+- [x] 5.1 Check the field with VoiceOver in Safari and its menu on an iPhone, and record in the documentation what was checked
 - [x] 5.2 Run `openspec validate --strict`, lint, type checks, publint, the full test suite on all engines and both Netlify builds, and verify all pass in a fresh clone
 
 ## Workflow follow-up

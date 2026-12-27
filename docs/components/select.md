@@ -120,7 +120,7 @@ The option matching the bound value is already chosen in the server HTML, so the
 
 ## Menu
 
-In Chromium and Safari, the menu uses the colors, border and radius of the component, through `appearance: base-select`. Firefox opens its native menu, and the closed field looks the same.
+In Chromium and Safari, the menu uses the colors, border and radius of the component, through `appearance: base-select`. Firefox opens its native menu, and the closed field looks the same. The menu, its groups and its disabled options were also checked on an iPhone with iOS 27.3.
 
 Not supported:
 
@@ -131,7 +131,7 @@ Not supported:
 
 The error message appears when the choice breaks a native constraint (`required`), and only after the user has interacted with the field or tried to submit the form. It disappears as soon as the value is valid again.
 
-- The message is part of the field's description only while it is displayed.
+- The message is part of the field's description only while it is displayed, so screen readers do not read it on a valid field. This was checked with VoiceOver in Safari.
 - In your own HTML, point `aria-describedby` to the element wrapping both messages, not to the error itself: an element referenced directly is announced even while it is hidden.
 - Errors found by a server are not supported yet.
 

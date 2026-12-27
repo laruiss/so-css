@@ -107,6 +107,6 @@ Options of the bound field therefore carry `:selected="option.value === model"`.
 
 - [With `v-model`, a choice made before hydration is replaced by the parent's value (tested in the three engines), whereas `SoTextarea` keeps the text] → no solution was found without logic in the adapter; document it, and cover it with a test so that a change of behavior in Vue is noticed. The application can keep the choice by reading the field during setup and setting its value once mounted: documented and tested. Browser storage was considered and rejected: the choice is already in the page, and storing it needs an extra script and can bring back an old choice.
 - [Playwright does not drive the native menu of Firefox reliably] → use `selectOption` for value tests in Gecko, and test keyboard use of the open menu in Chromium and WebKit.
-- [Native menus on phones differ from desktop ones] → check on the iOS Simulator, and state in the documentation what was and was not checked.
+- [Native menus on phones differ from desktop ones] → check on an iPhone, and state in the documentation what was and was not checked.
 - [A page color scheme could make options unreadable in a native menu] → check light and dark schemes in the three engines.
 - [Styling the field could hide it or its focus in forced colors mode] → check with forced colors emulated.
