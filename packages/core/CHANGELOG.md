@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.3.0](https://github.com/laruiss/so-css/compare/core-v1.2.0...core-v1.3.0) (2026-12-27)
+
+
+### Features
+
+* add SoStickyHeader ([bdbeca8](https://github.com/laruiss/so-css/commit/bdbeca8d7f4a0b707d9c66dd11ba40f29e349f1d))
+* make the stuck header visible on dark pages ([a32d2ef](https://github.com/laruiss/so-css/commit/a32d2efb18a6f381dac4c4095832d9405365e6a4))
+* show the scrolling direction on the header in light pages too ([e176ede](https://github.com/laruiss/so-css/commit/e176ede5844380f306e3d37f88a7714edd96ac4c))
+
 ## [1.2.0](https://github.com/laruiss/so-css/compare/core-v1.1.1...core-v1.2.0) (2026-12-27)
 
 
