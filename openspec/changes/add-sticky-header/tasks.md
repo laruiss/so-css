@@ -2,7 +2,7 @@
 
 ## 1. SoStickyHeader styles and contract
 
-- [x] 1.1 Write the markup contracts (default, other element, auto-hide) and the compatibility declaration with its two enhancements, and verify the schema and MDN data tests pass
+- [x] 1.1 Write the markup contracts (default, other element, auto-hide) and the compatibility declaration with its enhancements, and verify the schema and MDN data tests pass
 - [x] 1.2 Write the stylesheet (sticky root, bar, border, shadow, height and `scroll-padding-top`, auto-hide, reduced motion, `--so-sticky-header-*` tokens), and verify the stylesheet, naming and layer tests pass
 - [x] 1.3 Write browser tests for sticking, opaque background, border, in-page links, height token, token override and page with a CSS reset, and verify they pass on the three engines
 - [x] 1.4 Add a browser command that scrolls with the mouse wheel, write tests for the shadow (top and middle of a page) and for auto-hide (down, up, before sticking, option not set, focus inside, reduced motion) on Chromium, and for the header staying visible on Gecko and WebKit, and verify they pass

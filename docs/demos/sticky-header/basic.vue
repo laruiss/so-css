@@ -11,10 +11,10 @@ const notes = [
 </script>
 
 <template>
-  <div tabindex="0" role="region" aria-label="Page with a sticky header" style="height: 18rem; overflow: auto; border: 1px solid var(--so-border)">
+  <div tabindex="0" role="region" aria-label="Page with a sticky header" style="height: 18rem; overflow: auto; border: 1px solid var(--so-border); container: so-scroller / scroll-state">
     <SoStickyHeader as="div">
       <strong>Sky notes</strong>
-      <a href="#shadow">Archive</a>
+      <a href="#raised-look">Archive</a>
     </SoStickyHeader>
     <div style="padding: 1rem">
       <p v-for="note in notes" :key="note">

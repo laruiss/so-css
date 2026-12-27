@@ -1,6 +1,6 @@
 # StickyHeader
 
-A page header that stays at the top while content scrolls under it. It can gain a shadow once stuck, and leave the view while the page scrolls down, with no scroll listener.
+A page header that stays at the top while content scrolls under it. It can look raised once stuck, and leave the view while the page scrolls down, with no scroll listener.
 
 <CompatWarning component="so-sticky-header" />
 
@@ -12,9 +12,9 @@ Scroll inside the frame: the header stays at the top.
 
 In your page, place the component at the top level and leave `as` out: it renders a `<header>`, which assistive technologies announce as the banner of the page. These demos use a `div`, as this page already has a banner.
 
-## Shadow
+## Raised look
 
-In Chromium, the header gains a shadow when it sticks and loses it when it is released. In Firefox and Safari it always looks the same: its background is opaque and its border separates it from the content.
+In Chromium, the header looks raised when it sticks, and flat again when it is released: it gains a shadow and a slightly different background. In the dark scheme, both are lighter than the page, as a black shadow hardly shows there. The background is a little lighter still while the page scrolls up. In Firefox and Safari it always looks the same: its background is opaque and its border separates it from the content.
 
 ## Hiding while scrolling down
 
@@ -24,7 +24,7 @@ With `auto-hide`, the header leaves the view while users scroll down, and comes 
 
 This works in Chromium. In Firefox and Safari, the header stays visible.
 
-The header follows the scrolling of the page. In an inner scrolling area, like the frame above, declare that area yourself:
+The header follows the scrolling direction of the page. In an inner scrolling area, like the frames of these demos, declare that area yourself:
 
 ```css
 .area {
@@ -54,9 +54,9 @@ CSS cannot measure the header. If its content wraps, on a phone for example, the
 The stylesheet sets two properties on the root element, only on pages using the component:
 
 - `scroll-padding-top`, as described above;
-- `container: so-scroller / scroll-state`, only with `auto-hide`.
+- `container: so-scroller / scroll-state`, to follow the scrolling direction.
 
-Your own styles win over both. If your page already sets `container` on its root element, add `so-scroller` to its names and `scroll-state` to its types, or `auto-hide` has no effect.
+Your own styles win over both. If your page already sets `container` on its root element, add `so-scroller` to its names and `scroll-state` to its types, or `auto-hide` and the lighter background on the way up have no effect.
 
 The header sticks to its closest scrolling ancestor, and stops at the end of its parent. If it does not stay at the top, look for an ancestor with `overflow: hidden` or `auto`, or move the header up in the page.
 
@@ -79,9 +79,11 @@ The header sticks to its closest scrolling ancestor, and stops at the end of its
 | --- | --- | --- |
 | `--so-sticky-header-height` | `4rem` | Minimum height, and position of link targets. Set it on the root element. |
 | `--so-sticky-header-bg` | `var(--so-surface)` | Background. Keep it opaque. |
+| `--so-sticky-header-stuck-bg` | `--so-sticky-header-bg` if set, or `var(--so-surface-raised)` | Background once stuck. Keep it opaque. |
+| `--so-sticky-header-up-bg` | the two above if set, or a lighter gray in the dark scheme | Background once stuck, while the page scrolls up. Keep it opaque. |
 | `--so-sticky-header-color` | `var(--so-text)` | Text color. |
 | `--so-sticky-header-border-color` | `var(--so-border)` | Color of the bottom border. |
-| `--so-sticky-header-shadow` | soft, light or dark | Shadow once stuck. |
+| `--so-sticky-header-shadow` | soft black, or gray in the dark scheme | Shadow once stuck. |
 | `--so-sticky-header-padding` | `0.5rem var(--so-space)` | Padding. |
 | `--so-sticky-header-gap` | `0.5rem 1rem` | Space between items. |
 | `--so-sticky-header-z-index` | `1` | Stacking order. |

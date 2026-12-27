@@ -21,8 +21,8 @@
   ],
   "enhancements": [
     {
-      "id": "stuck-shadow",
-      "name": "Shadow once stuck (scroll-state(stuck))",
+      "id": "stuck-look",
+      "name": "Raised look once stuck (scroll-state(stuck))",
       "supports": "(container-type: scroll-state)",
       "bcd": [
         "css.properties.container-type.scroll-state",
@@ -33,7 +33,23 @@
         "gecko": false,
         "webkit": false
       },
-      "notes": "Elsewhere the header keeps its border, without a shadow."
+      "notes": "Elsewhere the header keeps its border and always looks the same."
+    },
+    {
+      "id": "scroll-up-look",
+      "name": "Lighter background while scrolling up (scroll-state(scrolled))",
+      "supports": "(container-type: scroll-state)",
+      "bcd": [
+        "css.properties.container-type.scroll-state",
+        "css.at-rules.container.scroll-state_queries.stuck",
+        "css.at-rules.container.scroll-state_queries.scrolled"
+      ],
+      "engines": {
+        "chromium": "144",
+        "gecko": false,
+        "webkit": false
+      },
+      "notes": "Elsewhere the background does not depend on the scrolling direction. CSS cannot detect this state: container-type: scroll-state shipped earlier."
     },
     {
       "id": "auto-hide",

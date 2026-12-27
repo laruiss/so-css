@@ -117,6 +117,15 @@ describe('demo app', () => {
     await expect.poll(() => dialog.isVisible()).toBe(false)
   })
 
+  it('explains the changes of its header in a tooltip', async () => {
+    await page.getByRole('banner').getByRole('link', { name: 'The Moon' }).hover()
+    const tooltip = page.locator('#masthead-hint')
+    await expect.poll(() => tooltip.isVisible()).toBe(true)
+    expect((await tooltip.boundingBox())!.y).toBeGreaterThan(70)
+    await page.mouse.move(0, 400)
+    await expect.poll(() => tooltip.isVisible()).toBe(false)
+  })
+
   it('opens a question', async () => {
     const answer = page.locator('.so-accordion__body').first()
     expect(await answer.isVisible()).toBe(false)

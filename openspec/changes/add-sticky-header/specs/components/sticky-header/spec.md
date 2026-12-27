@@ -34,19 +34,33 @@ The header SHALL have an opaque background and a visible bottom border in every 
 - **WHEN** content scrolls under the header in an engine that cannot detect that it is stuck
 - **THEN** the content is not visible through the header, and the border separates them
 
-### Requirement: Shadow appears once the header is stuck
+### Requirement: Header looks raised once it is stuck
 
-In engines that can detect it, the header SHALL have a shadow while it is stuck, and only then. The shadow is an enhancement: every other behavior SHALL be the same without it.
+In engines that can detect it, the header SHALL look raised while it is stuck, and only then, in both light and dark color schemes. This look is an enhancement: every other behavior SHALL be the same without it.
 
 #### Scenario: Header in the middle of a page
 
 - **WHEN** a user scrolls until the header reaches the top, then back
-- **THEN** the shadow appears when the header sticks, and disappears when it is released
+- **THEN** a shadow appears when the header sticks, and disappears when it is released
+
+#### Scenario: Dark page
+
+- **WHEN** the header sticks on a page using the dark color scheme
+- **THEN** its background becomes visibly lighter than the page, and its shadow is visible on the page
 
 #### Scenario: No warning
 
 - **WHEN** a visitor opens the documentation in an engine without this effect
 - **THEN** no unsupported-browser warning is displayed
+
+### Requirement: Header is lighter while scrolling up on a dark page
+
+In engines that can detect the scrolling direction, the background of the stuck header SHALL be slightly lighter after the page scrolls up than after it scrolls down, in the dark color scheme. A background set by the user SHALL be kept.
+
+#### Scenario: Going back up
+
+- **WHEN** a user scrolls down a dark page, then up without reaching the top
+- **THEN** the background of the header becomes slightly lighter, and goes back to the previous one when scrolling down again
 
 ### Requirement: Hidden header does not block the content
 
@@ -106,12 +120,12 @@ The header SHALL be visible while focus is inside it.
 
 ### Requirement: Effects respect reduced motion
 
-The shadow and the movement of the header SHALL be animated only for users who do not prefer reduced motion.
+The raised look and the movement of the header SHALL be animated only for users who do not prefer reduced motion.
 
 #### Scenario: Reduced motion
 
 - **WHEN** a user who prefers reduced motion scrolls
-- **THEN** the shadow and the position of the header change without transition
+- **THEN** the look and the position of the header change without transition
 
 ### Requirement: Effects on the page are documented
 
@@ -124,7 +138,7 @@ The documentation SHALL state what the component sets on the root element of the
 
 ### Requirement: Sticky header appearance is themable
 
-The component SHALL expose documented `--so-sticky-header-*` tokens for its height, background, color, border color, shadow and padding.
+The component SHALL expose documented `--so-sticky-header-*` tokens for its height, background, background once stuck, background while scrolling up, color, border color, shadow and padding.
 
 #### Scenario: Overriding a token
 

@@ -113,7 +113,10 @@ const schemes = [
 
 <template>
   <SoStickyHeader id="masthead" class="masthead">
-    <a href="#top">The Moon</a>
+    <a class="masthead__home" href="#top" interestfor="masthead-hint" aria-describedby="masthead-hint">The Moon</a>
+    <SoTooltip id="masthead-hint" placement="bottom">
+      You are not imagining it: this bar changes its background and gains a shadow when it sticks. In dark mode, it also gets lighter when you scroll back up. All of it is CSS.
+    </SoTooltip>
     <nav aria-label="Project">
       <a href="https://so-css.netlify.app/">Docs</a>
       <a href="https://github.com/laruiss/so-css">
@@ -146,7 +149,7 @@ const schemes = [
       </p>
 
       <p class="unsupported unsupported--sticky-header">
-        Your browser does not show a shadow under the bar at the top yet. The bar still stays visible while you scroll.
+        Your browser does not make the bar at the top look raised yet. The bar still stays visible while you scroll.
       </p>
 
       <section id="surface">
@@ -285,11 +288,11 @@ const schemes = [
           <dt>SoDialog</dt>
           <dd>The descriptions of <a href="#landmarks">the three landmarks</a>, when you activate their buttons.</dd>
           <dt>SoTooltip</dt>
-          <dd>The size of <a href="#landmarks">each landmark</a>, when you hover or focus its button.</dd>
+          <dd>The size of <a href="#landmarks">each landmark</a>, when you hover or focus its button, and a word about <a href="#masthead">the bar at the top</a>.</dd>
           <dt>SoAccordion</dt>
           <dd><a href="#questions">The common questions</a>.</dd>
           <dt>SoStickyHeader</dt>
-          <dd><a href="#masthead">The bar at the top</a>, which stays visible while you scroll and gains a shadow.</dd>
+          <dd><a href="#masthead">The bar at the top</a>, which stays visible while you scroll and then looks raised. In dark mode, it is lighter when you scroll back up.</dd>
           <dt>SoTextarea</dt>
           <dd><a href="#observation">The field for your observation</a>, which grows with your text and shows an error message if you leave it with fewer characters than required.</dd>
         </dl>
@@ -330,6 +333,10 @@ main a { color: var(--so-accent); }
   /* Always in view: following a link to it must not move the page. */
   scroll-margin-top: -4rem;
 }
+/* Fills the free space, so that hovering the bar itself shows its tooltip. */
+.masthead__home { flex: 1; min-height: 2.5rem; }
+/* Below the bar, to leave the shadow it talks about in view. */
+#masthead-hint { --so-tooltip-gap: 1.5rem; }
 .masthead nav { display: flex; gap: clamp(1rem, 3vw, 2rem); }
 .masthead svg { width: 1.2em; height: 1.2em; fill: currentColor; }
 .masthead a { display: inline-flex; align-items: center; gap: 0.4em; color: inherit; text-decoration: none; }

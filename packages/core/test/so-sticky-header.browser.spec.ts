@@ -106,7 +106,7 @@ it('detects scroll states exactly in the engines declared for them', () => {
   expect(detectsStuck).toBe(server.browser === 'chromium')
 })
 
-describe.runIf(detectsStuck)('shadow', () => {
+describe.runIf(detectsStuck)('raised look', () => {
   it('appears when the header sticks, and goes away when it is released', async () => {
     mount(page(header, intro))
     expect(shadow()).toBe('none')
@@ -118,11 +118,40 @@ describe.runIf(detectsStuck)('shadow', () => {
     await expect.poll(shadow).toBe('none')
   })
 
+  it('is lighter than the page in the dark scheme', async () => {
+    mount(page(header))
+    await scrollTo(310)
+    await expect.poll(shadow).toContain('rgba(0, 0, 0, 0.15)')
+    document.documentElement.style.setProperty('color-scheme', 'dark')
+    expect(shadow()).toMatch(/oklch\(0\.55 /)
+  })
+
+  it('comes with a lighter background on a dark page', async () => {
+    document.documentElement.style.setProperty('color-scheme', 'dark')
+    mount(page(header, intro))
+    const background = (): string => computed('.so-sticky-header__bar', 'background-color')
+    const released = background()
+    await scrollTo(310)
+    await expect.poll(background).not.toBe(released)
+    const lightness = (color: string): number => Number(/oklch\(([\d.]+)/.exec(color)![1])
+    expect(lightness(background())).toBeGreaterThan(lightness(released) + 0.04)
+  })
+
+  it('keeps a custom background, unless the stuck one is set too', async () => {
+    document.documentElement.style.setProperty('--so-sticky-header-bg', 'rgb(1, 2, 3)')
+    mount(page(header, intro))
+    await scrollTo(310)
+    await expect.poll(shadow).not.toBe('none')
+    expect(computed('.so-sticky-header__bar', 'background-color')).toBe('rgb(1, 2, 3)')
+    document.documentElement.style.setProperty('--so-sticky-header-stuck-bg', 'rgb(4, 5, 6)')
+    expect(computed('.so-sticky-header__bar', 'background-color')).toBe('rgb(4, 5, 6)')
+  })
+
   it('is animated unless the user prefers reduced motion', async () => {
     mount(page(header))
     expect(computed('.so-sticky-header__bar', 'transition-duration')).toBe('0s')
     await commands.emulateReducedMotion('no-preference')
-    expect(computed('.so-sticky-header__bar', 'transition-duration')).toBe('0.2s, 0.2s')
+    expect(computed('.so-sticky-header__bar', 'transition-duration')).toBe('0.2s, 0.2s, 0.2s')
   })
 })
 
@@ -137,6 +166,24 @@ describe('hiding while scrolling down', () => {
     await commands.mouseWheel(-50)
     await expect.poll(top).toBe(0)
     expect(window.scrollY).toBeGreaterThan(400)
+  })
+
+  it.runIf(detectsStuck)('makes the bar lighter on the way up in the dark scheme only', async () => {
+    const background = (): string => computed('.so-sticky-header__bar', 'background-color')
+    document.documentElement.style.setProperty('color-scheme', 'dark')
+    mount(page(header))
+    await commands.mouseWheel(600)
+    await expect.poll(background).toMatch(/^oklch\(0\.23 /)
+    await commands.mouseWheel(-50)
+    await expect.poll(background).toMatch(/^oklch\(0\.28 /)
+    document.documentElement.style.setProperty('color-scheme', 'light')
+    expect(background()).toMatch(/^oklch\(1 /)
+    document.documentElement.style.setProperty('--so-sticky-header-bg', 'rgb(1, 2, 3)')
+    expect(background()).toBe('rgb(1, 2, 3)')
+    document.documentElement.style.setProperty('--so-sticky-header-up-bg', 'rgb(4, 5, 6)')
+    expect(background()).toBe('rgb(4, 5, 6)')
+    await commands.mouseWheel(50)
+    await expect.poll(background).toBe('rgb(1, 2, 3)')
   })
 
   it.runIf(detectsStuck)('waits for the header to stick', async () => {

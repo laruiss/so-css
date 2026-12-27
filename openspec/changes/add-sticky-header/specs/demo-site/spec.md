@@ -45,10 +45,10 @@ The demo SHALL tell visitors when their browser lacks a feature it relies on, an
 - **WHEN** a visitor opens the demo in a browser that cannot style the menu of a choice field
 - **THEN** a note next to the field says that the browser shows its own menu, and the field still works
 
-#### Scenario: No shadow under the header
+#### Scenario: No raised header
 
 - **WHEN** a visitor opens the demo in a browser that cannot detect that the header is stuck
-- **THEN** a note says that the shadow is not shown, and the header still stays at the top
+- **THEN** a note says that it does not look raised, and the header still stays at the top
 
 ### Requirement: Links between demo and documentation
 
