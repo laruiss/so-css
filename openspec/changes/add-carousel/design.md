@@ -52,7 +52,7 @@ Buttons and dots are pseudo-elements. Their accessible names come from the attri
 
 ### D3. Dots exposed as links, not as tabs
 
-`scroll-marker-group` accepts a `tabs` mode, with a single tab stop. In that mode, only the content of the active slide is exposed to assistive technologies, even when two slides are visible (tested). The default `links` mode exposes all slides. Each dot is then a tab stop, so the documentation recommends fewer than ten slides.
+`scroll-marker-group` accepts a `tabs` mode, with a single tab stop. In that mode, only the content of the active slide is exposed to assistive technologies, even when two slides are visible (tested). The default `links` mode exposes all slides. Each dot is then a tab stop, so the documentation recommends fewer than ten slides. Activating a dot also moves the starting point of the keyboard to its slide, as a link does: when no slide has a link or a button, the next Tab leaves the carousel (tested in Chrome 159). `tabs` mode would keep focus on the dots, but hiding visible slides from assistive technologies is worse, and the next button keeps focus: this is documented.
 
 ### D4. Layout of the controls
 

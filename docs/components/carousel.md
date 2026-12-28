@@ -26,7 +26,9 @@ The components set no style on the content of slides: borders and spacing are yo
 
 Using the carousel never scrolls the page or changes its URL. Movement is animated only for users who do not prefer reduced motion.
 
-With the keyboard, Chromium goes through the dots first, then the buttons, then the list of slides. A button that becomes disabled at an end loses focus, but not its place: the next <kbd>Tab</kbd> goes to the list of slides. After a dot, <kbd>Tab</kbd> goes to the content of its slide.
+With the keyboard, Chromium goes through the dots first, then the buttons, then the list of slides. A button that becomes disabled at an end loses focus, but not its place: the next <kbd>Tab</kbd> goes to the list of slides.
+
+Chromium treats a dot as a link to its slide: once it is activated, focus leaves the dots, and the next <kbd>Tab</kbd> goes to the first link or button of that slide. If there is none, it goes to the next one after it, which can be outside the carousel. To move one slide at a time, use the next button, which keeps focus until the last slide, or the arrow keys on the list of slides.
 
 ## Several slides at once
 
