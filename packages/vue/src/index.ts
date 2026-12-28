@@ -1,5 +1,8 @@
 export type { SoAccordionProps } from './components/SoAccordion/SoAccordion.types'
 export { default as SoAccordion } from './components/SoAccordion/SoAccordion.vue'
+export type { SoCarouselProps, SoCarouselSlideProps } from './components/SoCarousel/SoCarousel.types'
+export { default as SoCarousel } from './components/SoCarousel/SoCarousel.vue'
+export { default as SoCarouselSlide } from './components/SoCarousel/SoCarouselSlide.vue'
 export type { SoDialogProps } from './components/SoDialog/SoDialog.types'
 export { default as SoDialog } from './components/SoDialog/SoDialog.vue'
 export type { SoReadableTextProps } from './components/SoReadableText/SoReadableText.types'
