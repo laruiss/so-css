@@ -27,7 +27,7 @@ The demo SHALL use each component of the library at least once, as a working par
 #### Scenario: Components present
 
 - **WHEN** a visitor reads the demo
-- **THEN** they find a sticky header, a table of contents, text adapting to its background, text wrapping around shapes, dialogs, disclosure panels, tooltips, a choice field and a text field
+- **THEN** they find a sticky header, a table of contents, a carousel, text adapting to its background, text wrapping around shapes, dialogs, disclosure panels, tooltips, a choice field and a text field
 
 #### Scenario: Table of contents targets
 
@@ -81,6 +81,11 @@ The demo SHALL tell visitors when their browser lacks a feature it relies on, an
 
 - **WHEN** a visitor opens the demo in a browser that cannot detect that the header is stuck
 - **THEN** a note says that it does not look raised, and the header still stays at the top
+
+#### Scenario: No carousel controls
+
+- **WHEN** a visitor opens the demo in a browser that does not generate the buttons and dots of a carousel
+- **THEN** a note next to the carousel says so, and that the slides can be scrolled
 
 ### Requirement: Small screens
 
