@@ -88,3 +88,5 @@ There is no automatic sliding: moving content must be easy to pause, which canno
 ## Browser support
 
 <CompatTable component="so-carousel" />
+
+Sliding and the inner shadows were also checked on an iPhone with iOS 27.3. The names of the carousel, its buttons and its dots were checked with VoiceOver on a Mac, in Safari and Chrome.

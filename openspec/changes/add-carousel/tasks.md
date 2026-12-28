@@ -27,7 +27,7 @@
 
 ## 5. Integration checks
 
-- [ ] 5.1 Check the carousel on an iPhone and with VoiceOver in Safari and Chrome, and record in the documentation what was checked
+- [x] 5.1 Check the carousel on an iPhone and with VoiceOver in Safari and Chrome, and record in the documentation what was checked
 - [x] 5.2 Run `openspec validate --strict`, lint, type checks, publint, the full test suite on all engines and both Netlify builds, and verify all pass in a fresh clone
 
 ## Workflow follow-up
