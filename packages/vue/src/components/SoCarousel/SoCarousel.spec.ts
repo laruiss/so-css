@@ -23,6 +23,16 @@ describe('soCarousel contract', () => {
     expect(actual).toBe(expected)
   })
 
+  it('renders a centered carousel', async () => {
+    const { actual, expected } = await compareToContract('so-carousel/centered', SoCarousel, {
+      props: { label: 'Moon phases', centered: true },
+      slots: {
+        default: () => Object.values(phases).map(label => h(SoCarouselSlide, { label }, () => label)),
+      },
+    })
+    expect(actual).toBe(expected)
+  })
+
   it('renders translated labels', async () => {
     const { actual, expected } = await compareToContract('so-carousel/labels', SoCarousel, {
       props: { label: 'Phases de la Lune', previousLabel: 'Diapositive précédente', nextLabel: 'Diapositive suivante' },

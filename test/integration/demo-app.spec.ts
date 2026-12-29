@@ -126,21 +126,28 @@ describe('demo app', () => {
     expect(names).toEqual(expect.arrayContaining(['button: Previous phase', 'button: Next phase', 'link: Full moon']))
 
     const url = page.url()
-    const scrollLeft = () => page.locator('#phase-carousel .so-carousel__slides').evaluate(list => list.scrollLeft)
     const { x, y, width, height } = (await phases.boundingBox())!
     const filledDots = () => page.locator('#phase-carousel .so-carousel__slide').evaluateAll(slides => slides.flatMap((slide, index) =>
       getComputedStyle(slide, '::scroll-marker').backgroundColor === 'rgba(0, 0, 0, 0)'
         ? []
         : [index + 1]))
-    await expect.poll(filledDots).toEqual([1, 2, 3])
+    /** Distance between the middle of a phase and the middle of the carousel. */
+    const offset = (name: string) => phases.locator(`[data-label="${name}"]`).evaluate((slide) => {
+      const box = slide.getBoundingClientRect()
+      const area = slide.parentElement!.getBoundingClientRect()
+      return Math.round(Math.abs(box.left + box.width / 2 - area.left - area.width / 2))
+    })
+    await expect.poll(filledDots).toEqual([1])
+    expect(await offset('New moon')).toBeLessThan(2)
     // The controls are not elements: click where they are.
     await page.mouse.click(x + width - 22, y + height - 22)
-    await expect.poll(filledDots).toEqual([2, 3, 4])
-    expect(await scrollLeft()).toBeGreaterThan(50)
+    await expect.poll(filledDots).toEqual([2])
+    await expect.poll(() => offset('Waxing crescent')).toBeLessThan(2)
     // Fifth of eight dots of 24px, centered.
     await page.mouse.click(x + width / 2 + 12, y + height - 22)
     await expect.poll(() => phases.getByText('Full moon').isVisible()).toBe(true)
-    await expect.poll(scrollLeft).toBeGreaterThan(500)
+    await expect.poll(filledDots).toEqual([5])
+    await expect.poll(() => offset('Full moon')).toBeLessThan(2)
     expect(page.url()).toBe(url)
   })
 

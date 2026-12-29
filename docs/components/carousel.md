@@ -21,7 +21,7 @@ The components set no style on the content of slides: borders and spacing are yo
 | Swipe, trackpad or horizontal wheel | Slides move and stop on a slide, without skipping any. |
 | <kbd>←</kbd> <kbd>→</kbd> on the list of slides | The previous or next slide comes into place. |
 | Previous and next buttons | Same. A button is disabled when there is nothing more on its side. |
-| Dots | Their slide comes into view. The dots of the slides in view are filled. |
+| Dots | Their slide comes into view. The dots of the slides in view are filled, or only the one in the middle with `centered`. |
 | <kbd>Tab</kbd> to a link in a hidden slide | That slide comes into view. |
 
 Using the carousel never scrolls the page or changes its URL. Movement is animated only for users who do not prefer reduced motion.
@@ -30,6 +30,8 @@ With the keyboard, Chromium goes through the dots first, then the buttons, then 
 
 Chromium treats a dot as a link to its slide: once it is activated, focus leaves the dots, and the next <kbd>Tab</kbd> goes to the first link or button of that slide. If there is none, it goes to the next one after it, which can be outside the carousel. To move one slide at a time, use the next button, which keeps focus until the last slide, or the arrow keys on the list of slides.
 
+In right-to-left pages, a single dot is filled even when several slides are in view, and one can be skipped near the end: Chromium does not compute correctly which slides are in view there. Centered carousels are not affected.
+
 ## Several slides at once
 
 <DemoBlock src="carousel/several" styles="so-carousel" />
@@ -37,6 +39,16 @@ Chromium treats a dot as a link to its slide: once it is activated, focus leaves
 `--so-carousel-slide-size` sets the width of slides. Choose a width that cuts the last visible slide, such as `40%` or `30%`: in browsers without buttons, this is what tells users that there is more.
 
 When every slide fits, the buttons and dots disappear.
+
+## Centered slides
+
+<DemoBlock src="carousel/centered" styles="so-carousel" />
+
+With `centered`, slides stop in the middle of the carousel, including the first and the last, and only the dot of the slide in the middle is filled. Use it for things to look at one by one, such as pictures. Keep the default for cards or articles: `centered` leaves an empty space before the first slide.
+
+- **Center the content of slides too**, for instance with `text-align: center`. Otherwise, a slide without a border looks off center.
+- **Set `--so-carousel-slide-size` to a length or a percentage**, not to a keyword such as `max-content`.
+- **The buttons and dots stay as soon as there are two slides**, even if all are visible, as each one has to reach the middle.
 
 ## Content
 
@@ -55,6 +67,7 @@ There is no automatic sliding: moving content must be easy to pause, which canno
 | `label` | `string` | required | Accessible name of the carousel. |
 | `previousLabel` | `string` | `'Previous slide'` | Accessible name of the previous button. |
 | `nextLabel` | `string` | `'Next slide'` | Accessible name of the next button. |
+| `centered` | `boolean` | `false` | Stops slides in the middle of the carousel instead of its start. |
 
 ### SoCarouselSlide
 
@@ -83,7 +96,7 @@ There is no automatic sliding: moving content must be easy to pause, which canno
 | `--so-carousel-button-border-color` | `var(--so-text-muted)` | Border of the buttons. |
 | `--so-carousel-dot-size` | `0.75rem` | Size of the dots. Their clickable area is 0.75rem larger. |
 | `--so-carousel-dot-color` | `var(--so-text-muted)` | Color of the dots. |
-| `--so-carousel-dot-current-color` | `var(--so-accent)` | Color of the dots of the slides in view. |
+| `--so-carousel-dot-current-color` | `var(--so-accent)` | Color of the filled dots. |
 
 ## Browser support
 
