@@ -194,7 +194,7 @@ const schemes = [
       <section id="phases">
         <h2>A month of phases</h2>
         <p>The Sun always lights one half of the Moon. What changes is how much of that half faces us. The full cycle takes about 29.5 days, and the phase also tells you when the Moon rises.</p>
-        <SoCarousel id="phase-carousel" label="Phases of the Moon" previous-label="Previous phase" next-label="Next phase" class="phases">
+        <SoCarousel id="phase-carousel" label="Phases of the Moon" previous-label="Previous phase" next-label="Next phase" centered class="phases">
           <SoCarouselSlide v-for="phase in phases" :key="phase.name" :label="phase.name">
             <svg viewBox="-1.05 -1.05 2.1 2.1" aria-hidden="true">
               <circle r="1" class="phases__dark" />
@@ -403,8 +403,8 @@ h3 { margin: 2.5rem 0 0.5rem; font-size: 1.25rem; }
 .so-dialog__body p { margin: 0 0 0.75rem; }
 
 /* The width cuts the last visible phase, to show that there are more. */
-.phases { --so-carousel-slide-size: 30%; margin: 2rem 0; line-height: 1.35; }
-.phases svg { display: block; width: 6rem; margin-bottom: 0.75rem; }
+.phases { --so-carousel-slide-size: 30%; margin: 2rem 0; line-height: 1.35; text-align: center; }
+.phases svg { display: block; width: 6rem; margin: 0 auto 0.75rem; }
 .phases__dark { fill: #20242d; stroke: var(--so-border); stroke-width: 0.03; }
 .phases__lit { fill: #e4e7ec; }
 .phases strong, .phases span { display: block; }
