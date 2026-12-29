@@ -5,6 +5,8 @@ export interface SoCarouselProps {
   previousLabel?: string
   /** Accessible name of the next button. */
   nextLabel?: string
+  /** Stops slides in the middle of the carousel instead of its start. */
+  centered?: boolean
 }
 
 export interface SoCarouselSlideProps {

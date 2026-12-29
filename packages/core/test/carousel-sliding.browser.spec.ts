@@ -5,6 +5,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { commands, server, userEvent } from 'vitest/browser'
 import { cleanup, computed, injectCss, mount } from '../../../test/css-fixtures.ts'
+import centered from '../contracts/so-carousel/centered.html?raw'
 import carousel from '../contracts/so-carousel/default.html?raw'
 import component from '../src/styles/components/so-carousel.css?raw'
 import tokens from '../src/styles/tokens.css?raw'
@@ -41,6 +42,27 @@ function current(): number {
   })
 }
 
+/** WebKit on Linux sometimes ignored a key pressed right after the mount: let the list be painted. */
+function painted(): Promise<unknown> {
+  return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+}
+
+/** Presses a key and waits for the end of the movement: until then, browsers ignore the next key. */
+async function slide(key: string): Promise<void> {
+  const end = new Promise(resolve => list().addEventListener('scrollend', resolve, { once: true }))
+  await userEvent.keyboard(key)
+  await end
+}
+
+/** Index of the slide in the middle of the list, or -1 between slides. */
+function middle(): number {
+  const area = list().getBoundingClientRect()
+  return slides().findIndex((slide) => {
+    const box = slide.getBoundingClientRect()
+    return Math.abs(box.left + box.width / 2 - area.left - area.width / 2) < 2
+  })
+}
+
 beforeEach(async () => {
   await commands.emulateReducedMotion('reduce')
   injectCss(tokens)
@@ -64,11 +86,10 @@ describe('sliding', () => {
   it('follows the arrow keys', async () => {
     mount(carousel)
     list().focus()
-    // WebKit on Linux sometimes ignored a key pressed right after the mount: let the list be painted.
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
-    await userEvent.keyboard('{ArrowRight}')
+    await painted()
+    await slide('{ArrowRight}')
     await expect.poll(current).toBe(1)
-    await userEvent.keyboard('{ArrowLeft}')
+    await slide('{ArrowLeft}')
     await expect.poll(current).toBe(0)
   })
 
@@ -116,6 +137,33 @@ describe('slides', () => {
   })
 })
 
+describe('centered slides', () => {
+  const sizes = ['', '20%', '30%', '120px', '900px']
+
+  it.each(sizes.flatMap(size => ['ltr', 'rtl'].map(dir => ({ size, dir }))))('stop in the middle, from the first to the last ($size $dir)', async ({ size, dir }) => {
+    if (size)
+      document.documentElement.style.setProperty('--so-carousel-slide-size', size)
+    mount(`<div dir="${dir}">${centered}</div>`)
+    expect(middle()).toBe(0)
+    list().focus()
+    await painted()
+    for (const index of [1, 2, 3]) {
+      await slide(dir === 'rtl'
+        ? '{ArrowLeft}'
+        : '{ArrowRight}')
+      await expect.poll(middle).toBe(index)
+    }
+  })
+
+  it('have nothing to scroll when there is only one', () => {
+    document.documentElement.style.setProperty('--so-carousel-slide-size', '30%')
+    mount(centered)
+    slides().slice(1).forEach(slide => slide.remove())
+    expect(middle()).toBe(0)
+    expect(list().scrollWidth).toBe(list().clientWidth)
+  })
+})
+
 it('has generated controls exactly in the engines declared for them', () => {
   expect(hasControls).toBe(server.browser === 'chromium')
 })
@@ -146,6 +194,14 @@ describe.skipIf(hasControls)('without generated controls', () => {
     slides()[1]!.scrollIntoView({ block: 'nearest', inline: 'start' })
     await expect.poll(shadows).toEqual(['1', '1'])
     expect(slides()[1]!.getBoundingClientRect().left - list().getBoundingClientRect().left).toBeCloseTo(16, 0)
+  })
+
+  it('has shadows around centered slides too', async () => {
+    mount(centered)
+    await expect.poll(shadows).toEqual(['0', '1'])
+    list().scrollTo(9999, 0)
+    await expect.poll(shadows).toEqual(['1', '0'])
+    expect(middle()).toBe(3)
   })
 
   it('has no shadow when every slide fits', async () => {

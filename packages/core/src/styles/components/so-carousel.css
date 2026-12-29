@@ -67,6 +67,27 @@
       view-timeline: --so-carousel-slide x;
     }
 
+    /*
+     * Centered slides. The first and last ones need space on their side to
+     * reach the middle: half of what their width leaves.
+     */
+    :scope[data-centered] .so-carousel__slide {
+      --so-carousel-width: min(var(--so-carousel-slide-size, 100%), 100%);
+
+      scroll-snap-align: center;
+
+      /* In view means on the middle line: a single slide at each stop. */
+      view-timeline-inset: calc(50% - 1px);
+    }
+
+    :scope[data-centered] .so-carousel__slide:first-child {
+      margin-inline-start: calc((100% - var(--so-carousel-width)) / 2);
+    }
+
+    :scope[data-centered] .so-carousel__slide:last-child {
+      margin-inline-end: calc((100% - var(--so-carousel-width)) / 2);
+    }
+
     /* Buttons */
     .so-carousel__slides::scroll-button(*) {
       box-sizing: border-box;
@@ -154,6 +175,23 @@
       animation-range: entry 50% exit 50%;
     }
 
+    :scope[data-centered] .so-carousel__slide::scroll-marker {
+      animation-range: cover 0% cover 100%;
+    }
+
+    /*
+     * In right-to-left pages, Chromium computes view timelines in mirror order
+     * and would fill the wrong dots: use its single current marker instead.
+     */
+    :scope .so-carousel__slide:dir(rtl)::scroll-marker {
+      animation-name: none;
+    }
+
+    :scope .so-carousel__slide:dir(rtl)::scroll-marker:target-current {
+      background-color: currentcolor;
+      color: var(--so-carousel-dot-current-color, var(--so-accent));
+    }
+
     .so-carousel__slide::scroll-marker:focus-visible {
       outline: 2px solid var(--so-accent);
       outline-offset: -2px;
@@ -184,6 +222,10 @@
 
       .so-carousel__slide {
         flex-basis: var(--so-carousel-slide-size, calc(100% - 3rem));
+      }
+
+      :scope[data-centered] .so-carousel__slide {
+        --so-carousel-width: min(var(--so-carousel-slide-size, calc(100% - 3rem)), 100%);
       }
 
       /*
@@ -217,6 +259,14 @@
         /* Leaves room for both shadows and the edge of the next slide. */
         .so-carousel__slide {
           max-width: calc(100% - 3rem);
+        }
+
+        :scope[data-centered] .so-carousel__slides {
+          scroll-padding-inline: 0;
+        }
+
+        :scope[data-centered] .so-carousel__slide {
+          --so-carousel-width: min(var(--so-carousel-slide-size, 100%), calc(100% - 3rem));
         }
 
         .so-carousel__slides::before,

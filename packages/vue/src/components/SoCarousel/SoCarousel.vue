@@ -13,7 +13,7 @@ defineSlots<{
 </script>
 
 <template>
-  <div class="so-carousel" role="group" :aria-label="label">
+  <div class="so-carousel" role="group" :aria-label="label" :data-centered="centered ? '' : undefined">
     <ul class="so-carousel__slides" role="list" tabindex="0" :aria-label="label" :data-previous="previousLabel" :data-next="nextLabel">
       <slot />
     </ul>
