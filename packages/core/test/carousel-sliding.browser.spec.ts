@@ -164,6 +164,53 @@ describe('centered slides', () => {
   })
 })
 
+describe('scale of the slides on the sides', () => {
+  /** Size of each slide, relative to its size in the layout. */
+  const scales = (): number[] => slides().map(slide =>
+    Math.round(slide.getBoundingClientRect().width / slide.offsetWidth * 100) / 100)
+
+  beforeEach(() => {
+    document.documentElement.style.setProperty('--so-carousel-slide-size', '30%')
+    document.documentElement.style.setProperty('--so-carousel-side-scale', '0.75')
+  })
+
+  it.each(['ltr', 'rtl'])('leaves only the slide in the middle at full size (%s)', async (dir) => {
+    mount(`<div dir="${dir}">${centered}</div>`)
+    await expect.poll(scales).toEqual([1, 0.75, 0.75, 0.75])
+    list().focus()
+    await painted()
+    for (const index of [1, 2, 3]) {
+      await slide(dir === 'rtl'
+        ? '{ArrowLeft}'
+        : '{ArrowRight}')
+      await expect.poll(scales).toEqual([0, 1, 2, 3].map(other => other === index
+        ? 1
+        : 0.75))
+      expect(middle()).toBe(index)
+    }
+  })
+
+  it.each(['ltr', 'rtl'])('leaves a single slide at full size (%s)', async (dir) => {
+    mount(`<div dir="${dir}">${centered}</div>`)
+    slides().slice(1).forEach(slide => slide.remove())
+    await painted()
+    expect(scales()).toEqual([1])
+  })
+
+  it('does nothing by default', async () => {
+    document.documentElement.style.removeProperty('--so-carousel-side-scale')
+    mount(centered)
+    await painted()
+    expect(scales()).toEqual([1, 1, 1, 1])
+  })
+
+  it('does nothing in a carousel that is not centered', async () => {
+    mount(carousel)
+    await painted()
+    expect(scales()).toEqual([1, 1, 1, 1])
+  })
+})
+
 it('has generated controls exactly in the engines declared for them', () => {
   expect(hasControls).toBe(server.browser === 'chromium')
 })

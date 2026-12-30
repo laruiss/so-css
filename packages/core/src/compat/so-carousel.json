@@ -41,6 +41,25 @@
       ]
     }
   ],
+  "enhancements": [
+    {
+      "id": "side-scale",
+      "name": "Larger slide in the middle (--so-carousel-side-scale)",
+      "supports": "(view-timeline: --a x)",
+      "bcd": [
+        "css.properties.view-timeline",
+        "css.properties.view-timeline-inset",
+        "css.properties.animation-timeline",
+        "css.properties.animation-range"
+      ],
+      "engines": {
+        "chromium": "115",
+        "gecko": "159",
+        "webkit": "26"
+      },
+      "notes": "Elsewhere, and before Chromium 138 in right-to-left pages, all slides keep their full size."
+    }
+  ],
   "engines": {
     "chromium": "135",
     "gecko": false,

@@ -137,11 +137,18 @@ describe('demo app', () => {
       const area = slide.parentElement!.getBoundingClientRect()
       return Math.round(Math.abs(box.left + box.width / 2 - area.left - area.width / 2))
     })
+    /** Phases displayed at full size. */
+    const large = () => phases.locator('.so-carousel__slide').evaluateAll(slides => slides.flatMap((slide, index) =>
+      slide.getBoundingClientRect().width / (slide as HTMLElement).offsetWidth > 0.99
+        ? [index + 1]
+        : []))
     await expect.poll(filledDots).toEqual([1])
+    await expect.poll(large).toEqual([1])
     expect(await offset('New moon')).toBeLessThan(2)
     // The controls are not elements: click where they are.
     await page.mouse.click(x + width - 22, y + height - 22)
     await expect.poll(filledDots).toEqual([2])
+    await expect.poll(large).toEqual([2])
     await expect.poll(() => offset('Waxing crescent')).toBeLessThan(2)
     // Fifth of eight dots of 24px, centered.
     await page.mouse.click(x + width / 2 + 12, y + height - 22)
