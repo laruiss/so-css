@@ -16,8 +16,8 @@
 
 ## 4. Integration checks
 
-- [ ] 4.1 Check the effect in the iOS simulator, then on an iPhone, and record in the documentation what was checked, for this change and for `add-centered-carousel`
-- [ ] 4.2 Run `openspec validate --strict`, lint, type checks, publint, the full test suite on all engines and both Netlify builds, and verify all pass
+- [x] 4.1 Check the effect in the iOS simulator, then on an iPhone, and record in the documentation what was checked, for this change and for `add-centered-carousel`
+- [x] 4.2 Run `openspec validate --strict`, lint, type checks, publint, the full test suite on all engines and both Netlify builds, and verify all pass
 
 ## Workflow follow-up
 
