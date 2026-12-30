@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.4.0](https://github.com/laruiss/so-css/compare/vue-v1.3.0...vue-v1.4.0) (2026-12-30)
+
+
+### Features
+
+* add centered slides to SoCarousel ([01b3907](https://github.com/laruiss/so-css/commit/01b3907f84e9a20d7af14cb7f6ab051ab81a50ea))
+* add centered slides to SoCarousel ([4942c72](https://github.com/laruiss/so-css/commit/4942c72ef7f851b8e3a20191e2cf95ea0c001295))
+* add SoCarousel ([ef3cb17](https://github.com/laruiss/so-css/commit/ef3cb1743e07bc6a1c2ec31a2a4acebe080cce1d))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @so-css/core bumped to 1.4.0
+
 ## [1.3.0](https://github.com/laruiss/so-css/compare/vue-v1.2.0...vue-v1.3.0) (2026-12-27)
 
 
