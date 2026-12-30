@@ -403,7 +403,7 @@ h3 { margin: 2.5rem 0 0.5rem; font-size: 1.25rem; }
 .so-dialog__body p { margin: 0 0 0.75rem; }
 
 /* The width cuts the last visible phase, to show that there are more. */
-.phases { --so-carousel-slide-size: 30%; margin: 2rem 0; line-height: 1.35; text-align: center; }
+.phases { --so-carousel-slide-size: 30%; --so-carousel-side-scale: 0.75; margin: 2rem 0; line-height: 1.35; text-align: center; }
 .phases svg { display: block; width: 6rem; margin: 0 auto 0.75rem; }
 .phases__dark { fill: #20242d; stroke: var(--so-border); stroke-width: 0.03; }
 .phases__lit { fill: #e4e7ec; }
