@@ -27,6 +27,12 @@
     to { opacity: 0; }
   }
 
+  @keyframes so-carousel-middle {
+    0%,
+    100% { scale: var(--so-carousel-side-scale, 1); }
+    50% { scale: 1; }
+  }
+
   @scope (.so-carousel) {
     :scope {
       display: grid;
@@ -86,6 +92,44 @@
 
     :scope[data-centered] .so-carousel__slide:last-child {
       margin-inline-end: calc((100% - var(--so-carousel-width)) / 2);
+    }
+
+    /*
+     * The slide in the middle is at full size, the others at the scale of the
+     * token. Halfway through the timeline, a slide is exactly in the middle.
+     * The scale is only in keyframes: without timelines, nothing shrinks.
+     */
+    @supports (view-timeline: --so-carousel-slide x) {
+      :scope[data-centered] .so-carousel__slide:not(:only-child) {
+        animation-name: so-carousel-middle;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --so-carousel-slide;
+        animation-range: cover 0% cover 100%;
+      }
+    }
+
+    /*
+     * In right-to-left pages, Chromium computes view timelines in mirror order
+     * and another slide would grow. Slides are evenly spaced: use the scroll
+     * timeline of the list, and the rank of the slide.
+     */
+    @supports selector(::scroll-button(*)) {
+      :scope[data-centered] .so-carousel__slides:dir(rtl) {
+        scroll-timeline: --so-carousel-list inline;
+      }
+
+      :scope[data-centered] .so-carousel__slide:not(:only-child):dir(rtl) {
+        animation-name: none;
+      }
+
+      @supports (order: sibling-index()) {
+        :scope[data-centered] .so-carousel__slide:not(:only-child):dir(rtl) {
+          animation-name: so-carousel-middle;
+          animation-timeline: --so-carousel-list;
+          animation-range: calc((sibling-index() - 1.5) / (sibling-count() - 1) * 100%) calc((sibling-index() - 0.5) / (sibling-count() - 1) * 100%);
+        }
+      }
     }
 
     /* Buttons */

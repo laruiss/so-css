@@ -50,6 +50,8 @@ With `centered`, slides stop in the middle of the carousel, including the first 
 - **Set `--so-carousel-slide-size` to a length or a percentage**, not to a keyword such as `max-content`.
 - **The buttons and dots stay as soon as there are two slides**, even if all are visible, as each one has to reach the middle.
 
+To make the slide in the middle stand out, set `--so-carousel-side-scale` to the scale of the others, as in this example. They grow and shrink as they slide. Stay at `0.75` or more, or their text gets too small to read. This needs Chromium 135, Firefox 159 or Safari 26: elsewhere, and before Chromium 138 in right-to-left pages, all slides keep their full size.
+
 ## Content
 
 - **Do not rely on it for essential information.** Many people never go past the first slides.
@@ -88,6 +90,7 @@ There is no automatic sliding: moving content must be easy to pause, which canno
 | --- | --- | --- |
 | `--so-carousel-slide-size` | `100%`, a little less without buttons | Width of slides, limited to the width of the carousel. In browsers with the inner shadows, the limit is 3rem less, to keep the edge of the next slide visible. |
 | `--so-carousel-gap` | `var(--so-space)` | Space between slides. |
+| `--so-carousel-side-scale` | `1` | With `centered`, scale of the slides that are not in the middle. |
 | `--so-carousel-shadow-color` | translucent black, or white in dark mode | Color of the inner shadows, in browsers without buttons. |
 | `--so-carousel-button-size` | `2.75rem` | Size of the buttons. |
 | `--so-carousel-button-bg` | `var(--so-surface)` | Background of the buttons. |
