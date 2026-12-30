@@ -150,3 +150,26 @@ Any information shown in a tooltip of the demo SHALL also be available elsewhere
 
 - **WHEN** a visitor uses a browser that does not display tooltips
 - **THEN** they can find the same information in the dialog opened by the control
+
+### Requirement: Phases stop in the middle
+
+The carousel of the phases of the Moon SHALL show the current phase in the middle, with its drawing and its text centered.
+
+#### Scenario: Page load
+
+- **WHEN** a visitor reaches the phases of the Moon
+- **THEN** the new moon is in the middle of the carousel, and the edge of a following phase is visible
+
+#### Scenario: Next phase
+
+- **WHEN** a visitor moves to the next phase
+- **THEN** it stops in the middle, between the previous one and the following one
+
+### Requirement: The current phase stands out
+
+The carousel of the phases of the Moon SHALL display the phase in the middle larger than its neighbors, in browsers that support it.
+
+#### Scenario: Next phase
+
+- **WHEN** a visitor moves to the next phase
+- **THEN** it becomes the largest one, and the previous one shrinks
