@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.4.0](https://github.com/laruiss/so-css/compare/core-v1.3.0...core-v1.4.0) (2026-12-30)
+
+
+### Features
+
+* add centered slides to SoCarousel ([01b3907](https://github.com/laruiss/so-css/commit/01b3907f84e9a20d7af14cb7f6ab051ab81a50ea))
+* add centered slides to SoCarousel ([4942c72](https://github.com/laruiss/so-css/commit/4942c72ef7f851b8e3a20191e2cf95ea0c001295))
+* add SoCarousel ([ef3cb17](https://github.com/laruiss/so-css/commit/ef3cb1743e07bc6a1c2ec31a2a4acebe080cce1d))
+* let the middle slide of a centered SoCarousel stand out ([8b24daf](https://github.com/laruiss/so-css/commit/8b24daf4aa0d1cafe3f90d02c8dc28a36acf3ac0))
+
+
+### Bug Fixes
+
+* keep the slides of the carousel clear of the shadows ([9eb5ec3](https://github.com/laruiss/so-css/commit/9eb5ec3de14e46f1e5f5b7a42962f1afdb335976))
+* show the shadows of the carousel in Safari on iOS ([05eece7](https://github.com/laruiss/so-css/commit/05eece7b739a3fce0725e178345574f6cf2916f9))
+
 ## [1.3.0](https://github.com/laruiss/so-css/compare/core-v1.2.0...core-v1.3.0) (2026-12-27)
 
 
